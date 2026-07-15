@@ -21,14 +21,14 @@
 - **7 bounded capabilities** (Z1-Z7) = bản đồ cho người; atomic component nằm BÊN TRONG.
 - **Hub kỹ thuật = `case_id` + append-only event ledger + state reducer** (KHÔNG phải anchor-god-object).
 - **Event-sourcing CHỌN LỌC:** chỉ case/decision/order pipeline; **file thường** cho config/docs/method/knowledge. *(Azure: selective, not all-or-nothing)*
-- **Anchor = 1 object immutable + versioned** (freeze vN → append outcome → tạo vN+1; chống hindsight).
+- **Anchor = 1 object immutable + versioned** (version mới chỉ từ evidence/thesis đổi lúc Case mở; outcome KHÔNG chạm lineage — học qua Review/Lesson; chống hindsight). *(xem D3 amended)*
 - **`method_id/method_version`** tách method khỏi control-plane (method tiến hóa, plane bất biến).
 - **Current-state = materialized view rebuild từ event history** (+ snapshot mỗi N event cho replay cost).
 
 ## 3. DECISION LOG (append-only — ĐÃ CHỐT, KHÔNG re-litigate)
 - **D1** 7 zone = bounded capabilities, KHÔNG phải atomic/runtime-step. *(review)*
 - **D2** Anchor KHÔNG làm hub; hub = case+ledger+reducer. *(review + Azure)*
-- **D3** Anchor immutable/versioned (anti-hindsight): freeze vN → append outcome → vN+1.
+- **D3** AnchorVersion immutable/versioned (anti-hindsight): version mới CHỈ khi thesis đổi do evidence mới lúc Case còn MỞ (cùng falsifiable-question+window); outcome KHÔNG append vào anchor & KHÔNG tự tạo version; learning qua CaseResolution→Review→LessonProposal (Phase 5); terminal → đóng Case, tiếp diễn → Case mới `follow_up_of_case_id`. *(amended 2026-07-16 review#2; purpose anti-hindsight KHÔNG đổi)*
 - **D4** Z1 = **Evidence & Constraints** (provenance/freshness/epistemic-label), KHÔNG gọi "Reality".
 - **D5** KHÔNG hard-code method (driver→structure→tape) vào plane; dùng `method_version`.
 - **D6** Event-source **CHỌN LỌC** case-pipeline; hybrid với file. *(Azure evidence)*
@@ -45,7 +45,7 @@
 | **0.0** Continuity | git-init + roadmap canonical (file này) | **DONE 2026-07-16** (commit 9778ea3; .gitignore loại churn/state/tick>50MB; verify: status sạch + writer sống sau commit) |
 | **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | **DONE 2026-07-16** (commit 08d78c1; `execution/` + `EXECUTION_MANIFEST.md` policy + `execution_gate.py` ARMED-per-ngày/KILL; phát hiện `check_results.py` cũng order-capable KHÔNG guard → đã gate cả 2; 4 kịch bản refuse test PASS) |
 | **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | **DONE 2026-07-16** (ledger §5: 20 finding + P0-P3 + giả định; nguồn 3 review doc) |
-| **1** Contracts | object model (~5 core) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | OPEN |
+| **1** Contracts | object model (**7 core**) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | **IN-PROGRESS** (mảnh 1/5 object model v2.2 **DONE 2026-07-16** → `docs/system/system_contracts.md`, APPROVED sau 3 vòng review ngoài; mảnh 2 state machine NEXT) |
 | **2** Canonical state | machine-readable state trong folder + human view; memory = cache | OPEN |
 | **3** Event spine | append-only ledger + idempotency + replay/rebuild + missing-step checker | OPEN |
 | **4** Guard & safety | pre-flight action/no-action + override event + real-order isolation hoàn chỉnh + watcher→event model | OPEN |
@@ -72,7 +72,7 @@
 | 13 | Pre-flight mới ở doc, chưa implement | 7z§13 | **OPEN→Phase 4** | 4-control FIA (D7) |
 | 14 | Event spine + state machine chưa tồn tại | 7z§13 | **OPEN→Phase 1-3** | contracts→canonical→ledger |
 | 15 | Lifecycle registry đầy đủ (component sống/chết) | diag#5 / P3 | **OPEN→Phase 2** | interim: asset_registry labels một phần |
-| 16 | Off-machine backup (CSV log chỉ 1 máy) | 11/7§4 | **OPEN** (housekeeping) | git LOCAL-only (chưa remote) → cần push remote / cloud-sync |
+| 16 | Off-machine backup (CSV log chỉ 1 máy) | 11/7§4 | **FIXED** | remote GitHub PRIVATE `Tunne0910/a-manipulation` (push 16/7, HEAD 80a7e72); point-in-time → giữ current bằng `git push` native sau mỗi phiên |
 | 17 | Cost gate placeholder `SPREAD_SLIPPAGE_R=0.05` | diag#8 / 7z§13 | **ACCEPTED-RISK** | conservative; đo từ fill thật → Phase 5 |
 | 18 | Poll-gap watcher | 7z§13 / §4 | **ACCEPTED-RISK** | known limitation |
 | 19 | CPI Task-Scheduler job (risk#11, hạn 14/7) | 11/7§3 | **STALE** | hạn 14/7 đã qua, CPI đã ra; residual = cleanup one-shot job (verify/remove qua Windows — KHÔNG check được từ VM) |
@@ -113,6 +113,6 @@ Object nào là source-of-truth cho từng loại info? Ai được create/freez
 → Chưa trả lời hết = **REFINE BEFORE BUILD**.
 
 ## 10. CURRENT POSITION / NEXT STEP
-- **Position:** Phase 0.0 + 0.1 + 0.2 **DONE** (2026-07-16): git baseline (9778ea3) + execution isolation/arming (08d78c1) + re-baseline ledger §5 hoàn chỉnh. Mọi finding cũ đã map lifecycle — hết "OPEN mơ hồ".
-- **Next:** **Phase 1 — Contracts** (object model ~5 core + state machine lõi + event contract ~8 field scope-per-case + permission matrix + naming/namespace). Deliverable thiết kế lớn kế; Cowork soạn spec, chia nhỏ từng phần để Mduc duyệt.
-- **Chờ Mduc:** duyệt Phase 0.2 + quyết bắt đầu Phase 1 (hay tạm dừng, ưu tiên live/open-loop).
+- **Position:** Phase 0.0/0.1/0.2 DONE + **Phase 1 mảnh 1/5 (object model) DONE 2026-07-16** → `docs/system/system_contracts.md` (v2.2, **7 core object**, APPROVED sau 3 vòng review ngoài: blocker world-fact P-H + cross-object deviation invariant + Anchor/Setup split + CaseResolution terminal + manual ExternalActionObserved).
+- **Next:** **Phase 1 mảnh 2/5 — state machine lõi** (Case lifecycle: đường `RESOLVED→REVIEW_PENDING→LEARNED/CLOSED` làm invariant thật + `RESOLUTION_PENDING` chỉ khi có open-fact + Setup states + no-action/deviation first-class). Rồi mảnh 3 event / mảnh 4 permission / mảnh 5 naming.
+- **Canonical contract:** `docs/system/system_contracts.md` (mảnh 1 done; mảnh 2–5 append). Cowork soạn, duyệt từng mảnh.
