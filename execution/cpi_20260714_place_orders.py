@@ -26,6 +26,8 @@ from pathlib import Path
 
 import MetaTrader5 as mt5
 
+from execution_gate import assert_armed  # Phase 0.1: arming gate + kill-switch (xem EXECUTION_MANIFEST.md)
+
 EXPECTED_LOGIN = 433831910
 EXPECTED_SERVER_SUBSTR = "Exness"
 SYMBOL = "XAUUSDm"
@@ -40,6 +42,9 @@ def check_terminal_running():
 
 
 def main():
+    # Phase 0.1: gate TRUOC moi thu khac — vang ARMED / co KILL -> refuse, khong cham MT5.
+    # Demo-guard ben duoi GIU NGUYEN (defense-in-depth), gate KHONG thay the no.
+    assert_armed("cpi_20260714_place_orders.py")
     now_utc = datetime.now(timezone.utc)
     print(f"Thoi diem chay: {now_utc.isoformat()} UTC (gio cong bo du kien: {ANNOUNCEMENT_UTC.isoformat()})")
 

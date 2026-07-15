@@ -29,6 +29,8 @@ from pathlib import Path
 import MetaTrader5 as mt5
 import pandas as pd
 
+from execution_gate import assert_armed  # Phase 0.1: arming gate + kill-switch (xem EXECUTION_MANIFEST.md)
+
 LOG_PATH = Path(__file__).resolve().parent.parent / "data" / "cpi_20260714_slippage_test_orders.json"
 REPORT_PATH = Path(__file__).resolve().parent.parent / "cpi_20260714_slippage_result.md"
 SYMBOL = "XAUUSDm"
@@ -95,6 +97,9 @@ def compute_slippage_dollar(requested_price, fill_price, direction, symbol_info)
 
 
 def main():
+    # Phase 0.1: script nay ORDER-CAPABLE (cancel_pending/close_position = mt5.order_send)
+    # va truoc day KHONG co demo-guard — gate arming la lop chan duy nhat + bat buoc.
+    assert_armed("cpi_20260714_check_results.py")
     if not LOG_PATH.exists():
         print(f"LOI: khong tim thay {LOG_PATH} - script dat lenh co the chua chay hoac chay that bai. Dung lai.")
         return
