@@ -33,7 +33,7 @@
 - **D5** KHÔNG hard-code method (driver→structure→tape) vào plane; dùng `method_version`.
 - **D6** Event-source **CHỌN LỌC** case-pipeline; hybrid với file. *(Azure evidence)*
 - **D7** Pre-flight = **4 control FIA cụ thể** (max-size / max-position / price-tolerance / data-sanity) + kill-switch + arming — KHÔNG checklist mơ hồ. *(FIA)*
-- **D8** Real-order execution **ISOLATED** (ra khỏi `analysis/`), policy-gated + arming — Phase-0. *(FIA)*
+- **D8** Real-order execution **ISOLATED** (ra khỏi `analysis/`), policy-gated + arming — Phase-0. *(FIA)* → **validated Phase 0.1**: nhận diện real-order bằng POLICY (không phải tên file) bắt được `check_results.py` cũng order-capable — filename-reasoning đã bỏ sót nó. D8 giữ nguyên, được củng cố.
 - **D9** Idempotency-key + **scope ordering per case_id** (KHÔNG total-order global). *(Cockroach)*
 - **D10** Ràng buộc project: single-writer/KHÔNG-mount-write (Cowork→device_commit_files only); git qua Claude-Code-native; build=Claude-Code, Cowork=design/contracts/prompts; spine vô hình với operator.
 - **D11** Build **minimal-first + evolve** (versioned schema); KHÔNG paper-perfect contract; **strangler-fig** (KHÔNG BAO GIỜ gãy live path).
@@ -44,7 +44,7 @@
 |---|---|---|
 | **0.0** Continuity | git-init + roadmap canonical (file này) | **DONE 2026-07-16** (commit 9778ea3; .gitignore loại churn/state/tick>50MB; verify: status sạch + writer sống sau commit) |
 | **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | **DONE 2026-07-16** (commit 08d78c1; `execution/` + `EXECUTION_MANIFEST.md` policy + `execution_gate.py` ARMED-per-ngày/KILL; phát hiện `check_results.py` cũng order-capable KHÔNG guard → đã gate cả 2; 4 kịch bản refuse test PASS) |
-| **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | OPEN |
+| **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | **DONE 2026-07-16** (ledger §5: 20 finding + P0-P3 + giả định; nguồn 3 review doc) |
 | **1** Contracts | object model (~5 core) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | OPEN |
 | **2** Canonical state | machine-readable state trong folder + human view; memory = cache | OPEN |
 | **3** Event spine | append-only ledger + idempotency + replay/rebuild + missing-step checker | OPEN |
@@ -52,17 +52,35 @@
 | **5** Learning loop | resolve memo pending + tách outcome/review/lesson + version anchor/rule + cost model từ fill thật | OPEN |
 | **6** UX | dashboard theo mode/job + open-loops center; search/NLP support-only | OPEN |
 
-## 5. RE-BASELINE (finding cũ → status) — hoàn thiện ở Phase 0.2
-- AGENTS.md / CLAUDE.md-cut / BTC-arch-stale / asset_registry-BTC-label: **FIXED** (Tier-0 15/7).
-- watcher audit-trail: **FIXED** (đã có sẵn `writer_health_alerts.log`, review outdated).
-- `place_orders.py` isolation: **OPEN** (Phase 0.1).
-- git repo: **OPEN** (Phase 0.0).
-- operating_state canonical-in-folder: **OPEN** (Phase 2).
-- memo 2026-07-13T03:33Z pending: **OPEN** (Phase 5 / CAL session).
-- cost placeholder 0.05R: **ACCEPTED-RISK** (conservative; đo từ fill thật, Phase 5).
-- pre-flight: **OPEN** (Phase 4).
-- event spine / state machine: **OPEN** (Phase 1-3).
-- poll-gap watcher: **ACCEPTED-RISK** (known limitation).
+## 5. RE-BASELINE LEDGER (mọi finding cũ → lifecycle) — Phase 0.2 DONE 2026-07-16
+> Nguồn: `project_true_problem_diagnosis` + solution-doc (8 evidence) · 7-zone review §13 · design-review 11/7. Legend: **FIXED** / **PARTIAL** / **OPEN→phase** / **ACCEPTED-RISK** / **SUPERSEDED** / **STALE**. §3 model-corrections (9 mục) đã hoá thành D1-D11 → xem §3, KHÔNG lặp ở đây.
+
+| # | Finding | Nguồn | Status | Evidence / Next |
+|---|---|---|---|---|
+| 1 | AGENTS.md stale (entrypoint lệch) | diag#1 / 7z§13 | **FIXED** | Tier-0 15/7 → pointer CLAUDE.md |
+| 2 | CLAUDE.md gãy format + section-5 cụt | diag#2 / 7z§13 | **FIXED** | Tier-0 15/7 (reconstruct docs-map) |
+| 3 | system_architecture BTC status stale | diag#3 / 7z§13 | **FIXED** | Tier-0 15/7 (A/B-BTC ran+approved 12/7) |
+| 4 | BTC context/swing state chưa nhãn lifecycle | diag#5 / 7z§13 | **FIXED** | Tier-0 15/7 (asset_registry `_note_state_files` on-demand) |
+| 5 | Dead-man watcher thiếu audit trail | diag#4 / 7z§13 | **FIXED** | ĐÃ CÓ SẴN `writer_health_alerts.log` (review outdated; proven stall 14min 15/7 bắt+recover) |
+| 6 | Real-order scripts trong active `analysis/` | 7z§13 | **FIXED** | Phase 0.1 (08d78c1): `execution/`+gate policy; bắt cả `check_results.py` |
+| 7 | Project chưa Git (không rollback) | 7z§13 / 11/7 | **FIXED** | Phase 0.0 (9778ea3) — git history LOCAL |
+| 8 | Concurrency/race | 11/7§4 | **FIXED** | atomic-write + single-writer, test đa tiến trình 11/7 |
+| 9 | Dead-man switch 3 Task-Scheduler job (risk#5) | 11/7§3 | **FIXED** | local dashboard `system_status.html` (Mduc chọn no-3rd-party, verify 11/7) |
+| 10 | Lệnh thật lệch kế hoạch (execution deviation) | diag#6 | **PARTIAL** | Tier-1 reframed: Mduc owns risk + advisory card; residual pre-flight action/no-action → Phase 4 |
+| 11 | operating_state không canonical-in-folder | diag#2 / 7z§13 | **OPEN→Phase 2** | interim Cowork-memory CÓ CHỦ ĐÍCH; Phase 2 = folder machine-readable + memory=cache |
+| 12 | Memo 2026-07-13T03:33Z pending (no linked/superseded/resolved) | diag#7 / 7z§13 | **OPEN→Phase 5** | gộp phiên CAL (open-loop §6) |
+| 13 | Pre-flight mới ở doc, chưa implement | 7z§13 | **OPEN→Phase 4** | 4-control FIA (D7) |
+| 14 | Event spine + state machine chưa tồn tại | 7z§13 | **OPEN→Phase 1-3** | contracts→canonical→ledger |
+| 15 | Lifecycle registry đầy đủ (component sống/chết) | diag#5 / P3 | **OPEN→Phase 2** | interim: asset_registry labels một phần |
+| 16 | Off-machine backup (CSV log chỉ 1 máy) | 11/7§4 | **OPEN** (housekeeping) | git LOCAL-only (chưa remote) → cần push remote / cloud-sync |
+| 17 | Cost gate placeholder `SPREAD_SLIPPAGE_R=0.05` | diag#8 / 7z§13 | **ACCEPTED-RISK** | conservative; đo từ fill thật → Phase 5 |
+| 18 | Poll-gap watcher | 7z§13 / §4 | **ACCEPTED-RISK** | known limitation |
+| 19 | CPI Task-Scheduler job (risk#11, hạn 14/7) | 11/7§3 | **STALE** | hạn 14/7 đã qua, CPI đã ra; residual = cleanup one-shot job (verify/remove qua Windows — KHÔNG check được từ VM) |
+| 20 | Chuyển sang database (SQLite) | 11/7§5 | **SUPERSEDED** | quyết KHÔNG ở scale này → event-source CHỌN LỌC (D6) |
+
+**Meta-problem (diag P0-P3):** P0 source-of-truth-drift = **PARTIAL** (Tier-0 done; full = Phase 2) · P1 execution-discipline-gap = **PARTIAL** (0.1 isolation + Tier-1 advisory done; pre-flight = Phase 4) · P2 monitoring-without-evidence = **FIXED** (audit log) · P3 lifecycle-ambiguity = **PARTIAL** (labels done; registry = Phase 2).
+
+**Giả định đang test (7z§12 — validate bằng metric Phase 6):** canonical-state giảm drift? · pre-flight không bị click-bỏ-qua? · event-routing giảm open-loop không tạo alert-fatigue? · versioned-anchor dùng được lúc gấp? · người dùng hiểu state trong vài phút?
 
 ## 6. OPEN LOOPS (sống)
 - **Lệnh short 4062 đang mở** (SL-BE) — quản lý riêng, ưu tiên hơn rebuild.
@@ -81,6 +99,7 @@
 8. Cowork lặp lỗi cũ trên meta-work [Q] → cùng kỷ luật: roadmap=anchor, verify-mỗi-claim (search khi thiếu), ship-gate=pre-flight.
 9. Scope creep / over-build → phased minimal-first + ship-gate + defer polish.
 10. Live-trade chen ngang [Q] → live ưu tiên; rebuild background; roadmap giữ chỗ.
+11. git-write qua Cowork `device_bash` HỎNG [Q 16/7] → Windows-mount CẤM unlink → mọi lệnh git (kể cả `git status`) tạo `.git/index.lock` không xóa được → jam lệnh git kế. Fix: `git add/commit` = **Claude Code NATIVE only** (D10; CC chạy trên D:\, unlink OK); Cowork chỉ `device_commit_files` cho CONTENT; lỡ jam thì `mv .git/index.lock` aside (rename được, unlink KHÔNG).
 
 ## 8. EVIDENCE LINKS (đã verify — không search lại)
 - Event-sourcing selective/trade-offs: Microsoft Azure Event Sourcing Pattern.
@@ -94,6 +113,6 @@ Object nào là source-of-truth cho từng loại info? Ai được create/freez
 → Chưa trả lời hết = **REFINE BEFORE BUILD**.
 
 ## 10. CURRENT POSITION / NEXT STEP
-- **Position:** Phase 0.0 + 0.1 **DONE** (2026-07-16, Claude Code): git baseline (9778ea3) + execution isolation/arming (08d78c1). §5 re-baseline: `place_orders.py` isolation → FIXED, git repo → FIXED.
-- **Next:** Phase 0.2 (re-baseline table) hoặc Phase 1 (contracts).
-- **Chờ Mduc:** duyệt kết quả Phase 0.0/0.1 + chọn bước kế.
+- **Position:** Phase 0.0 + 0.1 + 0.2 **DONE** (2026-07-16): git baseline (9778ea3) + execution isolation/arming (08d78c1) + re-baseline ledger §5 hoàn chỉnh. Mọi finding cũ đã map lifecycle — hết "OPEN mơ hồ".
+- **Next:** **Phase 1 — Contracts** (object model ~5 core + state machine lõi + event contract ~8 field scope-per-case + permission matrix + naming/namespace). Deliverable thiết kế lớn kế; Cowork soạn spec, chia nhỏ từng phần để Mduc duyệt.
+- **Chờ Mduc:** duyệt Phase 0.2 + quyết bắt đầu Phase 1 (hay tạm dừng, ưu tiên live/open-loop).
