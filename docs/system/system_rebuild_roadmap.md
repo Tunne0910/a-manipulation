@@ -42,8 +42,8 @@
 ## 4. PHASES (status)
 | Phase | Nội dung | Status |
 |---|---|---|
-| **0.0** Continuity | git-init + roadmap canonical (file này) | **IN PROGRESS** (roadmap drafted) |
-| **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | OPEN |
+| **0.0** Continuity | git-init + roadmap canonical (file này) | **DONE 2026-07-16** (commit 9778ea3; .gitignore loại churn/state/tick>50MB; verify: status sạch + writer sống sau commit) |
+| **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | **DONE 2026-07-16** (commit 08d78c1; `execution/` + `EXECUTION_MANIFEST.md` policy + `execution_gate.py` ARMED-per-ngày/KILL; phát hiện `check_results.py` cũng order-capable KHÔNG guard → đã gate cả 2; 4 kịch bản refuse test PASS) |
 | **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | OPEN |
 | **1** Contracts | object model (~5 core) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | OPEN |
 | **2** Canonical state | machine-readable state trong folder + human view; memory = cache | OPEN |
@@ -94,6 +94,6 @@ Object nào là source-of-truth cho từng loại info? Ai được create/freez
 → Chưa trả lời hết = **REFINE BEFORE BUILD**.
 
 ## 10. CURRENT POSITION / NEXT STEP
-- **Position:** Phase 0.0 — roadmap drafted (file này). Hướng kiến trúc đã chốt + evidence-backed (§2-3).
-- **Next:** Phase 0.1 (safety-isolate `place_orders.py` + git-init — soạn prompt Claude Code) HOẶC Phase 0.2 (re-baseline table). Em nghiêng **safety + git trước** (tiền thật + bệ rollback).
-- **Chờ Mduc:** duyệt bắt đầu Phase 0.1.
+- **Position:** Phase 0.0 + 0.1 **DONE** (2026-07-16, Claude Code): git baseline (9778ea3) + execution isolation/arming (08d78c1). §5 re-baseline: `place_orders.py` isolation → FIXED, git repo → FIXED.
+- **Next:** Phase 0.2 (re-baseline table) hoặc Phase 1 (contracts).
+- **Chờ Mduc:** duyệt kết quả Phase 0.0/0.1 + chọn bước kế.
