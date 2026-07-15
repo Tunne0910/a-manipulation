@@ -1,0 +1,88 @@
+
+##########################################################################################
+# H1 - n bar=55041, so su kien tin tuc=313
+##########################################################################################
+
+K=1 bar cho breakout, N=1 bar giu lenh:
+  REAL: n vao lenh=135 (bo qua/khong trigger=178), PnL tho TB=$+8.7517, PnL rong (tru spread $0.24) TB=$+8.5117, win rate rong=74.1%
+  PLACEBO: n vao lenh=2149, PnL tho TB=$+0.6890, PnL rong TB=$+0.4490, win rate rong=48.2%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.0627  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=3 bar giu lenh:
+  REAL: n vao lenh=135 (bo qua/khong trigger=178), PnL tho TB=$+9.0593, PnL rong (tru spread $0.24) TB=$+8.8193, win rate rong=63.0%
+  PLACEBO: n vao lenh=2149, PnL tho TB=$+0.9835, PnL rong TB=$+0.7435, win rate rong=51.1%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.0758  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=5 bar giu lenh:
+  REAL: n vao lenh=135 (bo qua/khong trigger=178), PnL tho TB=$+9.5531, PnL rong (tru spread $0.24) TB=$+9.3131, win rate rong=68.1%
+  PLACEBO: n vao lenh=2149, PnL tho TB=$+0.9143, PnL rong TB=$+0.6743, win rate rong=50.8%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.6388  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=10 bar giu lenh:
+  REAL: n vao lenh=135 (bo qua/khong trigger=178), PnL tho TB=$+10.1028, PnL rong (tru spread $0.24) TB=$+9.8628, win rate rong=68.1%
+  PLACEBO: n vao lenh=2149, PnL tho TB=$+1.1428, PnL rong TB=$+0.9028, win rate rong=49.6%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.9601  Mann-Whitney p=0.0000
+
+K=2 bar cho breakout, N=1 bar giu lenh:
+  REAL: n vao lenh=137 (bo qua/khong trigger=176), PnL tho TB=$+8.6335, PnL rong (tru spread $0.24) TB=$+8.3935, win rate rong=73.7%
+  PLACEBO: n vao lenh=2430, PnL tho TB=$+0.6556, PnL rong TB=$+0.4156, win rate rong=48.0%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+7.9780  Mann-Whitney p=0.0000
+
+K=2 bar cho breakout, N=3 bar giu lenh:
+  REAL: n vao lenh=137 (bo qua/khong trigger=176), PnL tho TB=$+8.9557, PnL rong (tru spread $0.24) TB=$+8.7157, win rate rong=63.5%
+  PLACEBO: n vao lenh=2430, PnL tho TB=$+0.8108, PnL rong TB=$+0.5708, win rate rong=50.7%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.1449  Mann-Whitney p=0.0000
+
+K=2 bar cho breakout, N=5 bar giu lenh:
+  REAL: n vao lenh=137 (bo qua/khong trigger=176), PnL tho TB=$+9.3508, PnL rong (tru spread $0.24) TB=$+9.1108, win rate rong=67.9%
+  PLACEBO: n vao lenh=2430, PnL tho TB=$+0.7324, PnL rong TB=$+0.4924, win rate rong=50.8%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+8.6184  Mann-Whitney p=0.0000
+
+K=2 bar cho breakout, N=10 bar giu lenh:
+  REAL: n vao lenh=137 (bo qua/khong trigger=176), PnL tho TB=$+9.8686, PnL rong (tru spread $0.24) TB=$+9.6286, win rate rong=67.9%
+  PLACEBO: n vao lenh=2430, PnL tho TB=$+0.7875, PnL rong TB=$+0.5475, win rate rong=49.5%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+9.0810  Mann-Whitney p=0.0000
+
+##########################################################################################
+# M5 - n bar=100000, so su kien tin tuc=45
+##########################################################################################
+
+K=1 bar cho breakout, N=3 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+14.8914, PnL rong (tru spread $0.24) TB=$+14.6514, win rate rong=92.3%
+  PLACEBO: n vao lenh=2262, PnL tho TB=$+0.7078, PnL rong TB=$+0.4678, win rate rong=49.3%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+14.1836  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=6 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+15.8109, PnL rong (tru spread $0.24) TB=$+15.5709, win rate rong=84.6%
+  PLACEBO: n vao lenh=2262, PnL tho TB=$+0.9356, PnL rong TB=$+0.6956, win rate rong=49.4%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+14.8753  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=12 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+17.0937, PnL rong (tru spread $0.24) TB=$+16.8537, win rate rong=76.9%
+  PLACEBO: n vao lenh=2262, PnL tho TB=$+1.1420, PnL rong TB=$+0.9020, win rate rong=48.9%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+15.9517  Mann-Whitney p=0.0000
+
+K=1 bar cho breakout, N=24 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+24.5731, PnL rong (tru spread $0.24) TB=$+24.3331, win rate rong=76.9%
+  PLACEBO: n vao lenh=2262, PnL tho TB=$+1.3592, PnL rong TB=$+1.1192, win rate rong=51.1%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+23.2139  Mann-Whitney p=0.0000
+
+K=3 bar cho breakout, N=3 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+14.8914, PnL rong (tru spread $0.24) TB=$+14.6514, win rate rong=92.3%
+  PLACEBO: n vao lenh=2610, PnL tho TB=$+0.7659, PnL rong TB=$+0.5259, win rate rong=49.0%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+14.1255  Mann-Whitney p=0.0000
+
+K=3 bar cho breakout, N=6 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+15.8109, PnL rong (tru spread $0.24) TB=$+15.5709, win rate rong=84.6%
+  PLACEBO: n vao lenh=2610, PnL tho TB=$+1.0051, PnL rong TB=$+0.7651, win rate rong=49.5%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+14.8057  Mann-Whitney p=0.0000
+
+K=3 bar cho breakout, N=12 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+17.0937, PnL rong (tru spread $0.24) TB=$+16.8537, win rate rong=76.9%
+  PLACEBO: n vao lenh=2610, PnL tho TB=$+1.0692, PnL rong TB=$+0.8292, win rate rong=49.4%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+16.0244  Mann-Whitney p=0.0000
+
+K=3 bar cho breakout, N=24 bar giu lenh:
+  REAL: n vao lenh=26 (bo qua/khong trigger=19), PnL tho TB=$+24.5731, PnL rong (tru spread $0.24) TB=$+24.3331, win rate rong=76.9%
+  PLACEBO: n vao lenh=2610, PnL tho TB=$+1.2162, PnL rong TB=$+0.9762, win rate rong=51.0%
+  Chenh lech PnL tho (REAL - PLACEBO)=$+23.3569  Mann-Whitney p=0.0000

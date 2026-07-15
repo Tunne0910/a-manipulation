@@ -1,0 +1,30 @@
+D:\A manipulation\analysis\test_combo_ote_absorption_nolookahead.py:93: RuntimeWarning: invalid value encountered in divide
+  body_ratio = np.where(rng_bar > 0, body / rng_bar, np.nan)
+H1 data (>=2017-02-27): 55041 bar
+[H1, ap dung lai cong thuc 3b] spike_threshold=20271.5, quan the spike=1875, nguong hap thu body_ratio<0.325, so bar hap thu=625
+
+So swing luan phien (alt): 11803
+So leg thoa dieu kien quet (>=3 bar cua so): 11801
+
+==========================================================================================
+KET QUA 3 NHOM (R chuan hoa theo %leg_range, forward = 5 bar TU diem su kien)
+==========================================================================================
+(a) OTE-touch + absorption dung bar (huong=leg): n=69  mean_R=-0.1285  win%=39.1  [outlier-check +/-1%]->-0.1108  [split-half] -0.1045(n=34)/-0.1517(n=35)
+(b) OTE-touch, KHONG absorption (huong=leg): n=6978  mean_R=-0.0173  win%=51.7  [outlier-check +/-1%]->-0.0142  [split-half] -0.0211(n=3489)/-0.0135(n=3489)
+(c) absorption NGOAI vung OTE, bat ky dau trong leg (huong=leg): n=7436  mean_R=-0.0236  win%=51.2  [outlier-check +/-1%]->-0.0166  [split-half] -0.0349(n=3718)/-0.0124(n=3718)
+
+--- So sanh giua 3 nhom (permutation test) ---
+  [Permutation (a) OTE+absorption vs (b) OTE-khong-absorption] n_real=69 n_other=6978 observed diff=-0.1112, p=0.2607
+  [Permutation (a) OTE+absorption vs (c) absorption-ngoai-OTE] n_real=69 n_other=7436 observed diff=-0.1048, p=0.3647
+  [Permutation (b) OTE-khong-absorption vs (c) absorption-ngoai-OTE] n_real=6978 n_other=7436 observed diff=+0.0063, p=0.6713
+
+--- Placebo domain-matched (1 bar ngau nhien trong pham vi da quet cua tung leg, huong=leg) ---
+Placebo (1 diem ngau nhien/leg, n~so leg quet duoc): n=11801  mean_R=-0.2263  win%=38.5  [outlier-check +/-1%]->-0.2137
+  [Permutation (a) OTE+absorption vs placebo (ngau nhien trong leg)] n_real=69 n_other=11801 observed diff=+0.0979, p=0.4273
+  [Permutation (c) absorption-ngoai-OTE vs placebo (ngau nhien trong leg)] n_real=7436 n_other=11801 observed diff=+0.2027, p=0.0000
+
+=== TOM TAT n ===
+(a) OTE-touch+absorption: n=69
+(b) OTE-touch, khong absorption: n=6978
+(c) absorption ngoai OTE: n=7436
+placebo: n=11801

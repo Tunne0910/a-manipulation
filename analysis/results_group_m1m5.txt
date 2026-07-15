@@ -1,0 +1,168 @@
+
+
+##########################################################################################
+# KHUNG M1 - 2026-03-20 20:00:00+00:00 -> 2026-07-02 17:43:00+00:00  (100003 bars)
+##########################################################################################
+
+==========================================================================================
+[M1] Volatility clustering - ACF(|return|), ACF(return^2), Ljung-Box
+==========================================================================================
+Lag | ACF(|return|) | ACF(return^2)
+   1 |        0.3128 |        0.1507
+   2 |        0.2836 |        0.1121
+   3 |        0.2691 |        0.0831
+   5 |        0.2583 |        0.1000
+  10 |        0.2379 |        0.0903
+  20 |        0.2136 |        0.0519
+  50 |        0.1855 |        0.0475
+
+Ljung-Box tren |return|:
+          lb_stat  lb_pvalue
+1     9782.506562        0.0
+5    38469.969135        0.0
+10   67291.939803        0.0
+20  116624.290852        0.0
+
+Ljung-Box tren return^2:
+         lb_stat  lb_pvalue
+1    2269.765516        0.0
+5    5806.350695        0.0
+10   8525.462028        0.0
+20  11877.007068        0.0
+
+==========================================================================================
+[M1] Autocorrelation cua RETURN THAT (khong lay tri tuyet doi) - momentum/mean-reversion
+==========================================================================================
+Lag | ACF(return)  (am = mean-reversion, duong = momentum)
+   1 |     0.0027
+   2 |    -0.0025
+   3 |     0.0052
+   5 |     0.0083
+  10 |     0.0098
+  20 |     0.0025
+
+Ljung-Box tren return (kiem tra co autocorrelation nao khong, ca am lan duong):
+       lb_stat     lb_pvalue
+1     0.738391  3.901769e-01
+5    11.935787  3.567833e-02
+10   69.358592  5.895866e-11
+20  108.902444  3.112476e-14
+
+P(sign[t]==sign[t-1]) = 0.4857 (ky vong random walk: 0.500), n=99972
+Binomial test 2 phia vs 50%: p=1.283e-19
+
+==========================================================================================
+[M1] Sau cu soc bien dong lon (|return| > 2 std), N bar sau co cao hon baseline?
+==========================================================================================
+So quan sat: 100002, nguong soc (2 std |return|): 0.000986
+So su kien soc: 4284 (4.28%)
+Baseline |return| trung binh toan mau: 0.000310
+N=  1: n_events=4284, |return| trung binh sau soc = 0.000738 (2.38x baseline), t-test p=1.896e-235, Wilcoxon p=7.558e-250
+N=  3: n_events=4284, |return| trung binh sau soc = 0.000709 (2.29x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N=  5: n_events=4284, |return| trung binh sau soc = 0.000693 (2.24x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N= 10: n_events=4284, |return| trung binh sau soc = 0.000667 (2.15x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N= 20: n_events=4284, |return| trung binh sau soc = 0.000643 (2.07x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+
+==========================================================================================
+[M1] Range trung binh theo phien: London/NY overlap (12-15h GMT) vs Asia (0-6h GMT)
+==========================================================================================
+So bar overlap: 17520, so bar Asia: 30660
+Range trung binh overlap: 3.7321
+Range trung binh Asia:    2.7124
+Ty le overlap/Asia: 1.376x
+Mann-Whitney U (overlap > Asia): p=0.000e+00
+
+==========================================================================================
+[M1] Tuong quan |return| va tick_volume
+==========================================================================================
+So quan sat: 100002
+Pearson r = 0.5592, p = 0.000e+00
+Spearman rho = 0.4782, p = 0.000e+00
+
+
+##########################################################################################
+# KHUNG M5 - 2025-02-03 15:10:00+00:00 -> 2026-07-02 17:40:00+00:00  (100000 bars)
+##########################################################################################
+
+==========================================================================================
+[M5] Volatility clustering - ACF(|return|), ACF(return^2), Ljung-Box
+==========================================================================================
+Lag | ACF(|return|) | ACF(return^2)
+   1 |        0.3520 |        0.2092
+   2 |        0.3284 |        0.1910
+   3 |        0.3136 |        0.1645
+   5 |        0.2996 |        0.1384
+  10 |        0.2612 |        0.0959
+  20 |        0.2337 |        0.0933
+  50 |        0.1852 |        0.0831
+
+Ljung-Box tren |return|:
+          lb_stat  lb_pvalue
+1    12391.284560        0.0
+5    51309.707253        0.0
+10   88670.866961        0.0
+20  148574.546603        0.0
+
+Ljung-Box tren return^2:
+         lb_stat  lb_pvalue
+1    4375.084665        0.0
+5   15152.991716        0.0
+10  21431.428310        0.0
+20  31443.469734        0.0
+
+==========================================================================================
+[M5] Autocorrelation cua RETURN THAT (khong lay tri tuyet doi) - momentum/mean-reversion
+==========================================================================================
+Lag | ACF(return)  (am = mean-reversion, duong = momentum)
+   1 |     0.0141
+   2 |    -0.0037
+   3 |     0.0049
+   5 |     0.0050
+  10 |    -0.0044
+  20 |     0.0117
+
+Ljung-Box tren return (kiem tra co autocorrelation nao khong, ca am lan duong):
+      lb_stat     lb_pvalue
+1   19.902785  8.148153e-06
+5   29.024149  2.293601e-05
+10  33.968002  1.870173e-04
+20  95.786969  7.092834e-12
+
+P(sign[t]==sign[t-1]) = 0.4947 (ky vong random walk: 0.500), n=99974
+Binomial test 2 phia vs 50%: p=7.564e-04
+
+==========================================================================================
+[M5] Sau cu soc bien dong lon (|return| > 2 std), N bar sau co cao hon baseline?
+==========================================================================================
+So quan sat: 99999, nguong soc (2 std |return|): 0.001876
+So su kien soc: 4223 (4.22%)
+Baseline |return| trung binh toan mau: 0.000570
+N=  1: n_events=4223, |return| trung binh sau soc = 0.001518 (2.67x baseline), t-test p=2.032e-231, Wilcoxon p=1.131e-291
+N=  3: n_events=4223, |return| trung binh sau soc = 0.001455 (2.55x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N=  5: n_events=4223, |return| trung binh sau soc = 0.001427 (2.51x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N= 10: n_events=4223, |return| trung binh sau soc = 0.001376 (2.42x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+N= 20: n_events=4222, |return| trung binh sau soc = 0.001309 (2.30x baseline), t-test p=0.000e+00, Wilcoxon p=0.000e+00
+
+==========================================================================================
+[M5] Range trung binh theo phien: London/NY overlap (12-15h GMT) vs Asia (0-6h GMT)
+==========================================================================================
+So bar overlap: 17478, so bar Asia: 30576
+Range trung binh overlap: 6.4601
+Range trung binh Asia:    4.5813
+Ty le overlap/Asia: 1.410x
+Mann-Whitney U (overlap > Asia): p=0.000e+00
+
+==========================================================================================
+[M5] Tuong quan |return| va tick_volume
+==========================================================================================
+So quan sat: 99999
+Pearson r = 0.5738, p = 0.000e+00
+Spearman rho = 0.4756, p = 0.000e+00
+
+==========================================================================================
+GIOI HAN DA BIET (nhac lai, xem doc-string dau file)
+==========================================================================================
+M1: ~3.4 thang, 1 regime bien dong cao duy nhat (2026-03-20 -> 2026-07-02).
+M5: ~16.9 thang, van 1 khoang lien tuc (2025-02-03 -> 2026-07-02), chua qua >=2 regime khac tinh chat.
+Ket qua duoi day la SO BO (Proposed), khong Confirm chi voi 1 lan chay nay - can hoac (a) doi co them
+du lieu M1 dai hon theo thoi gian thuc, hoac (b) coi day la gioi han cung cua nguon du lieu nay.

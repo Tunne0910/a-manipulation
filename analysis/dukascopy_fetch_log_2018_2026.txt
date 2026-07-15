@@ -1,0 +1,34 @@
+[2018] 7512 gio can kiem tra (da bo thu Bay)...
+  [2018] 1000/7512 gio, 779 file co data, 7,752,958 tick, 0 loi tam
+  [2018] 2000/7512 gio, 1558 file co data, 13,837,984 tick, 0 loi tam
+  [2018] 3000/7512 gio, 2363 file co data, 17,792,115 tick, 0 loi tam
+  [2018] 4000/7512 gio, 3155 file co data, 21,869,663 tick, 0 loi tam
+  [2018] 5000/7512 gio, 3952 file co data, 26,323,701 tick, 0 loi tam
+  [2018] 6000/7512 gio, 4745 file co data, 30,743,268 tick, 0 loi tam
+  [2018] 7000/7512 gio, 5535 file co data, 34,289,749 tick, 0 loi tam
+[2018] XONG: 35,920,345 tick, 2018-01-01 -> 2018-12-31 -> dukascopy_xauusd_ticks_2018.csv
+[2019] 7512 gio can kiem tra (da bo thu Bay)...
+  [2019] 1000/7512 gio, 772 file co data, 3,005,113 tick, 0 loi tam
+  [2019] 2000/7512 gio, 1566 file co data, 6,691,798 tick, 0 loi tam
+  [2019] 3000/7512 gio, 2340 file co data, 10,207,852 tick, 0 loi tam
+  [2019] 4000/7512 gio, 3138 file co data, 15,966,737 tick, 0 loi tam
+  [2019] 5000/7512 gio, 3943 file co data, 22,606,486 tick, 0 loi tam
+  [2019] 6000/7512 gio, 4746 file co data, 29,831,176 tick, 0 loi tam
+  [2019] 7000/7512 gio, 5540 file co data, 34,965,174 tick, 0 loi tam
+[2019] XONG: 36,813,971 tick, 2019-01-01 -> 2019-12-31 -> dukascopy_xauusd_ticks_2019.csv
+[2020] 7536 gio can kiem tra (da bo thu Bay)...
+  [2020] 1000/7536 gio, 768 file co data, 5,817,404 tick, 0 loi tam
+  [2020] 2000/7536 gio, 1566 file co data, 15,913,537 tick, 0 loi tam
+  [2020] 3000/7536 gio, 2336 file co data, 22,467,015 tick, 0 loi tam
+  [2020] 4000/7536 gio, 3130 file co data, 29,154,867 tick, 0 loi tam
+  [2020] 5000/7536 gio, 3926 file co data, 38,319,511 tick, 0 loi tam
+  [2020] 6000/7536 gio, 4719 file co data, 46,053,089 tick, 0 loi tam
+  [2020] 7000/7536 gio, 5515 file co data, 52,810,974 tick, 0 loi tam
+[2020] XONG: 55,804,045 tick, 2020-01-01 -> 2020-12-31 -> dukascopy_xauusd_ticks_2020.csv
+[2021] 7512 gio can kiem tra (da bo thu Bay)...
+  [2021] 1000/7512 gio, 768 file co data, 8,099,775 tick, 0 loi tam
+  [2021] 2000/7512 gio, 1543 file co data, 17,281,013 tick, 0 loi tam
+  [2021] 3000/7512 gio, 2340 file co data, 25,025,971 tick, 0 loi tam
+  [2021] 4000/7512 gio, 3130 file co data, 31,565,928 tick, 0 loi tam
+  [2021] 5000/7512 gio, 3927 file co data, 37,005,548 tick, 0 loi tam
+  [2021] 6000/7512 gio, 4720 file co data, 43,899,957 tick, 0 loi tam

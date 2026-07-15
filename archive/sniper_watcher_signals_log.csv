@@ -1,0 +1,2 @@
+fired_utc,level_price,direction,entry_ref,sl_price,sl_distance,tp_price,tp_distance,tp_source,regime_tercile,lots_muc1,lots_muc2,lots_muc3,rejection_bar_time_utc,m5_synth_reject,context_confirmed
+2026-07-09T14:07:49.535591+00:00,4134.08,SHORT,4127.979,4134.908,6.929000000000087,4092.023,35.95600000000013,curated,TRUNG BINH,0.0,0.0,0.0,2026-07-09T14:06:00+00:00,True,False

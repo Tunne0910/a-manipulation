@@ -1,0 +1,32 @@
+So bar H1: 55041, nguong spike (mean+2.0std): 20271, so spike bar hop le: 1872 (3.40%)
+
+==========================================================================================
+BUOC 1 - Tuong quan sign(return spike bar) vs return[t+lag] (continuation hay reversion?)
+==========================================================================================
+  lag=1: Spearman rho=-0.0213 (p=0.3567), Pearson r=-0.0021 (p=0.9282), ty le cung dau (tiep dien)=49.41% (n=1872)
+  lag=2: Spearman rho=-0.0408 (p=0.0773), Pearson r=-0.0151 (p=0.5132), ty le cung dau (tiep dien)=47.12% (n=1872)
+  lag=3: Spearman rho=+0.0457 (p=0.0482), Pearson r=+0.0476 (p=0.0395), ty le cung dau (tiep dien)=52.35% (n=1872)
+
+==========================================================================================
+BUOC 2 - Rule giao dich: vao MARKET tai close[t] (spike bar), giu N bar, dong cung
+==========================================================================================
+Khong dung bracket/stop order - khong co van de 'ai cham truoc'. Ca 2 huong (tiep dien
+va dao chieu) deu duoc test day du, KHONG chon truoc dua tren ket qua Buoc 1 (de doi chieu).
+
+--- Mode: CONTINUATION ---
+  N=1: n=1872, PnL rong TB=$-0.2043, median=$-0.4445, win=48.3%, permutation p(>0)=0.6482, vs placebo (TB=$-0.2288) Mann-Whitney p=0.8490
+  N=2: n=1872, PnL rong TB=$-0.4439, median=$-1.1705, win=46.7%, permutation p(>0)=0.7372, vs placebo (TB=$-0.3007) Mann-Whitney p=0.9829
+  N=3: n=1872, PnL rong TB=$+0.5457, median=$-0.2755, win=49.3%, permutation p(>0)=0.2607, vs placebo (TB=$-0.2150) Mann-Whitney p=0.5085
+
+--- Mode: REVERSION ---
+  N=1: n=1872, PnL rong TB=$-0.2757, median=$-0.0355, win=49.8%, permutation p(>0)=0.6995, vs placebo (TB=$-0.2512) Mann-Whitney p=0.1510
+  N=2: n=1872, PnL rong TB=$-0.0361, median=$+0.6905, win=52.0%, permutation p(>0)=0.5195, vs placebo (TB=$-0.1793) Mann-Whitney p=0.0171
+  N=3: n=1872, PnL rong TB=$-1.0257, median=$-0.2045, win=49.3%, permutation p(>0)=0.8919, vs placebo (TB=$-0.2650) Mann-Whitney p=0.4915
+
+==========================================================================================
+GHI CHU
+==========================================================================================
+- Nguong spike (mean+2std) tinh full-sample (nhu E3 goc) - co look-ahead nhe cho 1 bai
+  test so bo trong-mau; neu Confirm, ban trien khai thuc te can dung rolling window.
+- Day la buoc dau tien cho domain K - CHUA Confirm, dang quyet dinh co dang dau tu them
+  (them SL/ATR, verify tick that qua Claude Code) hay khong.

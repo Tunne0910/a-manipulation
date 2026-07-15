@@ -1,0 +1,11 @@
+So event: n=11001
+
+--- wick_ratio_down + extend-if-momentum (toi da 15 bar) ---
+  n=10996  R gop TB=+0.0286R  win=40.0%  p=0.0000 <-- p<0.05
+  R rong (Standard $0.24)=-0.0042R  p=0.6800
+
+=== PLACEBO bat buoc: long NGAU NHIEN, CUNG quy tac extend ===
+--- PLACEBO long ngau nhien (n khop=11000) + extend-if-momentum ---
+  n=11000  R gop TB=+0.0392R  win=41.3%  p=0.0000 <-- p<0.05
+  R rong (Standard $0.24)=+0.0061R  p=0.2315
+

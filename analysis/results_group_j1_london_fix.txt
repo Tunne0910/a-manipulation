@@ -1,0 +1,55 @@
+So bar H1: 55041, khoang thoi gian: 2017-02-27 00:00:00+00:00 -> 2026-07-01 15:00:00+00:00
+So su kien AM fix tim duoc: 2410, PM fix: 2409
+
+==========================================================================================
+TEST 1 - Bien dong (range/ATR) quanh gio fix so PLACEBO (dung method I2)
+==========================================================================================
+  [AM fix] K=1: REAL range/ATR mean=1.932 (n=2409) vs PLACEBO=1.855 (boi so 1.04x), p=1.489e-16
+  [AM fix] K=2: REAL range/ATR mean=2.325 (n=2409) vs PLACEBO=2.190 (boi so 1.06x), p=5.013e-21
+  [AM fix] K=3: REAL range/ATR mean=3.346 (n=2409) vs PLACEBO=2.498 (boi so 1.34x), p=1.314e-121
+  [PM fix] K=1: REAL range/ATR mean=2.678 (n=2408) vs PLACEBO=1.855 (boi so 1.44x), p=1.505e-230
+  [PM fix] K=2: REAL range/ATR mean=2.849 (n=2407) vs PLACEBO=2.190 (boi so 1.30x), p=4.569e-143
+  [PM fix] K=3: REAL range/ATR mean=3.028 (n=2407) vs PLACEBO=2.498 (boi so 1.21x), p=4.525e-94
+
+==========================================================================================
+TEST 2 - Pre-fix run vs post-fix reversal (dung tuyen bo cu the cua literature)
+==========================================================================================
+  [AM fix] K=3,N=3, n=2410: Spearman rho=-0.0377 (p=0.0641), Pearson r=+0.0436 (p=0.0323) - ky vong AM (dao chieu) neu literature dung
+  [PM fix] K=3,N=3, n=2408: Spearman rho=+0.0116 (p=0.5688), Pearson r=-0.0146 (p=0.4727) - ky vong AM (dao chieu) neu literature dung
+
+==========================================================================================
+TEST 3 - Luat cu the: FADE huong pre-fix run tai bar fix, SL=2.0xATR, giu N bar
+==========================================================================================
+  [AM fix] K=1,N=1: n=2408, PnL rong TB=$-0.283, median=$-0.178, win=45.5%, permutation p(>0)=0.9939, vs placebo (n=3000, TB=$-0.068 neu co) Mann-Whitney p=0.8131
+  [AM fix] K=2,N=3: n=2409, PnL rong TB=$-0.262, median=$-0.419, win=46.7%, permutation p(>0)=0.9023, vs placebo (n=3000, TB=$-0.214 neu co) Mann-Whitney p=0.8931
+  [AM fix] K=3,N=6: n=2409, PnL rong TB=$-0.182, median=$-2.546, win=42.5%, permutation p(>0)=0.7209, vs placebo (n=3000, TB=$-0.149 neu co) Mann-Whitney p=0.9982
+  [AM fix] K=2,N=10: n=2408, PnL rong TB=$-0.309, median=$-3.301, win=39.1%, permutation p(>0)=0.8053, vs placebo (n=3000, TB=$-0.365 neu co) Mann-Whitney p=0.9996
+  [PM fix] K=1,N=1: n=2408, PnL rong TB=$-0.151, median=$-0.225, win=47.1%, permutation p(>0)=0.8647, vs placebo (n=3000, TB=$-0.068 neu co) Mann-Whitney p=0.8949
+  [PM fix] K=2,N=3: n=2406, PnL rong TB=$-0.190, median=$-0.248, win=47.3%, permutation p(>0)=0.8213, vs placebo (n=3000, TB=$-0.214 neu co) Mann-Whitney p=0.6165
+  [PM fix] K=3,N=6: n=2407, PnL rong TB=$-0.622, median=$-0.603, win=45.1%, permutation p(>0)=0.9901, vs placebo (n=3000, TB=$-0.149 neu co) Mann-Whitney p=0.7077
+  [PM fix] K=2,N=10: n=2406, PnL rong TB=$-0.027, median=$-0.352, win=48.2%, permutation p(>0)=0.5330, vs placebo (n=3000, TB=$-0.365 neu co) Mann-Whitney p=0.0299
+
+==========================================================================================
+TEST 4 - Straddle-breakout tai gio fix (dung methodology I3, giu nguyen tu Nhom I)
+==========================================================================================
+Luat: pre_range = high/low cua bar NGAY TRUOC gio fix. Trong K bar TU bar fix, ben nao
+bi pha TRUOC thi vao lenh theo huong do tai dung muc bi pha (bracket order). SL=2xATR,
+dong cung tai N bar sau entry (realized exit).
+  [AM fix] K=1,N=1: n=1762, PnL rong TB=$+0.036, median=$-0.119, win=47.8%, permutation p(>0)=0.3956, vs placebo (TB=$+0.271) Mann-Whitney p=0.7175
+  [AM fix] K=2,N=3: n=2038, PnL rong TB=$+0.050, median=$-0.420, win=47.7%, permutation p(>0)=0.4253, vs placebo (TB=$+0.381) Mann-Whitney p=0.9933
+  [AM fix] K=1,N=6: n=1761, PnL rong TB=$+0.533, median=$-1.994, win=44.1%, permutation p(>0)=0.0876, vs placebo (TB=$+0.581) Mann-Whitney p=0.9987
+  [AM fix] K=2,N=10: n=2037, PnL rong TB=$+0.407, median=$-3.262, win=39.6%, permutation p(>0)=0.1560, vs placebo (TB=$+0.922) Mann-Whitney p=0.9974
+  [PM fix] K=1,N=1: n=1806, PnL rong TB=$+0.774, median=$+0.093, win=50.8%, permutation p(>0)=0.0008, vs placebo (TB=$+0.271) Mann-Whitney p=0.0620
+  [PM fix] K=2,N=3: n=1971, PnL rong TB=$+0.948, median=$+0.056, win=50.8%, permutation p(>0)=0.0000, vs placebo (TB=$+0.381) Mann-Whitney p=0.0375
+  [PM fix] K=1,N=6: n=1806, PnL rong TB=$+1.121, median=$+0.256, win=51.0%, permutation p(>0)=0.0001, vs placebo (TB=$+0.581) Mann-Whitney p=0.0042
+  [PM fix] K=2,N=10: n=1971, PnL rong TB=$+1.050, median=$-0.347, win=48.2%, permutation p(>0)=0.0074, vs placebo (TB=$+0.922) Mann-Whitney p=0.0228
+
+==========================================================================================
+GHI CHU
+==========================================================================================
+- Day la test SO BO dau tien cho domain J (London Fix) - CHUA Confirm, chi la buoc
+  quyet dinh co dang dau tu them (bao gom lay lich nghi le London chinh xac hon,
+  kiem tra spread/slippage thuc te quanh 2 gio fix) hay khong.
+- 'B' (business day) trong pandas KHONG loai ngay le ngan hang Anh - co the co vai
+  ngay fix khong ton tai thuc su bi tinh nham la co du lieu binh thuong (rui ro nho,
+  pha loang tin hieu neu co chu khong tao tin hieu gia).

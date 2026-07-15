@@ -1,0 +1,9 @@
+G2 (volume thap): n=4400  long(fade sau swing-low)=2008  short(fade sau swing-high)=2392
+G2 THAT (SL_MULT=2.0): R gop TB=-0.0211R  win=62.5%
+
+Phan phoi null (N=200, random bar, DUNG ty le long/short 2008/2392):
+  Mean: +0.0022R  Median: +0.0017R  Std: 0.0083R
+  Percentile 5/25/50/75/95: [-0.01150546 -0.00279331  0.00174806  0.00749548  0.01567458]
+
+G2 THAT nam o percentile 0.0 trong phan phoi null nay
+  -> G2 THAP HON hoac bang trung vi random - can xem lai

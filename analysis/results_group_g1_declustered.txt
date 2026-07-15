@@ -1,0 +1,10 @@
+Equal-highs/lows: truoc decluster n=12401, sau decluster n=3144
+Single-swing: truoc decluster n=6100, sau decluster n=3999
+  [Equal-highs/lows] TRUOC decluster: n=12401, phan ung manh=2422 (19.53%)
+  [Equal-highs/lows] SAU decluster: n=3144, phan ung manh=517 (16.44%)
+  [Single-swing] TRUOC decluster: n=6100, phan ung manh=1213 (19.89%)
+  [Single-swing] SAU decluster: n=3999, phan ung manh=655 (16.38%)
+
+TRUOC decluster: Bang 2x2 (equal vs single): [[2422, 9979], [1213, 4887]], chi2=0.304, p=5.817e-01, ty le equal=19.53%, single=19.89%
+
+SAU decluster: Bang 2x2 (equal vs single): [[517, 2627], [655, 3344]], chi2=0.002, p=9.670e-01, ty le equal=16.44%, single=16.38%

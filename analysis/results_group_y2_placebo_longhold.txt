@@ -1,0 +1,22 @@
+=== PLACEBO: long NGAU NHIEN (n=11000, khong dieu kien wick_ratio) ===
+
+--- window=5 bar: n=11000 ---
+  R gop TB (PLACEBO)=+0.0251R  win=49.5%  p=0.0000 <-- p<0.05
+  R rong TB (PLACEBO, Standard $0.24)=-0.0080R  win=47.5%  p=0.8485
+
+--- window=10 bar: n=11000 ---
+  R gop TB (PLACEBO)=+0.0473R  win=46.8%  p=0.0000 <-- p<0.05
+  R rong TB (PLACEBO, Standard $0.24)=+0.0143R  win=45.8%  p=0.0795
+
+--- window=12 bar: n=11000 ---
+  R gop TB (PLACEBO)=+0.0510R  win=46.2%  p=0.0000 <-- p<0.05
+  R rong TB (PLACEBO, Standard $0.24)=+0.0180R  win=45.2%  p=0.0475 <-- p<0.05
+
+--- window=15 bar: n=11000 ---
+  R gop TB (PLACEBO)=+0.0700R  win=45.1%  p=0.0000 <-- p<0.05
+  R rong TB (PLACEBO, Standard $0.24)=+0.0369R  win=44.4%  p=0.0005 <-- p<0.05
+
+--- window=20 bar: n=11000 ---
+  R gop TB (PLACEBO)=+0.0923R  win=42.7%  p=0.0000 <-- p<0.05
+  R rong TB (PLACEBO, Standard $0.24)=+0.0593R  win=42.1%  p=0.0000 <-- p<0.05
+

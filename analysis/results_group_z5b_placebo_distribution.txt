@@ -1,0 +1,11 @@
+Phan phoi null (N=200 lan random long, n khop=11005, 5-bar window):
+  Mean cua phan phoi: +0.0250R
+  Median: +0.0252R
+  Std: 0.0066R
+  Min/Max: +0.0075R / +0.0444R
+  Percentile 5/25/50/75/95: [0.01509199 0.01981317 0.0251856  0.02900755 0.03659675]
+
+wick_ratio_down THAT: R gop = +0.0152R
+  -> nam o percentile 5.5 trong phan phoi null nay
+  -> ty le lan random CO R THAP HON HOAC BANG tin hieu that: 5.5%
+  CANH BAO: tin hieu that THAP HON trung vi cua random -> khong co gia tri dac thu, co the con TE HON random

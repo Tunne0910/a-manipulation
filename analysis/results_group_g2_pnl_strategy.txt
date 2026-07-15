@@ -1,0 +1,23 @@
+So bar H1: 55041, median tick_volume: 3876.0
+Tong so su kien pha (swing high + low): 14465
+So su kien co du lieu mo phong: 14464
+
+--- Volume THAP (< median, dung huong Wyckoff): n=4400 ---
+  PnL rong TB=$-0.3368, median=$+0.5110, win=60.3%, permutation p(>0)=1.0000
+
+--- Volume CAO (>= median, doi chung theo G2 goc): n=10064 ---
+  PnL rong TB=$-0.1309, median=$+1.0655, win=57.5%, permutation p(>0)=0.8154
+
+==========================================================================================
+So sanh truc tiep: Volume THAP co PnL cao hon Volume CAO co y nghia khong?
+==========================================================================================
+Mann-Whitney (low > high): p=1.0000
+Chenh lech PnL rong TB: -0.2059
+
+==========================================================================================
+GHI CHU
+==========================================================================================
+- Day la lan DAU TIEN G2 duoc do bang PnL thuc te (goc chi do ty le dao chieu nhi phan).
+- SL=2xATR + dong tai xac nhan dao chieu/het 5 bar - chua toi uu, chi la ban dau.
+- Neu Confirmed, buoc tiep theo: verify tick that + EA that qua Claude Code (dung quy trinh)
+  truoc khi tin, dung lap lai sai lam da xay ra voi I3/J-straddle.

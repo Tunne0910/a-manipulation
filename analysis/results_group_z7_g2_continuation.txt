@@ -1,0 +1,10 @@
+G2-continuation (volume thap): n=4400  long(theo swing-high bi pha)=2392  short(theo swing-low bi pha)=2008
+Continuation THAT (SL_MULT=2.0): R gop TB=+0.0336R  win=34.5%
+
+Phan phoi null (N=200, random bar, DUNG ty le long/short 2392/2008):
+  Mean: +0.0028R  Median: +0.0030R  Std: 0.0094R
+  Percentile 5/25/50/75/95: [-0.01334505 -0.00472107  0.00295818  0.00939131  0.01654941]
+
+Continuation THAT nam o percentile 100.0 trong phan phoi null nay
+(Doi chieu Z6: FADE cung entry set nam o percentile 0.0/200 — te nhat co the)
+  -> Continuation CAO HON trung vi random

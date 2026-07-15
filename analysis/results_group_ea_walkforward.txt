@@ -1,0 +1,81 @@
+GoldFadeBreakout EA - Walk-forward backtest results (2026-07-02)
+==================================================================
+
+Setup: XAUUSDm H1, MT5 Strategy Tester (Exness-MT5Trial7 demo), Model=1 (every tick
+based on real ticks where available). EA: MQL5/Experts/GoldFadeBreakout/GoldFadeBreakout.mq5
+(copy: analysis/ea_source/). Compile: 0 errors, 0 warnings.
+
+3 doan khong chong lan (dat truoc, khong doi):
+  Doan 1 (toi uu):  2017.02.27 -> 2020.12.31
+  Doan 2 (forward): 2021.01.01 -> 2023.12.31
+  Doan 3 (forward): 2024.01.01 -> 2026.07.01
+
+==================================================================
+BUOC 1: Grid search 24 to hop tren Doan 1 CHI (xem walkforward_optimize_log.txt,
+walkforward_pick_log.txt, report .htm rieng tung to hop trong ea_reports/opt_p1_*.htm)
+==================================================================
+
+Luoi: VolumeN in [250,500,750] x ATRPeriod in [14,21] x SLMult in [1.5,2.5] x TPMult in [2.5,4.0]
+(luoi VUA PHAI, khong exhaustive, do rang buoc thoi gian chay thuc te - ghi nhan trung thuc)
+
+Phat hien noi bat: MOI to hop co SL=TP=2.5 (risk:reward 1:1) deu co Sharpe DUONG manh
+(2.70 - 4.68); TAT CA 18 to hop con lai (SL != TP) deu co Sharpe am hoac gan 0. Ly giai
+hop ly (chua kiem chung sau): setup fade-fase-breakout du bao dung HUONG dao chieu ngan
+han voi ty le thang > 50%, nhung dao chieu thuc te thuong KHONG di xa (TP xa hon SL
+nhieu se khong voi toi), nen R:R 1:1 phu hop hon la co gang "an lon" bang TP rong.
+
+Tieu chi chon (dat TRUOC khi chay): Sharpe Ratio cao nhat trong so cac to hop co >=20
+lenh tren Doan 1 (nguong toi thieu de tranh to hop may man voi qua it lenh).
+--> 2 to hop co Sharpe cao nhat tuyet doi (4.68 va 4.46) bi LOAI vi chi co 19 lenh (<20)
+    - dung dung nguyen tac da dat truoc, KHONG chon so dep nhat khi mau qua nho.
+
+THAM SO DUOC CHON: VolumeN=750, ATRPeriod=14, SLMult=2.5, TPMult=2.5
+  Doan 1: 24 lenh, Net Profit=47.28, Profit Factor=1.76, Sharpe=3.24,
+          Balance DD Max=25.46 (0.25%), Expected Payoff=1.97
+
+==================================================================
+BUOC 2: Forward test tham so da CHOT (khong tune lai) tren Doan 2, Doan 3
+(walkforward_forward_log.txt, ea_reports/forward_p2_*.htm, forward_p3_*.htm)
+==================================================================
+
+Doan 2 (2021-2023): 7 lenh, Net Profit=30.35, Profit Factor=4.13, Sharpe=2.21,
+                     Balance DD Max=9.70 (0.10%), Expected Payoff=4.34
+  --> PF/Sharpe cao nhung n=7 QUA NHO de tin cay - it su kien "pha muc + volume thap
+      + trong khung gio + khong trung tin" xay ra trong 3 nam nay.
+
+Doan 3 (2024-2026): 20 lenh, Net Profit=42.58, Profit Factor=1.15 (gan hoa von),
+                     Sharpe=0.71 (yeu), Balance DD Max=83.88 (0.84% - GAP 8x so Doan 1/2),
+                     Expected Payoff=2.13
+  --> Hieu suat GIAM RO RET so Doan 1 (Sharpe 3.24 -> 0.71), drawdown tuong doi tang
+      manh. Trung khop voi giai doan bien dong cuc cao 2025-2026 da xac nhan o nhieu
+      cho khac trong du an (vd D1 range std=99.9 nam 2026, gia tang toi $5562 roi ve
+      ~$4000). CANH BAO: day la dau hieu ro rang can nghi ngo overfit/regime-specific
+      thay vi tin ngay hieu suat Doan 1, dung theo dung nguyen tac da dat ra truoc khi
+      backtest.
+
+==================================================================
+BUOC 3: Bien the median TINH (expanding, dung THAM SO ATR/SL/TP giong het Buoc 1-2,
+chi doi co che nguong volume) - so sanh truc tiep Rolling vs Static
+(walkforward_static_log.txt, ea_reports/static_p1/p2/p3_*.htm)
+==================================================================
+
+              Rolling (VolumeN=750)          Static (median mo rong)
+Doan 1:  24 lenh, PF=1.76, Sharpe=3.24   |  73 lenh, PF=1.29, Sharpe=1.89
+Doan 2:   7 lenh, PF=4.13, Sharpe=2.21   |   9 lenh, PF=1.75, Sharpe=0.77
+Doan 3:  20 lenh, PF=1.15, Sharpe=0.71   |   7 lenh, PF=0.50, Sharpe=-0.54 (LO TIEN)
+
+Ket luan (dinh luong, khong gia dinh truoc): bien the ROLLING vuot troi bien the STATIC
+o CA 3 doan, ro nhat o Doan 3 - dung xac nhan dinh luong moi lo ngai da neu trong
+phase6_strategy_spec.md muc 5b (median tinh gan nhu vo hieu trong giai doan 2025-2026
+vi volume noi chung da tang). Static o Doan 1 co NHIEU lenh hon han (73 vs 24) vi median
+mo rong con nho/de vuot qua o giai doan dau lich su test - phu hop voi ly giai da neu
+(median mo rong "hoc" duoc muc volume binh thuong cham hon rolling window co dinh).
+
+==================================================================
+Ghi chu ky thuat quan trong (xem rule_corrections.md de biet day du):
+- Strategy Tester chay trong sandbox Agent rieng, KHONG doc duoc MQL5/Files cua terminal
+  chinh - phai dung FILE_COMMON + luu file vao Terminal/Common/Files/.
+- Report .htm encoding UTF-16, luu vao goc data folder khi Report= la ten file don gian
+  (khong subfolder).
+- Phase 0.5 (walking skeleton) chua tung chay truoc day du roadmap.md yeu cau - da tu
+  lam bu truoc khi viet EA that.

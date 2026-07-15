@@ -1,0 +1,12 @@
+/sessions/zealous-hopeful-goldberg/mnt/A manipulation/analysis/test_group_x2_walkforward_confirm.py:61: UserWarning: no explicit representation of timezones available for np.datetime64
+  train_mask = time_arr < np.datetime64(SPLIT)
+Train: 28468 bar (2017-2021)  |  Test: 26573 bar (2022-2026)
+Nguong hoc tu TRAIN: wick_ratio_down quintile>=0.4791  regime_ratio tercile-cao>=1.1163
+
+=== TRAIN (2017-2021, chi de doi chieu - KHONG dung lam bang chung) ===
+  wick_ratio_down don le (train): n=5685  R gop TB=+0.0055R  win=47.6%  p=0.2995
+  wick_ratio_down + regime cao (train): n=1821  R gop TB=+0.0062R  win=49.0%  p=0.3250
+
+=== TEST THAT SU (2022-2026, out-of-sample, nguong da hoc tu train) ===
+  wick_ratio_down don le (test): n=5075  R gop TB=+0.0255R  win=49.4%  p=0.0145 <-- p<0.05
+  wick_ratio_down + regime cao (test): n=1677  R gop TB=+0.0322R  win=51.8%  p=0.0120 <-- p<0.05

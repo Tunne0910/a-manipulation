@@ -1,0 +1,23 @@
+M1 goc: n=100003  2026-03-20 20:00:00+00:00 -> 2026-07-02 17:43:00+00:00
+*** GIOI HAN: chi ~3,4 thang, 1 giai doan bien dong cao da biet - doc ket qua than trong ***
+
+Volume-bar (nguong=1370): n=16882 bar
+
+=== Giai thuyet 1: tuong quan wick_ratio vs return bar sau (volume-bar) ===
+  wick_up lag=1: n=16881  corr=-0.0058  p=0.4658  (ky vong AM (fade))
+  wick_down lag=1: n=16881  corr=+0.0047  p=0.5547  (ky vong DUONG (fade))
+  wick_up lag=2: n=16880  corr=-0.0127  p=0.0840  (ky vong AM (fade))
+  wick_down lag=2: n=16880  corr=-0.0002  p=0.9740  (ky vong DUONG (fade))
+  wick_up lag=3: n=16879  corr=-0.0076  p=0.3168  (ky vong AM (fade))
+  wick_down lag=3: n=16879  corr=+0.0007  p=0.9250  (ky vong DUONG (fade))
+
+Nguong quintile: wick_up>=0.4509  wick_down>=0.4507
+
+--- Fade wick_up cao (short): n=3373 ---
+  R gop TB=+0.0286R  win=51.2%  p(gop>0)=0.0080
+  R rong TB (Standard $0.24)=+0.0120R  p(rong>0)=0.1585
+
+--- Fade wick_down cao (long): n=3373 ---
+  R gop TB=+0.0019R  win=48.5%  p(gop>0)=0.4470
+  R rong TB (Standard $0.24)=-0.0147R  p(rong>0)=0.8685
+

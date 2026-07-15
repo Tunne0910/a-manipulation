@@ -1,0 +1,44 @@
+
+##########################################################################################
+# H1 - ATR TB=$6.1476
+##########################################################################################
+
+--- N=1 (decluster gap>=1): REAL n=5282 (tu 10065), PLACEBO n=4181 (tu 9692) ---
+  MFE:           edge=$+0.6580  p=0.0000  EDGE>SPREAD
+  Realized-exit: edge=$-0.1027  p=0.9584  khong du spread
+
+--- N=3 (decluster gap>=3): REAL n=4035 (tu 10065), PLACEBO n=3220 (tu 9692) ---
+  MFE:           edge=$+0.7471  p=0.0001  EDGE>SPREAD
+  Realized-exit: edge=$+0.1181  p=0.7091  khong du spread
+
+##########################################################################################
+# M5 - ATR TB=$4.7509
+##########################################################################################
+
+--- N=1 (decluster gap>=1): REAL n=8957 (tu 16688), PLACEBO n=4741 (tu 8164) ---
+  MFE:           edge=$+0.4725  p=0.0000  EDGE>SPREAD
+  Realized-exit: edge=$+0.0065  p=0.9867  khong du spread
+
+--- N=3 (decluster gap>=3): REAL n=6865 (tu 16688), PLACEBO n=3866 (tu 8164) ---
+  MFE:           edge=$+0.5023  p=0.0015  EDGE>SPREAD
+  Realized-exit: edge=$-0.0405  p=0.9857  khong du spread
+
+##########################################################################################
+# M1 - ATR TB=$2.7375
+##########################################################################################
+
+--- N=3 (decluster gap>=3): REAL n=6980 (tu 16780), PLACEBO n=3957 (tu 9102) ---
+  MFE:           edge=$+0.1533  p=0.1654  khong du spread
+  Realized-exit: edge=$-0.0325  p=0.9802  khong du spread
+
+--- N=5 (decluster gap>=5): REAL n=5950 (tu 16780), PLACEBO n=3475 (tu 9102) ---
+  MFE:           edge=$+0.1917  p=0.1007  khong du spread
+  Realized-exit: edge=$-0.0109  p=0.9607  khong du spread
+
+--- N=10 (decluster gap>=10): REAL n=4346 (tu 16780), PLACEBO n=2718 (tu 9102) ---
+  MFE:           edge=$+0.1610  p=0.6277  khong du spread
+  Realized-exit: edge=$-0.2040  p=0.9860  khong du spread
+
+--- N=20 (decluster gap>=20): REAL n=2869 (tu 16780), PLACEBO n=1984 (tu 9102) ---
+  MFE:           edge=$+0.5313  p=0.0862  EDGE>SPREAD
+  Realized-exit: edge=$+0.0988  p=0.6241  khong du spread

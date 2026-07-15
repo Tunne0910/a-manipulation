@@ -1,0 +1,18 @@
+So event (wick_ratio_down quintile 80%): n=11005
+
+--- Baseline (SL=2xATR co dinh, thoat dao chieu/5-bar) - dung S1 ---
+  n=11000  R gop=+0.0152R  win=48.5%  p=0.0215 <-- p<0.05
+  R rong (Standard $0.24)=-0.0176R  p=0.9825
+
+--- Bien the A: doi SL ve hoa von sau +1R ---
+  n=11000  R gop=+0.0158R  win=48.0%  p=0.0180 <-- p<0.05
+  R rong (Standard $0.24)=-0.0169R  p=0.9805
+
+--- Bien the B: trailing SL 1xATR sau +1R ---
+  n=11000  R gop=+0.0153R  win=48.9%  p=0.0180 <-- p<0.05
+  R rong (Standard $0.24)=-0.0174R  p=0.9855
+
+--- Bien the C: chot 50% tai +1R, nua con lai giu SL goc ---
+  n=11000  R gop=-0.0106R  win=48.7%  p=0.9320
+  R rong (Standard $0.24)=-0.0434R  p=1.0000
+

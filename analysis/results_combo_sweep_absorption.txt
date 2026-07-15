@@ -1,0 +1,28 @@
+M15 data: 100000 bar, 2022-04-11 07:30:00+00:00 -> 2026-07-06 16:30:00+00:00
+Volume spike threshold (mean+2std, full M15 sample): 7310.1
+So bar 'quan the 3b' (volume-spike + bar_dir!=0): 3468, nguong tercile THAP (hap thu): body_ratio < 0.343
+
+So su kien sweep xac nhan (M15, dedupe theo bar): 14531
+
+==========================================================================================
+KET QUA 3 NHOM
+==========================================================================================
+(a) sweep + absorption (huong = sweep-ham-y): n=268  mean_R=+0.0950  win%=54.1  [outlier-check +/-1%]->+0.0828  [split-half] +0.0960(n=134)/+0.0941(n=134)
+(b) sweep, KHONG absorption (huong = sweep-ham-y): n=14263  mean_R=-0.0161  win%=49.0  [outlier-check +/-1%]->-0.0215  [split-half] -0.0117(n=7131)/-0.0205(n=7132)
+(c) absorption NGOAI sweep (baseline 3b, huong = dao chieu bar): n=888  mean_R=+0.0554  win%=53.7  [outlier-check +/-1%]->+0.0589  [split-half] +0.0214(n=444)/+0.0893(n=444)
+
+--- So sanh giua 3 nhom (permutation test) ---
+  [Permutation (a) sweep+absorption vs (b) sweep khong absorption] n_real=268 n_other=14263 observed diff=+0.1111, p=0.2960
+  [Permutation (a) sweep+absorption vs (c) absorption-ngoai-sweep] n_real=268 n_other=888 observed diff=+0.0397, p=0.7233
+  [Permutation (b) sweep-khong-absorption vs (c) absorption-ngoai-sweep] n_real=14263 n_other=888 observed diff=-0.0715, p=0.2333
+
+--- Placebo domain-matched (bar ngau nhien, huong ngau nhien) ---
+Placebo (n khop nhom a): n=268  mean_R=+0.0790  win%=54.1  [outlier-check +/-1%]->+0.0807
+Placebo (n khop nhom c): n=888  mean_R=+0.0211  win%=52.0  [outlier-check +/-1%]->+0.0480
+  [Permutation (a) sweep+absorption vs placebo domain-matched] n_real=268 n_other=268 observed diff=+0.0160, p=0.8927
+  [Permutation (c) absorption-ngoai-sweep vs placebo domain-matched] n_real=888 n_other=888 observed diff=+0.0343, p=0.6127
+
+=== TOM TAT n ===
+(a) sweep+absorption: n=268
+(b) sweep khong absorption: n=14263
+(c) absorption ngoai sweep: n=888

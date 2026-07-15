@@ -1,0 +1,52 @@
+
+########## M15 (2022-04-11 -> nay, 4.24 nam) ##########
+n_bar=100,000  2022-04-11 07:30:00+00:00 -> 2026-07-06 16:30:00+00:00
+=== Giai thuyet 1: tuong quan wick_ratio vs return bar sau (Spearman, lag tinh bang BAR cua khung nay) ===
+  wick_ratio_up  lag=1: n=99999  corr=+0.0023  p=0.4713 (ky vong AM)
+  wick_ratio_down lag=1: n=99999  corr=-0.0078  p=0.0115 (ky vong DUONG) <-- p<0.05
+  wick_ratio_up  lag=2: n=99998  corr=-0.0007  p=0.8281 (ky vong AM)
+  wick_ratio_down lag=2: n=99998  corr=-0.0018  p=0.5652 (ky vong DUONG)
+  wick_ratio_up  lag=3: n=99997  corr=-0.0025  p=0.4303 (ky vong AM)
+  wick_ratio_down lag=3: n=99997  corr=-0.0018  p=0.5847 (ky vong DUONG)
+
+Nguong quintile top 20%: wick_ratio_up >= 0.4512, wick_ratio_down >= 0.4651
+
+=== Giai thuyet 2: R-multiple GOP (truoc phi), DA DECLUSTER (khong overlap cua so exit) ===
+
+--- Fade wick_ratio_up cao (short): n_candidate_tho=19997  n_sau_decluster=9972 (49.9% giu lai) ---
+  [Track A - R gop, truoc phi] TB=-0.0096R  win=47.4%  p(gop>0)=0.8885
+  [Track B - Standard (Observed, $0.24)] R rong TB=-0.0581R  win=44.8%  p(rong>0)=1.0000
+  [Track B - Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=-0.0237R  win=46.7%  p(rong>0)=0.9990
+  [Track B - Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=-0.0207R  win=46.9%  p(rong>0)=0.9965
+
+--- Fade wick_ratio_down cao (long): n_candidate_tho=20000  n_sau_decluster=9975 (49.9% giu lai) ---
+  [Track A - R gop, truoc phi] TB=+0.0165R  win=49.7%  p(gop>0)=0.0165
+  [Track B - Standard (Observed, $0.24)] R rong TB=-0.0314R  win=46.9%  p(rong>0)=1.0000
+  [Track B - Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=+0.0025R  win=48.9%  p(rong>0)=0.3820
+  [Track B - Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=+0.0055R  win=49.0%  p(rong>0)=0.2370
+
+########## M30 (2018-01-10 -> nay, 8.49 nam) ##########
+n_bar=100,000  2018-01-10 00:00:00+00:00 -> 2026-07-06 16:30:00+00:00
+=== Giai thuyet 1: tuong quan wick_ratio vs return bar sau (Spearman, lag tinh bang BAR cua khung nay) ===
+  wick_ratio_up  lag=1: n=99996  corr=+0.0018  p=0.5817 (ky vong AM)
+  wick_ratio_down lag=1: n=99996  corr=-0.0074  p=0.0230 (ky vong DUONG) <-- p<0.05
+  wick_ratio_up  lag=2: n=99995  corr=+0.0025  p=0.4333 (ky vong AM)
+  wick_ratio_down lag=2: n=99995  corr=-0.0054  p=0.0970 (ky vong DUONG)
+  wick_ratio_up  lag=3: n=99994  corr=+0.0016  p=0.5972 (ky vong AM)
+  wick_ratio_down lag=3: n=99994  corr=-0.0021  p=0.5177 (ky vong DUONG)
+
+Nguong quintile top 20%: wick_ratio_up >= 0.4485, wick_ratio_down >= 0.4719
+
+=== Giai thuyet 2: R-multiple GOP (truoc phi), DA DECLUSTER (khong overlap cua so exit) ===
+
+--- Fade wick_ratio_up cao (short): n_candidate_tho=19999  n_sau_decluster=9973 (49.9% giu lai) ---
+  [Track A - R gop, truoc phi] TB=-0.0103R  win=46.5%  p(gop>0)=0.9055
+  [Track B - Standard (Observed, $0.24)] R rong TB=-0.0568R  win=43.7%  p(rong>0)=1.0000
+  [Track B - Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=-0.0239R  win=45.8%  p(rong>0)=0.9995
+  [Track B - Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=-0.0210R  win=45.9%  p(rong>0)=0.9975
+
+--- Fade wick_ratio_down cao (long): n_candidate_tho=19995  n_sau_decluster=9949 (49.8% giu lai) ---
+  [Track A - R gop, truoc phi] TB=+0.0104R  win=49.1%  p(gop>0)=0.0885
+  [Track B - Standard (Observed, $0.24)] R rong TB=-0.0357R  win=46.2%  p(rong>0)=1.0000
+  [Track B - Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=-0.0030R  win=48.2%  p(rong>0)=0.6465
+  [Track B - Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=-0.0002R  win=48.4%  p(rong>0)=0.5030

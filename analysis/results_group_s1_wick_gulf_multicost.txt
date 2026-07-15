@@ -1,0 +1,30 @@
+=== Giai thuyet 1: tuong quan wick_ratio vs return bar sau (Spearman, chua dieu kien S/R) ===
+
+  wick_ratio_up  lag=1: n=55022  corr=+0.0071  p=0.0950  (ky vong AM (fade))
+  wick_ratio_down lag=1: n=55022  corr=-0.0138  p=0.0010  (ky vong DUONG (fade)) <-- p<0.05
+  wick_ratio_up  lag=2: n=55021  corr=+0.0105  p=0.0125  (ky vong AM (fade)) <-- p<0.05
+  wick_ratio_down lag=2: n=55021  corr=-0.0124  p=0.0040  (ky vong DUONG (fade)) <-- p<0.05
+  wick_ratio_up  lag=3: n=55020  corr=+0.0064  p=0.1354  (ky vong AM (fade))
+  wick_ratio_down lag=3: n=55020  corr=-0.0095  p=0.0295  (ky vong DUONG (fade)) <-- p<0.05
+
+=== Giai thuyet 2: R-multiple GOP (truoc phi) khi fade quintile wick_ratio cao nhat ===
+=== (tach rieng khoi cau hoi quan ly von - SL=2xATR o day CHI de chuan hoa R) ===
+
+Nguong quintile top 20%: wick_ratio_up >= 0.4474, wick_ratio_down >= 0.4751
+
+--- Fade wick_ratio_up cao (short): n=11003 ---
+  R gop TB (truoc phi, do CHAT LUONG TIN HIEU thuan)=-0.0151R  win=46.6%  p(gop>0)=0.9775
+  [Standard (Observed, $0.24)] R rong TB=$0.240/lenh -> -0.0489R  win=44.7%  p(rong>0)=1.0000
+  [Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=$0.070/lenh -> -0.0249R  win=46.1%  p(rong>0)=1.0000
+  [Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=$0.055/lenh -> -0.0228R  win=46.2%  p(rong>0)=0.9985
+  [Raw Spread neu spread that ~= Dukascopy 2020 ($0.40) + commission] R rong TB=$0.470/lenh -> -0.0813R  win=42.7%  p(rong>0)=1.0000
+  [Zero neu spread that ~= Dukascopy 2020 ($0.40) + commission] R rong TB=$0.455/lenh -> -0.0792R  win=42.8%  p(rong>0)=1.0000
+
+--- Fade wick_ratio_down cao (long): n=11000 ---
+  R gop TB (truoc phi, do CHAT LUONG TIN HIEU thuan)=+0.0152R  win=48.5%  p(gop>0)=0.0215
+  [Standard (Observed, $0.24)] R rong TB=$0.240/lenh -> -0.0176R  win=46.9%  p(rong>0)=0.9825
+  [Raw Spread tot nhat (spread~0 + $7/lot commission)] R rong TB=$0.070/lenh -> +0.0056R  win=48.1%  p(rong>0)=0.2260
+  [Zero tot nhat (spread~0 + $5.5/lot commission)] R rong TB=$0.055/lenh -> +0.0077R  win=48.2%  p(rong>0)=0.1570
+  [Raw Spread neu spread that ~= Dukascopy 2020 ($0.40) + commission] R rong TB=$0.470/lenh -> -0.0490R  win=45.1%  p(rong>0)=1.0000
+  [Zero neu spread that ~= Dukascopy 2020 ($0.40) + commission] R rong TB=$0.455/lenh -> -0.0469R  win=45.2%  p(rong>0)=1.0000
+

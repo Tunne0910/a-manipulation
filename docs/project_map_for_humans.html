@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ dễ hiểu của project</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --ink: #1d1f1b;
+      --muted: #60645c;
+      --line: #d8d8cf;
+      --soft: #ecece3;
+      --gold: #d9a441;
+      --green: #4f8f68;
+      --blue: #4f75a8;
+      --red: #b85c50;
+      --purple: #8266a3;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-top: 34px;
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      margin: 8px 0 0;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--soft);
+      font-family: Consolas, "Liberation Mono", monospace;
+      font-size: 0.94em;
+    }
+
+    .intro {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .subtitle {
+      max-width: 840px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .plain-warning {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--red);
+      background: #fff4f1;
+      color: #4d241f;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .dot.green { background: var(--green); }
+    .dot.blue { background: var(--blue); }
+    .dot.red { background: var(--red); }
+    .dot.purple { background: var(--purple); }
+
+    .story {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 190px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      width: 14px;
+      border-top: 3px solid var(--line);
+    }
+
+    .number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 12px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #2d2107;
+      font-weight: 700;
+    }
+
+    .step:nth-child(2) .number { background: var(--green); color: #08210f; }
+    .step:nth-child(3) .number { background: var(--blue); color: #071528; }
+    .step:nth-child(4) .number { background: var(--purple); color: #160d21; }
+    .step:nth-child(5) .number { background: var(--red); color: #2b0a07; }
+
+    .small {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .card ul,
+    .wide-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .card li,
+    .wide-card li {
+      margin: 6px 0;
+    }
+
+    .flow {
+      margin-top: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .flow-box {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .arrow {
+      text-align: center;
+      color: var(--muted);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .wide-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .owner-table {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .owner-table th,
+    .owner-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .owner-table th {
+      background: var(--soft);
+    }
+
+    .owner-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .footer-note {
+      margin: 30px 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .story,
+      .two-col,
+      .map-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .step:not(:last-child)::after {
+        display: none;
+      }
+
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 560px) {
+      main {
+        padding: 14px;
+      }
+
+      .intro,
+      .flow,
+      .card,
+      .wide-card {
+        padding: 14px;
+      }
+
+      .owner-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <h1>Bản đồ dễ hiểu của project</h1>
+      <p class="subtitle">Hãy nghĩ project này như một dây chuyền: dữ liệu đi vào, script đọc và cập nhật trạng thái, người + AI đọc bối cảnh, Mduc quyết định, rồi mọi thứ được ghi log để học lại sau.</p>
+      <div class="plain-warning">
+        Bản đồ này chỉ giải thích project chạy thế nào. Nó không phân tích thị trường, không nói nên mua hay bán.
+      </div>
+      <div class="legend" aria-label="Chú giải màu">
+        <span class="pill"><span class="dot"></span>Ý tưởng và luật đọc</span>
+        <span class="pill"><span class="dot green"></span>Dữ liệu</span>
+        <span class="pill"><span class="dot blue"></span>Script tự chạy</span>
+        <span class="pill"><span class="dot purple"></span>Màn hình xem nhanh</span>
+        <span class="pill"><span class="dot red"></span>Quyết định và nhật ký</span>
+      </div>
+    </section>
+
+    <h2>1. Câu chuyện 5 bước</h2>
+    <section class="story" aria-label="Câu chuyện 5 bước của project">
+      <article class="step">
+        <div class="number">1</div>
+        <h3>Luật đọc thị trường</h3>
+        <p>Project có các tài liệu nói cách đọc bối cảnh và cách ra quyết định.</p>
+        <p class="small">Mở: <code>docs/foundations</code>, <code>docs/method</code></p>
+      </article>
+      <article class="step">
+        <div class="number">2</div>
+        <h3>Dữ liệu thô</h3>
+        <p>Giá, tick, lịch tin, DXY, BTC, dữ liệu mẫu từ BingX nằm trong thư mục dữ liệu.</p>
+        <p class="small">Mở: <code>data/</code></p>
+      </article>
+      <article class="step">
+        <div class="number">3</div>
+        <h3>Script đọc và kiểm tra</h3>
+        <p>Script trong <code>mcp/</code> đọc dữ liệu sống. Script trong <code>analysis/</code> dùng cho nghiên cứu và test.</p>
+        <p class="small">Mở: <code>mcp/</code>, <code>analysis/</code></p>
+      </article>
+      <article class="step">
+        <div class="number">4</div>
+        <h3>Trạng thái hiện tại</h3>
+        <p>Script tự ghi file trạng thái và dashboard để xem nhanh tình hình hệ thống.</p>
+        <p class="small">Mở: <code>system_status.html</code>, <code>mcp/*_state.json</code></p>
+      </article>
+      <article class="step">
+        <div class="number">5</div>
+        <h3>Quyết định và học lại</h3>
+        <p>Quyết định vào lệnh, không vào lệnh, memo và bài học được ghi lại để review.</p>
+        <p class="small">Mở: <code>trade_journal.csv</code>, <code>no_trade_log.csv</code>, <code>logs/</code></p>
+      </article>
+    </section>
+
+    <h2>2. Nếu chỉ muốn biết nên mở file nào</h2>
+    <section class="map-grid">
+      <article class="wide-card">
+        <span class="tag">Bắt đầu đọc</span>
+        <h3>Hiểu project là gì</h3>
+        <ul>
+          <li><code>README.md</code>: giải thích tổng quan.</li>
+          <li><code>docs/foundations/master_strategy_synthesis.md</code>: bản tổng hợp lớn.</li>
+          <li><code>docs/foundations/decision_hierarchy.md</code>: các tầng quyết định nối nhau thế nào.</li>
+        </ul>
+      </article>
+      <article class="wide-card">
+        <span class="tag">Xem hệ thống sống</span>
+        <h3>Hiện máy đang theo dõi gì</h3>
+        <ul>
+          <li><code>system_status.html</code>: màn hình xem nhanh.</li>
+          <li><code>watch_levels.csv</code>: các mức giá đang/đã theo dõi.</li>
+          <li><code>mcp/watch_levels_state.json</code>: mức nào đã bắn báo động.</li>
+        </ul>
+      </article>
+      <article class="wide-card">
+        <span class="tag">Sửa hoặc kiểm tra code</span>
+        <h3>Script nào làm gì</h3>
+        <ul>
+          <li><code>docs/system/system_architecture.md</code>: hợp đồng input/output của từng script.</li>
+          <li><code>mcp/</code>: script đọc dữ liệu sống và ghi dashboard.</li>
+          <li><code>analysis/</code>: script test, cost gate, fetch dữ liệu.</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2>3. Luồng chạy thật, nói bằng lời thường</h2>
+    <section class="flow" aria-label="Luồng chạy thật">
+      <div class="flow-row">
+        <div class="flow-box">
+          <h3>MT5 và dữ liệu ngoài</h3>
+          <p>Đây là nguồn số liệu: giá XAUUSD, swing, tick, BTC/BingX, lịch tin.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box">
+          <h3>Script tự chạy</h3>
+          <p><code>live_state_writer.py</code> cập nhật dashboard. <code>alert_watcher.py</code> bắn báo động khi giá chạm mức theo dõi.</p>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box">
+          <h3>Dashboard và state file</h3>
+          <p><code>system_status.html</code> là màn hình xem nhanh. Các file <code>mcp/*_state.json</code> là dữ liệu máy đọc được.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box">
+          <h3>Cowork đọc thị trường</h3>
+          <p>Cowork dùng phương pháp trong tài liệu để viết Decision Memo. Codex không tự kết luận hướng lệnh.</p>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-box">
+          <h3>Mduc quyết định</h3>
+          <p>Mduc là người quyết định cuối: vào, không vào, thoát, hoặc chờ thêm.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box">
+          <h3>Ghi lại để học</h3>
+          <p>Lệnh thật vào <code>trade_journal.csv</code>. Quyết định không vào vào <code>no_trade_log.csv</code>. Quyết định hệ thống vào <code>logs/decision_log.md</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <h2>4. Ai được ghi file nào</h2>
+    <table class="owner-table">
+      <thead>
+        <tr>
+          <th>Ai / cái gì</th>
+          <th>Được ghi</th>
+          <th>Ý nghĩa đơn giản</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cowork / Mduc</td>
+          <td><code>watch_levels.csv</code>, <code>trade_journal.csv</code>, <code>no_trade_log.csv</code>, <code>mcp/decision_memos_log.json</code>, <code>mcp/upcoming_events.json</code></td>
+          <td>Những file cần ý định của người hoặc memo thủ công.</td>
+        </tr>
+        <tr>
+          <td>Script tự chạy</td>
+          <td><code>mcp/*_state.json</code>, <code>system_status.html</code>, <code>data/*_market_samples.csv</code></td>
+          <td>Những file máy cập nhật đều đặn. Không sửa tay nếu không có lý do rất rõ.</td>
+        </tr>
+        <tr>
+          <td>Codex / Claude Code</td>
+          <td><code>mcp/*.py</code>, <code>analysis/*.py</code>, tài liệu khi được yêu cầu</td>
+          <td>Chạy script, sửa code, dựng công cụ. Không tự phân tích hướng lệnh.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Tóm tắt thư mục</h2>
+    <section class="two-col">
+      <article class="card">
+        <h3>Thư mục dễ hiểu</h3>
+        <ul>
+          <li><code>docs/</code>: bộ não giấy của project.</li>
+          <li><code>data/</code>: kho số liệu.</li>
+          <li><code>mcp/</code>: phần chạy sống trên máy.</li>
+          <li><code>analysis/</code>: phòng thí nghiệm.</li>
+          <li><code>logs/</code>: lịch sử quyết định và bài học.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>File xem nhanh nhất</h3>
+        <ul>
+          <li><code>system_status.html</code>: tình trạng hiện tại.</li>
+          <li><code>docs/project_map_for_humans.html</code>: bản đồ này.</li>
+          <li><code>docs/project_knowledge_graph.md</code>: bản graph chi tiết hơn cho người kỹ thuật.</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer-note">Bản này cố ý bỏ qua <code>archive/</code> và gom các file report sinh tự động thành nhóm để người mới không bị lạc.</p>
+  </main>
+</body>
+</html>

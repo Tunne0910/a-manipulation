@@ -1,0 +1,32 @@
+So bar H1: 55041, median tick_volume: 3876.0
+Tong so su kien pha: 14465
+So swing break volume CAO: 10065, volume THAP: 4400
+So bar placebo (volume cao, co huong ro rang): 27515
+
+==========================================================================================
+H1 - MFE chuan hoa ATR: swing break volume CAO (REAL) vs bar volume cao BAT KY (PLACEBO)
+==========================================================================================
+
+N=1: real n=10064, mean_MFE/ATR=0.7800, median=0.5295
+       placebo n=27509, mean_MFE/ATR=0.6030, median=0.4124
+       Mann-Whitney (real > placebo): p=3.698e-96   Welch t-test: p=3.710e-90
+
+N=3: real n=10064, mean_MFE/ATR=1.2193, median=0.8752
+       placebo n=27509, mean_MFE/ATR=1.0213, median=0.7010
+       Mann-Whitney (real > placebo): p=3.241e-51   Welch t-test: p=2.238e-46
+
+N=5: real n=10064, mean_MFE/ATR=1.5042, median=1.1099
+       placebo n=27509, mean_MFE/ATR=1.3313, median=0.9216
+       Mann-Whitney (real > placebo): p=2.242e-31   Welch t-test: p=6.469e-25
+
+N=10: real n=10064, mean_MFE/ATR=2.0638, median=1.4751
+       placebo n=27509, mean_MFE/ATR=1.8635, median=1.3217
+       Mann-Whitney (real > placebo): p=2.058e-14   Welch t-test: p=1.757e-16
+
+==========================================================================================
+Doi chieu: swing break volume THAP (tu G2, da biet it 'chay tiep' hon) - lam chuan so sanh
+==========================================================================================
+N=1: swing break volume THAP, n=4400, mean_MFE/ATR=0.6180
+N=3: swing break volume THAP, n=4400, mean_MFE/ATR=1.1176
+N=5: swing break volume THAP, n=4400, mean_MFE/ATR=1.4909
+N=10: swing break volume THAP, n=4400, mean_MFE/ATR=2.2697

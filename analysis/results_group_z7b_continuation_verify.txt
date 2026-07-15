@@ -1,0 +1,33 @@
+Tong: n=4400  R gop TB=+0.0336R  win=34.5% (doi chieu Z7: +0.0336R)
+
+=== 1. R gop theo NAM ===
+  2017: n= 461  R gop TB=+0.0668R  win=32.8%
+  2018: n= 722  R gop TB=+0.0223R  win=34.9%
+  2019: n=1234  R gop TB=+0.0337R  win=38.2%
+  2020: n= 547  R gop TB=+0.1053R  win=36.9%
+  2021: n= 494  R gop TB=-0.0414R  win=30.4%
+  2022: n= 383  R gop TB=-0.0469R  win=28.2%
+  2023: n= 398  R gop TB=+0.1276R  win=35.9%
+  2024: n= 146  R gop TB=-0.0500R  win=29.5%
+  2025: n=  15  R gop TB=-0.2286R  win=0.0%
+
+  Khong co trade nao trong giai doan ATH-crash
+  LOAI BO giai doan crash: n=4400  R gop TB=+0.0336R  (toan mau: +0.0336R)
+
+=== 2. Outlier / tail ===
+  Top 10 lenh thang lon nhat (R): [5.856, 5.856, 4.417, 4.405, 4.405, 4.293, 4.292, 4.279, 4.279, 4.246]
+  Loai top 1% (44 lenh) thang lon nhat: R gop TB=-0.0048R  (con AM)
+  Loai top 5% (220 lenh) thang lon nhat: R gop TB=-0.0910R  (con AM)
+
+=== 3. Split-half theo thoi gian (placebo rieng tung nua) ===
+  Moc giua khoang du lieu: 2021-10-29 19:30:00
+
+  Nua DAU  (2017-02-27 -> moc giua): n=3345 (long/short=1830/1515)
+    R gop TB=+0.0392R  win=35.8%
+    Null (N=200, bar trong dung nua nay): mean=+0.0019R  std=0.0106R  p95=+0.0182R
+    -> percentile 100.0/200
+
+  Nua SAU  (moc giua -> 2026-07): n=1055 (long/short=562/493)
+    R gop TB=+0.0156R  win=30.5%
+    Null (N=200, bar trong dung nua nay): mean=+0.0011R  std=0.0191R  p95=+0.0320R
+    -> percentile 78.0/200

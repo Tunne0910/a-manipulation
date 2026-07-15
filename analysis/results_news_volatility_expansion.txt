@@ -1,0 +1,29 @@
+
+##########################################################################################
+# H1 - n bar=55041, ATR TB=$6.1476, so su kien=315
+##########################################################################################
+
+K=1 bar: REAL n=312 range/ATR mean=3.9533 | PLACEBO n=3000 range/ATR mean=1.5151 | boi so=2.61x
+  chenh lech=$+14.9891  Mann-Whitney p=1.27e-127  Welch p=4.16e-76
+
+K=2 bar: REAL n=312 range/ATR mean=4.4919 | PLACEBO n=3000 range/ATR mean=1.8820 | boi so=2.39x
+  chenh lech=$+16.0447  Mann-Whitney p=1.01e-118  Welch p=4.21e-72
+
+K=3 bar: REAL n=312 range/ATR mean=4.8018 | PLACEBO n=3000 range/ATR mean=2.2182 | boi so=2.16x
+  chenh lech=$+15.8830  Mann-Whitney p=5.71e-106  Welch p=2.36e-65
+
+##########################################################################################
+# M5 - n bar=100000, ATR TB=$4.7509, so su kien=47
+##########################################################################################
+
+K=1 bar: REAL n=44 range/ATR mean=4.5016 | PLACEBO n=3000 range/ATR mean=1.4518 | boi so=3.10x
+  chenh lech=$+14.4891  Mann-Whitney p=3.69e-26  Welch p=2.53e-13
+
+K=3 bar: REAL n=44 range/ATR mean=4.9654 | PLACEBO n=3000 range/ATR mean=2.1121 | boi so=2.35x
+  chenh lech=$+13.5558  Mann-Whitney p=1.04e-23  Welch p=6.17e-12
+
+K=6 bar: REAL n=44 range/ATR mean=5.6006 | PLACEBO n=3000 range/ATR mean=2.8807 | boi so=1.94x
+  chenh lech=$+12.9223  Mann-Whitney p=1.07e-19  Welch p=8.85e-11
+
+K=12 bar: REAL n=44 range/ATR mean=7.1675 | PLACEBO n=3000 range/ATR mean=4.0737 | boi so=1.76x
+  chenh lech=$+14.6980  Mann-Whitney p=3.90e-15  Welch p=6.10e-09

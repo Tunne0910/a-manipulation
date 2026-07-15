@@ -1,0 +1,27 @@
+H1 data (>=2017-02-27): 55041 bar
+E3 spike threshold (mean+2std H1 full-sample): 20271.5  (1875 bar spike, 3.41%)
+Session overlap [12-15h GMT]: 9639 bar (17.51%)
+Co it nhat 1 trigger (spike HOAC overlap): 10630 bar (19.31%)
+
+So su kien OB (impulsive+retest, truoc loc trigger): n=8631
+
+==========================================================================================
+KET QUA
+==========================================================================================
+(i) OB + CO trigger that (spike hoac overlap): n=3938  mean_R=-0.0182  win%=50.7  [outlier-check +/-1%]->-0.0297  [split-half] -0.0344(n=1969)/-0.0020(n=1969)
+     -- subset co E3 spike (co the trung overlap): n=783  mean_R=-0.0304  win%=53.0  [outlier-check +/-1%]->-0.0173
+     -- subset co session overlap (co the trung spike): n=3547  mean_R=-0.0305  win%=50.2  [outlier-check +/-1%]->-0.0441
+(ii) OB, KHONG trigger: n=4693  mean_R=-0.0095  win%=51.8  [outlier-check +/-1%]->-0.0033  [split-half] -0.0440(n=2346)/+0.0249(n=2347)
+
+--- So sanh (i) vs (ii) ---
+  [Permutation (i) OB+trigger vs (ii) OB-khong-trigger] n_real=3938 n_other=4693 observed diff=-0.0087, p=0.8033
+
+--- Placebo domain-matched (bar ngau nhien CUNG trang thai trigger, huong ngau nhien) ---
+Placebo trigger-matched (n khop nhom i): n=3938  mean_R=+0.0055  win%=49.9  [outlier-check +/-1%]->+0.0031
+Placebo no-trigger-matched (n khop nhom ii): n=4693  mean_R=+0.0146  win%=50.5  [outlier-check +/-1%]->+0.0151
+  [Permutation (i) OB+trigger vs placebo trigger-matched] n_real=3938 n_other=3938 observed diff=-0.0237, p=0.5300
+  [Permutation (ii) OB-khong-trigger vs placebo no-trigger-matched] n_real=4693 n_other=4693 observed diff=-0.0242, p=0.3993
+
+=== TOM TAT n ===
+(i) OB+trigger: n=3938  (spike-subset n=783, overlap-subset n=3547)
+(ii) OB khong trigger: n=4693

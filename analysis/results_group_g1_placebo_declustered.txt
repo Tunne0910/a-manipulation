@@ -1,0 +1,26 @@
+So bar H1: 55041
+So co hoi (real events, tong equal+single): 21497
+Real: hoan thanh sweep-and-reverse TRUOC decluster: n=18501, SAU decluster: n=4847
+Placebo (muc gia ngau nhien +-2%, cung thoi diem/huong): TRUOC decluster: n=15909, SAU decluster: n=4350
+
+==========================================================================================
+TRUOC decluster: real swing (gop) vs placebo (muc gia ngau nhien, cung pipeline)
+==========================================================================================
+Bang 2x2: [[3635, 14866], [3502, 12407]]
+chi2=28.962, p=7.381e-08
+Ty le phan ung manh: real=19.65% vs placebo=22.01% (chenh lech -2.37 diem %)
+
+==========================================================================================
+SAU decluster: real swing (gop) vs placebo (muc gia ngau nhien, cung pipeline) - KET QUA CHINH
+==========================================================================================
+Bang 2x2: [[744, 4103], [718, 3632]]
+chi2=2.206, p=1.375e-01
+Ty le phan ung manh: real=15.35% vs placebo=16.51% (chenh lech -1.16 diem %)
+
+==========================================================================================
+KET LUAN (placebo dong domain - kiem soat volatility clustering C1/C2)
+==========================================================================================
+-> Sau khi ca 2 ben deu decluster, KHONG con khac biet co y nghia (hoac doi huong)
+   giua real swing va placebo muc gia ngau nhien -> hieu ung con lai o script
+   'vs vung trong' (+3.07 diem %) that ra la volatility clustering (C1/C2) doi lot,
+   khong dac thu cho equal-highs/lows -> Reject dut diem toan bo G1.

@@ -1,0 +1,13 @@
+=== So sanh: wick_ratio_down don le vs cascade (Layer1 AND Layer2 AND Layer3) ===
+
+wick_ratio_down DON LE (khong dieu kien them, doi chieu voi Nhom S): n(sau decluster)=5493  R gop=+0.0180R  win=48.4%  p(gop>0)=0.0550
+    R rong [Standard (Observed, $0.24)]=-0.0149R  p(rong>0)=0.9000
+
+wick_ratio_down + Layer1 (London-NY overlap): n(sau decluster)=1422  R gop=+0.0163R  win=47.9%  p(gop>0)=0.2455
+    R rong [Standard (Observed, $0.24)]=-0.0166R  p(rong>0)=0.7525
+
+wick_ratio_down + Layer2 (sau volume spike E3): n(sau decluster)=2394  R gop=+0.0144R  win=49.0%  p(gop>0)=0.1810
+    R rong [Standard (Observed, $0.24)]=-0.0148R  p(rong>0)=0.8195
+
+CASCADE DAY DU: wick_ratio_down + overlap + sau volume spike: n(sau decluster)=1014  R gop=+0.0231R  win=49.3%  p(gop>0)=0.1820
+    R rong [Standard (Observed, $0.24)]=-0.0067R  p(rong>0)=0.6160

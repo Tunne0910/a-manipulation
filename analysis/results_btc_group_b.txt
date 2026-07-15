@@ -1,0 +1,193 @@
+
+====================================================================================================
+B1-BTC — Ban do SL cau truc M15 + feasibility $200
+====================================================================================================
+Verify vi du tay: gia=64000, SL cau truc=320 (0,5%)
+  required_gross_R hold=3 ngay conservative = 1.6300 (ky vong 1.63)
+  risk $4, SL=320 -> qty=0.0125 BTC (ky vong 0.0125), notional=$800.00 (ky vong 800), margin@20x=$40.00 (ky vong 40)
+  KHOP dung vi du tay.
+
+So bar M15 BTC: 227808
+Sample rate: 1/20 bar -> 11391 bar ung vien
+So bar bi bo qua (khong tim du 2 swing trong cap 5000 bar nguoc, hoac SL_distance=0): 87
+So mau cuoi cung (SHORT+LONG): 22608
+
+====================================================================================================
+Bang B1.1 — Phan phoi SL cau truc (khoang cach toi swing gan nhat)
+====================================================================================================
+$ SL_distance: median=193.5000  P25=74.7000  P75=434.4000  P05=17.5000  P95=1150.6300
+% SL_distance (cua gia): median=0.4828  P25=0.2406  P75=0.9016  P05=0.0655  P95=2.2546
+
+====================================================================================================
+Bang B1.2 — % feasible theo tung Muc risk (granularity + margin @ leverage=20x, von=$200)
+====================================================================================================
+Muc 1 - Tham do ($2)                   | granularity-feasible: 100.0%  | trong do margin<=200$:  96.6%  | feasible tong:  96.6%  | median notional=$394.50  median margin=$19.72
+Muc 2 - Da khung ($4)                  | granularity-feasible: 100.0%  | trong do margin<=200$:  91.4%  | feasible tong:  91.4%  | median notional=$744.04  median margin=$37.20
+Muc 3 - Full confluence ($6)           | granularity-feasible: 100.0%  | trong do margin<=200$:  85.9%  | feasible tong:  85.9%  | median notional=$1047.32  median margin=$52.37
+Ngan sach thu nghiem ($15)             | granularity-feasible: 100.0%  | trong do margin<=200$:  60.0%  | feasible tong:  60.0%  | median notional=$1895.68  median margin=$94.78
+
+====================================================================================================
+Bang B1.3 — Phan phoi required_gross_R (conservative funding) theo Muc x hold_days
+====================================================================================================
+Muc 1 - Tham do ($2)                   | hold= 1 ngay | median=1.508R  P75=1.746R  P95=2.585R
+Muc 1 - Tham do ($2)                   | hold= 3 ngay | median=1.627R  P75=1.976R  P95=3.201R
+Muc 1 - Tham do ($2)                   | hold=10 ngay | median=2.044R  P75=2.777R  P95=5.357R
+Muc 2 - Da khung ($4)                  | hold= 1 ngay | median=1.493R  P75=1.690R  P95=2.165R
+Muc 2 - Da khung ($4)                  | hold= 3 ngay | median=1.605R  P75=1.893R  P95=2.587R
+Muc 2 - Da khung ($4)                  | hold=10 ngay | median=1.997R  P75=2.604R  P95=4.065R
+Muc 3 - Full confluence ($6)           | hold= 1 ngay | median=1.478R  P75=1.641R  P95=1.945R
+Muc 3 - Full confluence ($6)           | hold= 3 ngay | median=1.583R  P75=1.822R  P95=2.266R
+Muc 3 - Full confluence ($6)           | hold=10 ngay | median=1.950R  P75=2.453R  P95=3.388R
+Ngan sach thu nghiem ($15)             | hold= 1 ngay | median=1.414R  P75=1.488R  P95=1.570R
+Ngan sach thu nghiem ($15)             | hold= 3 ngay | median=1.490R  P75=1.598R  P95=1.718R
+Ngan sach thu nghiem ($15)             | hold=10 ngay | median=1.756R  P75=1.982R  P95=2.235R
+
+====================================================================================================
+Bang B1.4 — Nhip swing (khoang cach swing-to-swing cung loai)
+====================================================================================================
+Swing HIGH (n=31686):
+  bar-gap: median=6.0  P25=4.0  P75=9.0
+  $ thay doi: median=106.67  P25=35.70  P75=273.50
+  % thay doi: median=0.275%  P25=0.111%  P75=0.612%
+Swing LOW (n=31485):
+  bar-gap: median=6.0  P25=5.0  P75=9.0
+  $ thay doi: median=114.30  P25=39.53  P75=297.90
+  % thay doi: median=0.299%  P25=0.123%  P75=0.668%
+
+====================================================================================================
+B3-BTC — Hang so volatility tercile (calibration)
+====================================================================================================
+constants_calculated_on = 2026-07-12
+DISCLAIMER threshold-expiry: nguong tercile la PHAN VI cua ty le ATR14/median200 tren MAU LICH SU tinh den ngay tren — SE LOI THOI khi che do bien dong thi truong dich chuyen (bai hoc filter drift, xem rule_corrections.md). Truoc khi dua vao context snapshot song, phai kiem tra lai tinh on dinh qua thoi gian, khong dung vinh vien nhu hang so co dinh.
+
+--- M15 ---
+  Toan mau (n=227595, tu 2020-01-01 00:00:00+00:00 den 2026-06-30 23:45:00+00:00): q33=0.8455  q66=1.1851
+  Subset >= 2023-01-01 (n=122592): q33=0.8250  q66=1.2339
+
+--- H1 ---
+  Toan mau (n=56739, tu 2020-01-01 00:00:00+00:00 den 2026-06-30 23:00:00+00:00): q33=0.8538  q66=1.1275
+  Subset >= 2023-01-01 (n=30648): q33=0.8431  q66=1.1359
+
+--- D1 ---
+  Toan mau (n=2160, tu 2020-01-01 00:00:00+00:00 den 2026-06-30 00:00:00+00:00): q33=0.8222  q66=1.1944
+  Subset >= 2023-01-01 (n=1277): q33=0.8686  q66=1.2692
+
+====================================================================================================
+B2-BTC — Hanh vi sau pha vo swing M15 (hypothesis, placebo bat buoc)
+====================================================================================================
+Tercile (M15, tinh rieng cho B2, q33=0.8455 q66=1.1851, n_valid=227595)
+Tong so su kien pha vo (ca 2 huong): 62184
+Sample: 1/5 su kien theo thu tu break_bar -> 12437 su kien dua vao phan tich (cong bo ro de khong che giau — n con lai van du lon cho thong ke on dinh)
+So su kien dung duoc (co du forward window + tercile hop le): 12423
+So su kien bo qua vi thieu forward window: 4
+So su kien khong tim duoc placebo hop le (trong 200 lan thu): 756
+
+====================================================================================================
+Bang B2.1 — Continuation vs Reversal, real vs placebo, theo huong x k
+====================================================================================================
+
+=== PHA DINH (breakout len) ===
+  k=4 (1h), n_real=6271  n_placebo=5924
+    CONTINUATION: real mean_return=-0.00005  mean_MFE=0.00582  mean_MAE=0.00493  |  placebo mean_return=+0.00007
+  [Permutation PHA DINH (breakout len) k=4 continuation vs placebo] n_real=6271 n_other=5924 observed diff=-0.0001, p=0.3620
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=+0.00005  mean_MFE=0.00493  mean_MAE=0.00582  |  placebo mean_return=-0.00007
+    [Guard Z7 - PHA DINH (breakout len) k=4 continuation]
+      nam 2020: n=  968  mean=+0.00016
+      nam 2021: n=  956  mean=+0.00000
+      nam 2022: n=  943  mean=-0.00020
+      nam 2023: n= 1012  mean=-0.00001
+      nam 2024: n=  993  mean=-0.00018
+      nam 2025: n=  946  mean=+0.00010
+      nam 2026: n=  453  mean=-0.00035
+      -> 57% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=-0.00003  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=-0.00013  (dau GIU NGUYEN)
+      2 nua mau: 2020-2022 mean=-0.00001 (n=2867)  |  2023-2026 mean=-0.00007 (n=3404)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = -0.0094R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng
+  k=16 (4h), n_real=6271  n_placebo=5924
+    CONTINUATION: real mean_return=+0.00008  mean_MFE=0.01038  mean_MAE=0.00927  |  placebo mean_return=+0.00038
+  [Permutation PHA DINH (breakout len) k=16 continuation vs placebo] n_real=6271 n_other=5924 observed diff=-0.0003, p=0.1853
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=-0.00008  mean_MFE=0.00927  mean_MAE=0.01038  |  placebo mean_return=-0.00038
+    [Guard Z7 - PHA DINH (breakout len) k=16 continuation]
+      nam 2020: n=  968  mean=+0.00079
+      nam 2021: n=  956  mean=+0.00001
+      nam 2022: n=  943  mean=-0.00068
+      nam 2023: n= 1012  mean=+0.00073
+      nam 2024: n=  993  mean=+0.00020
+      nam 2025: n=  946  mean=-0.00029
+      nam 2026: n=  453  mean=-0.00064
+      -> 57% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=+0.00001  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=-0.00010  (dau LAT DAU)
+      2 nua mau: 2020-2022 mean=+0.00005 (n=2867)  |  2023-2026 mean=+0.00011 (n=3404)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = +0.0171R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng
+  k=96 (1d), n_real=6271  n_placebo=5924
+    CONTINUATION: real mean_return=+0.00139  mean_MFE=0.02414  mean_MAE=0.02227  |  placebo mean_return=+0.00179
+  [Permutation PHA DINH (breakout len) k=96 continuation vs placebo] n_real=6271 n_other=5924 observed diff=-0.0004, p=0.4660
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=-0.00139  mean_MFE=0.02227  mean_MAE=0.02414  |  placebo mean_return=-0.00179
+    [Guard Z7 - PHA DINH (breakout len) k=96 continuation]
+      nam 2020: n=  968  mean=+0.00524
+      nam 2021: n=  956  mean=+0.00203
+      nam 2022: n=  943  mean=-0.00254
+      nam 2023: n= 1012  mean=+0.00326
+      nam 2024: n=  993  mean=+0.00267
+      nam 2025: n=  946  mean=-0.00147
+      nam 2026: n=  453  mean=-0.00106
+      -> 57% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=+0.00127  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=+0.00089  (dau GIU NGUYEN)
+      2 nua mau: 2020-2022 mean=+0.00161 (n=2867)  |  2023-2026 mean=+0.00120 (n=3404)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = +0.2873R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng
+
+=== PHA DAY (breakout xuong) ===
+  k=4 (1h), n_real=6152  n_placebo=5743
+    CONTINUATION: real mean_return=-0.00052  mean_MFE=0.00696  mean_MAE=0.00575  |  placebo mean_return=-0.00002
+  [Permutation PHA DAY (breakout xuong) k=4 continuation vs placebo] n_real=6152 n_other=5743 observed diff=-0.0005, p=0.0000
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=+0.00052  mean_MFE=0.00575  mean_MAE=0.00696  |  placebo mean_return=+0.00002
+    [Guard Z7 - PHA DAY (breakout xuong) k=4 continuation]
+      nam 2020: n=  928  mean=-0.00081
+      nam 2021: n=  958  mean=-0.00169
+      nam 2022: n= 1026  mean=+0.00005
+      nam 2023: n=  926  mean=-0.00047
+      nam 2024: n=  896  mean=-0.00039
+      nam 2025: n=  930  mean=-0.00003
+      nam 2026: n=  488  mean=-0.00020
+      -> 86% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=-0.00049  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=-0.00050  (dau GIU NGUYEN)
+      2 nua mau: 2020-2022 mean=-0.00080 (n=2912)  |  2023-2026 mean=-0.00028 (n=3240)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = -0.1085R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng
+  k=16 (4h), n_real=6152  n_placebo=5743
+    CONTINUATION: real mean_return=-0.00078  mean_MFE=0.01184  mean_MAE=0.01039  |  placebo mean_return=-0.00024
+  [Permutation PHA DAY (breakout xuong) k=16 continuation vs placebo] n_real=6152 n_other=5743 observed diff=-0.0005, p=0.0420
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=+0.00078  mean_MFE=0.01039  mean_MAE=0.01184  |  placebo mean_return=+0.00024
+    [Guard Z7 - PHA DAY (breakout xuong) k=16 continuation]
+      nam 2020: n=  928  mean=-0.00034
+      nam 2021: n=  958  mean=-0.00330
+      nam 2022: n= 1026  mean=+0.00044
+      nam 2023: n=  926  mean=-0.00118
+      nam 2024: n=  896  mean=-0.00069
+      nam 2025: n=  930  mean=+0.00005
+      nam 2026: n=  488  mean=-0.00017
+      -> 71% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=-0.00073  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=-0.00083  (dau GIU NGUYEN)
+      2 nua mau: 2020-2022 mean=-0.00104 (n=2912)  |  2023-2026 mean=-0.00054 (n=3240)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = -0.1608R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng
+  k=96 (1d), n_real=6152  n_placebo=5743
+    CONTINUATION: real mean_return=-0.00193  mean_MFE=0.02621  mean_MAE=0.02423  |  placebo mean_return=-0.00084
+  [Permutation PHA DAY (breakout xuong) k=96 continuation vs placebo] n_real=6152 n_other=5743 observed diff=-0.0011, p=0.0613
+    REVERSAL (= -continuation, cung du lieu, doi dau): real mean_return=+0.00193  mean_MFE=0.02423  mean_MAE=0.02621  |  placebo mean_return=+0.00084
+    [Guard Z7 - PHA DAY (breakout xuong) k=96 continuation]
+      nam 2020: n=  928  mean=-0.00200
+      nam 2021: n=  958  mean=-0.00538
+      nam 2022: n= 1026  mean=+0.00176
+      nam 2023: n=  926  mean=-0.00289
+      nam 2024: n=  896  mean=-0.00318
+      nam 2025: n=  930  mean=-0.00193
+      nam 2026: n=  488  mean=+0.00138
+      -> 71% so nam cung dau voi mean gop
+      trim top/bottom 1%: mean=-0.00197  (dau GIU NGUYEN)
+      trim top/bottom 5%: mean=-0.00205  (dau GIU NGUYEN)
+      2 nua mau: 2020-2022 mean=-0.00179 (n=2912)  |  2023-2026 mean=-0.00205 (n=3240)  (dau GIONG nhau)
+    Doi chieu chi phi: effect (continuation) quy ra R (median SL%% B1=0.483%%) = -0.3991R — so voi required_gross_R B1 (~1.4-2R o hold 1-10 ngay, xem Bang B1.3): NHO HON chi phi, VO DUNG thuc thi neu dung tach rieng

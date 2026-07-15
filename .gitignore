@@ -1,0 +1,20 @@
+# === Generated / churn (writer ghi lại mỗi ~5 phút — không track để git status sạch) ===
+__pycache__/
+*.pyc
+*.log
+mcp/*_state.json
+system_status.html
+
+# Live-appended mỗi poll bởi Task Scheduler (churn liên tục)
+data/bingx_gold_samples.csv
+data/btc_market_samples.csv
+data/btc_basis_probe.csv
+
+# === File >50MB (tick Dukascopy lịch sử 2.2-3.4GB/file — quá lớn cho git, giữ nguyên trên đĩa) ===
+data/dukascopy_xauusd_ticks_2017.csv
+data/dukascopy_xauusd_ticks_2018.csv
+data/dukascopy_xauusd_ticks_2019.csv
+data/dukascopy_xauusd_ticks_2020.csv
+
+# Note: mcp/decision_memos_log.json, upcoming_events.json, asset_registry.json
+# KHÔNG phải *_state.json → vẫn track (Cowork-owned config/log, không churn).

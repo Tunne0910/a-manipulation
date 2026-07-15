@@ -1,0 +1,11 @@
+So thang du lieu: 150  (2014-02-28 00:00:00+00:00 -> 2026-07-31 00:00:00+00:00)
+
+=== TSMOM (12-thang lookback, 1-thang hold) tren D1 XAUUSD ===
+n thang test = 138
+Return TB chien luoc/thang = +0.546%  win=55.1%  p(permutation)=0.0760
+Return TB buy&hold/thang (doi chieu) = +0.938%
+Ty le thang signal=Long: 73.2%
+  [robustness lookback=6thang] n=144  return TB=+0.585%/thang  win=50.7%  p=0.0636
+  [robustness lookback=24thang] n=126  return TB=+0.634%/thang  win=54.8%  p=0.0634
+  [split 2014-2020] n=65  return TB=+0.038%/thang  win=50.8%  p=0.4693
+  [split 2020-2026] n=73  return TB=+0.999%/thang  win=58.9%  p=0.0452

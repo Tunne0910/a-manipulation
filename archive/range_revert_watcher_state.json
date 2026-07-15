@@ -1,0 +1,47 @@
+{
+  "4118.5|LONG": {
+    "fired_utc": "2026-07-09T14:00:15.549408+00:00",
+    "direction": "LONG",
+    "boundary_price": 4118.509
+  },
+  "4129.6|SHORT": {
+    "fired_utc": "2026-07-09T14:02:15.561404+00:00",
+    "direction": "SHORT",
+    "boundary_price": 4129.648
+  },
+  "4130.9|SHORT": {
+    "fired_utc": "2026-07-09T15:30:15.189713+00:00",
+    "direction": "SHORT",
+    "boundary_price": 4130.936
+  },
+  "4130.8|SHORT": {
+    "fired_utc": "2026-07-09T15:54:15.363167+00:00",
+    "direction": "SHORT",
+    "boundary_price": 4130.83
+  },
+  "4126.1|LONG": {
+    "fired_utc": "2026-07-09T16:14:15.551094+00:00",
+    "direction": "LONG",
+    "boundary_price": 4126.053
+  },
+  "4132.8|SHORT": {
+    "fired_utc": "2026-07-09T16:20:15.551630+00:00",
+    "direction": "SHORT",
+    "boundary_price": 4132.773
+  },
+  "4126.0|LONG": {
+    "fired_utc": "2026-07-09T17:25:14.956777+00:00",
+    "direction": "LONG",
+    "boundary_price": 4126.047
+  },
+  "4125.6|LONG": {
+    "fired_utc": "2026-07-09T17:30:14.982999+00:00",
+    "direction": "LONG",
+    "boundary_price": 4125.624
+  },
+  "4133.7|SHORT": {
+    "fired_utc": "2026-07-09T17:34:15.006717+00:00",
+    "direction": "SHORT",
+    "boundary_price": 4133.741
+  }
+}

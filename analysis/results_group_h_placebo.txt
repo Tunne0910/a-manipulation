@@ -1,0 +1,27 @@
+So bar H1: 55041, median tick_volume: 3876.0, khoang gia: [1165.7, 5562.6]
+So swing break volume CAO (REAL): 10065
+So muc gia ngau nhien thuc su bi pha VA volume cao tai bar pha (PLACEBO): 9692 (tren tong 15000 muc thu)
+
+==========================================================================================
+H1 (placebo dung chuan G1) - MFE chuan hoa ATR: swing that (REAL) vs muc gia ngau nhien (PLACEBO)
+==========================================================================================
+
+N=1: REAL (swing that) n=10064, mean_MFE/ATR=0.7800, median=0.5295
+       PLACEBO (muc ngau nhien) n=9692, mean_MFE/ATR=0.6416, median=0.4774
+       Chenh lech: +0.1384 ATR
+       Mann-Whitney (REAL > PLACEBO): p=8.214e-30   Welch t-test: p=3.624e-41
+
+N=3: REAL (swing that) n=10064, mean_MFE/ATR=1.2193, median=0.8752
+       PLACEBO (muc ngau nhien) n=9692, mean_MFE/ATR=1.1419, median=0.8093
+       Chenh lech: +0.0773 ATR
+       Mann-Whitney (REAL > PLACEBO): p=4.386e-03   Welch t-test: p=1.771e-06
+
+N=5: REAL (swing that) n=10064, mean_MFE/ATR=1.5042, median=1.1099
+       PLACEBO (muc ngau nhien) n=9692, mean_MFE/ATR=1.4760, median=1.0816
+       Chenh lech: +0.0282 ATR
+       Mann-Whitney (REAL > PLACEBO): p=8.624e-01   Welch t-test: p=7.912e-02
+
+N=10: REAL (swing that) n=10064, mean_MFE/ATR=2.0638, median=1.4751
+       PLACEBO (muc ngau nhien) n=9692, mean_MFE/ATR=2.0711, median=1.6224
+       Chenh lech: -0.0073 ATR
+       Mann-Whitney (REAL > PLACEBO): p=1.000e+00   Welch t-test: p=6.015e-01

@@ -1,0 +1,16 @@
+wick_ratio_down: n=11005
+
+--- wick_ratio_down THAT (quintile 80%, 5-bar) ---
+  n=11000  R gop TB=+0.0152R  win=48.5%  p=0.0215 <-- p<0.05
+  R rong (Standard $0.24)=-0.0176R  p=0.9825
+
+--- PLACEBO long ngau nhien (n khop CHINH XAC=11005, cung 5-bar) ---
+  n=11005  R gop TB=+0.0386R  win=50.4%  p=0.0000 <-- p<0.05
+  R rong (Standard $0.24)=+0.0055R  p=0.2410
+
+=== Placebo lap lai voi 5 seed khac (kiem tra khong phai may ngau nhien 1 lan) ===
+  seed=1: n=11005  R gop TB=+0.0240R
+  seed=2: n=11005  R gop TB=+0.0297R
+  seed=3: n=11005  R gop TB=+0.0173R
+  seed=4: n=11005  R gop TB=+0.0158R
+  seed=5: n=11005  R gop TB=+0.0385R

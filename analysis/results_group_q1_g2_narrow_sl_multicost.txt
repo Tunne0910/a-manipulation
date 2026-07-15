@@ -1,0 +1,40 @@
+ATR(14) H1 gan nhat trong mau: $23.15
+  SL_MULT=0.25: SL that hien tai = $5.79 = 2.9% von $200
+  SL_MULT=0.5: SL that hien tai = $11.57 = 5.8% von $200
+  SL_MULT=1.0: SL that hien tai = $23.15 = 11.6% von $200
+  SL_MULT=2.0: SL that hien tai = $46.30 = 23.1% von $200
+
+Tong so su kien pha: 14465  |  median tick_volume: 3876.0
+
+(Xac nhan lai) Tap volume THAP: n=4400
+
+===== Kich ban chi phi: Standard (Observed, $0.24) ($0.240/lenh) =====
+  SL_MULT=0.25 (SL=$5.79, 2.9% von): n=4400  PnL rong TB=$-0.1899 (-0.0328R)  win=25.6%  permutation p(>0)=1.0000
+  SL_MULT=0.5 (SL=$11.57, 5.8% von): n=4400  PnL rong TB=$-0.2047 (-0.0177R)  win=39.9%  permutation p(>0)=1.0000
+  SL_MULT=1.0 (SL=$23.15, 11.6% von): n=4400  PnL rong TB=$-0.2600 (-0.0112R)  win=53.2%  permutation p(>0)=1.0000
+  SL_MULT=2.0 (SL=$46.30, 23.1% von): n=4400  PnL rong TB=$-0.3368 (-0.0073R)  win=60.3%  permutation p(>0)=1.0000
+
+===== Kich ban chi phi: Raw Spread tot nhat (spread~0 + $7/lot commission) ($0.070/lenh) =====
+  SL_MULT=0.25 (SL=$5.79, 2.9% von): n=4400  PnL rong TB=$-0.0199 (-0.0034R)  win=26.1%  permutation p(>0)=0.7634
+  SL_MULT=0.5 (SL=$11.57, 5.8% von): n=4400  PnL rong TB=$-0.0347 (-0.0030R)  win=40.8%  permutation p(>0)=0.8393
+  SL_MULT=1.0 (SL=$23.15, 11.6% von): n=4400  PnL rong TB=$-0.0900 (-0.0039R)  win=54.9%  permutation p(>0)=0.9757
+  SL_MULT=2.0 (SL=$46.30, 23.1% von): n=4400  PnL rong TB=$-0.1668 (-0.0036R)  win=62.2%  permutation p(>0)=0.9971
+
+===== Kich ban chi phi: Zero tot nhat (spread~0 + $5.5/lot commission) ($0.055/lenh) =====
+  SL_MULT=0.25 (SL=$5.79, 2.9% von): n=4400  PnL rong TB=$-0.0049 (-0.0008R)  win=26.1%  permutation p(>0)=0.5683
+  SL_MULT=0.5 (SL=$11.57, 5.8% von): n=4400  PnL rong TB=$-0.0197 (-0.0017R)  win=40.8%  permutation p(>0)=0.7127
+  SL_MULT=1.0 (SL=$23.15, 11.6% von): n=4400  PnL rong TB=$-0.0750 (-0.0032R)  win=55.0%  permutation p(>0)=0.9499
+  SL_MULT=2.0 (SL=$46.30, 23.1% von): n=4400  PnL rong TB=$-0.1518 (-0.0033R)  win=62.3%  permutation p(>0)=0.9940
+
+===== Kich ban chi phi: Raw Spread neu spread that ~= Dukascopy 2020 ($0.40) + commission ($0.470/lenh) =====
+  SL_MULT=0.25 (SL=$5.79, 2.9% von): n=4400  PnL rong TB=$-0.4199 (-0.0725R)  win=24.2%  permutation p(>0)=1.0000
+  SL_MULT=0.5 (SL=$11.57, 5.8% von): n=4400  PnL rong TB=$-0.4347 (-0.0376R)  win=37.5%  permutation p(>0)=1.0000
+  SL_MULT=1.0 (SL=$23.15, 11.6% von): n=4400  PnL rong TB=$-0.4900 (-0.0212R)  win=49.9%  permutation p(>0)=1.0000
+  SL_MULT=2.0 (SL=$46.30, 23.1% von): n=4400  PnL rong TB=$-0.5668 (-0.0122R)  win=56.6%  permutation p(>0)=1.0000
+
+===== Kich ban chi phi: Zero neu spread that ~= Dukascopy 2020 ($0.40) + commission ($0.455/lenh) =====
+  SL_MULT=0.25 (SL=$5.79, 2.9% von): n=4400  PnL rong TB=$-0.4049 (-0.0700R)  win=24.4%  permutation p(>0)=1.0000
+  SL_MULT=0.5 (SL=$11.57, 5.8% von): n=4400  PnL rong TB=$-0.4197 (-0.0363R)  win=37.7%  permutation p(>0)=1.0000
+  SL_MULT=1.0 (SL=$23.15, 11.6% von): n=4400  PnL rong TB=$-0.4750 (-0.0205R)  win=50.1%  permutation p(>0)=1.0000
+  SL_MULT=2.0 (SL=$46.30, 23.1% von): n=4400  PnL rong TB=$-0.5518 (-0.0119R)  win=56.9%  permutation p(>0)=1.0000
+

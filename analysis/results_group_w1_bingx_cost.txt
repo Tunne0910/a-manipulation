@@ -1,0 +1,49 @@
+=== Nhom W1: Exness Standard (goc) vs BingX (moi, so THAT) ===
+
+wick_ratio_down DON LE: n(sau decluster)=5493  R gop=+0.0180R  win=48.4%  p(gop>0)=0.0550
+    R rong [Standard (Observed, $0.24)]=-0.0149R  p(rong>0)=0.9000  <- doi chieu voi ket qua goc
+    (price/sl_distance trung binh=231.7, so ky funding/trade trung binh=1.80, toi da=22)
+    R rong [BingX fee=promo 0% funding=expected spread=placeholder 0.05R]=-0.0513R p(rong>0)=1.0000 (cost_R tb=0.0693=fee0.0000+fund0.0193+spr0.0500)
+    R rong [BingX fee=promo 0% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.0066R p(rong>0)=0.7310 (cost_R tb=0.0246=fee0.0000+fund0.0193+spr0.0053)
+    R rong [BingX fee=promo 0% funding=conservative spread=placeholder 0.05R]=-0.1055R p(rong>0)=1.0000 (cost_R tb=0.1235=fee0.0000+fund0.0735+spr0.0500)
+    R rong [BingX fee=promo 0% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.0607R p(rong>0)=1.0000 (cost_R tb=0.0787=fee0.0000+fund0.0735+spr0.0053)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=placeholder 0.05R]=-0.2830R p(rong>0)=1.0000 (cost_R tb=0.3010=fee0.2317+fund0.0193+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.2383R p(rong>0)=1.0000 (cost_R tb=0.2563=fee0.2317+fund0.0193+spr0.0053)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=placeholder 0.05R]=-0.3371R p(rong>0)=1.0000 (cost_R tb=0.3551=fee0.2317+fund0.0735+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.2924R p(rong>0)=1.0000 (cost_R tb=0.3104=fee0.2317+fund0.0735+spr0.0053)
+
+wick_ratio_down + Layer1 (overlap): n(sau decluster)=1422  R gop=+0.0163R  win=47.9%  p(gop>0)=0.2455
+    R rong [Standard (Observed, $0.24)]=-0.0166R  p(rong>0)=0.7525  <- doi chieu voi ket qua goc
+    (price/sl_distance trung binh=231.1, so ky funding/trade trung binh=1.05, toi da=15)
+    R rong [BingX fee=promo 0% funding=expected spread=placeholder 0.05R]=-0.0455R p(rong>0)=0.9685 (cost_R tb=0.0618=fee0.0000+fund0.0118+spr0.0500)
+    R rong [BingX fee=promo 0% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.0008R p(rong>0)=0.5155 (cost_R tb=0.0171=fee0.0000+fund0.0118+spr0.0052)
+    R rong [BingX fee=promo 0% funding=conservative spread=placeholder 0.05R]=-0.0787R p(rong>0)=0.9985 (cost_R tb=0.0950=fee0.0000+fund0.0450+spr0.0500)
+    R rong [BingX fee=promo 0% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.0339R p(rong>0)=0.9235 (cost_R tb=0.0502=fee0.0000+fund0.0450+spr0.0052)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=placeholder 0.05R]=-0.2766R p(rong>0)=1.0000 (cost_R tb=0.2929=fee0.2311+fund0.0118+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.2318R p(rong>0)=1.0000 (cost_R tb=0.2481=fee0.2311+fund0.0118+spr0.0052)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=placeholder 0.05R]=-0.3097R p(rong>0)=1.0000 (cost_R tb=0.3260=fee0.2311+fund0.0450+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.2650R p(rong>0)=1.0000 (cost_R tb=0.2813=fee0.2311+fund0.0450+spr0.0052)
+
+wick_ratio_down + Layer2 (sau volume spike): n(sau decluster)=2394  R gop=+0.0144R  win=49.0%  p(gop>0)=0.1810
+    R rong [Standard (Observed, $0.24)]=-0.0148R  p(rong>0)=0.8195  <- doi chieu voi ket qua goc
+    (price/sl_distance trung binh=207.2, so ky funding/trade trung binh=2.06, toi da=22)
+    R rong [BingX fee=promo 0% funding=expected spread=placeholder 0.05R]=-0.0558R p(rong>0)=1.0000 (cost_R tb=0.0702=fee0.0000+fund0.0202+spr0.0500)
+    R rong [BingX fee=promo 0% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.0105R p(rong>0)=0.7470 (cost_R tb=0.0249=fee0.0000+fund0.0202+spr0.0047)
+    R rong [BingX fee=promo 0% funding=conservative spread=placeholder 0.05R]=-0.1125R p(rong>0)=1.0000 (cost_R tb=0.1269=fee0.0000+fund0.0769+spr0.0500)
+    R rong [BingX fee=promo 0% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.0672R p(rong>0)=1.0000 (cost_R tb=0.0816=fee0.0000+fund0.0769+spr0.0047)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=placeholder 0.05R]=-0.2631R p(rong>0)=1.0000 (cost_R tb=0.2775=fee0.2072+fund0.0202+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.2178R p(rong>0)=1.0000 (cost_R tb=0.2322=fee0.2072+fund0.0202+spr0.0047)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=placeholder 0.05R]=-0.3197R p(rong>0)=1.0000 (cost_R tb=0.3341=fee0.2072+fund0.0769+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.2744R p(rong>0)=1.0000 (cost_R tb=0.2888=fee0.2072+fund0.0769+spr0.0047)
+
+CASCADE DAY DU (Layer1+Layer2+Layer3): n(sau decluster)=1014  R gop=+0.0231R  win=49.3%  p(gop>0)=0.1820
+    R rong [Standard (Observed, $0.24)]=-0.0067R  p(rong>0)=0.6160  <- doi chieu voi ket qua goc
+    (price/sl_distance trung binh=211.3, so ky funding/trade trung binh=1.25, toi da=15)
+    R rong [BingX fee=promo 0% funding=expected spread=placeholder 0.05R]=-0.0398R p(rong>0)=0.9440 (cost_R tb=0.0629=fee0.0000+fund0.0129+spr0.0500)
+    R rong [BingX fee=promo 0% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=+0.0054R p(rong>0)=0.4150 (cost_R tb=0.0177=fee0.0000+fund0.0129+spr0.0048)
+    R rong [BingX fee=promo 0% funding=conservative spread=placeholder 0.05R]=-0.0758R p(rong>0)=0.9995 (cost_R tb=0.0989=fee0.0000+fund0.0489+spr0.0500)
+    R rong [BingX fee=promo 0% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.0306R p(rong>0)=0.8935 (cost_R tb=0.0537=fee0.0000+fund0.0489+spr0.0048)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=placeholder 0.05R]=-0.2511R p(rong>0)=1.0000 (cost_R tb=0.2742=fee0.2113+fund0.0129+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=expected spread=THAT n=15 mau spread_pct=0.000023]=-0.2059R p(rong>0)=1.0000 (cost_R tb=0.2290=fee0.2113+fund0.0129+spr0.0048)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=placeholder 0.05R]=-0.2871R p(rong>0)=1.0000 (cost_R tb=0.3102=fee0.2113+fund0.0489+spr0.0500)
+    R rong [BingX fee=het promo taker 0.10% funding=conservative spread=THAT n=15 mau spread_pct=0.000023]=-0.2419R p(rong>0)=1.0000 (cost_R tb=0.2650=fee0.2113+fund0.0489+spr0.0048)

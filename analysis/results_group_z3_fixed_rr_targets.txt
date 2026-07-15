@@ -1,0 +1,14 @@
+So event: n=11005, cua so co dinh 5 bar (khong doi, tranh drift)
+
+--- TP=SLx1 (R:R = 1:1) ---
+  n=11000  R gop TB=-0.0030R  win=50.0%  p=0.6705
+  R rong (Standard $0.24)=-0.0357R  p=1.0000
+
+--- TP=SLx2 (R:R = 1:2) ---
+  n=11000  R gop TB=+0.0120R  win=48.7%  p=0.0430 <-- p<0.05
+  R rong (Standard $0.24)=-0.0208R  p=0.9980
+
+--- TP=SLx3 (R:R = 1:3) ---
+  n=11000  R gop TB=+0.0111R  win=48.5%  p=0.0650
+  R rong (Standard $0.24)=-0.0217R  p=0.9985
+

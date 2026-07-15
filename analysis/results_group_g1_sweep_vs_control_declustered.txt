@@ -1,0 +1,28 @@
+So bar H1: 55041, nguong phan ung manh (1.5 std |return|): 0.00247
+
+So su kien sweep-and-reverse (gop equal+single) TRUOC decluster: n=18501
+So su kien sweep-and-reverse (gop) SAU decluster (gap>=5 bar): n=4847
+-> Loai 13654 su kien (73.8%) vi trung/qua gan reaction_bar cua su kien khac.
+
+Ty le phan ung manh TRUOC decluster: 3635/18501 (19.65%)
+Ty le phan ung manh SAU decluster:  744/4847 (15.35%)
+
+==========================================================================================
+G1 sweep-and-reverse (gop) vs vung trong - TRUOC decluster (doi chieu voi test_group_g1.py goc)
+==========================================================================================
+Bang 2x2: [[3635, 14866], [5625, 41198]]
+chi2=634.654, p=4.860e-140
+Ty le: sweep(gop)=19.65% vs vung trong=12.01%
+
+==========================================================================================
+G1 sweep-and-reverse (gop) vs vung trong - SAU decluster (ket qua chinh cua viec dong no)
+==========================================================================================
+Bang 2x2: [[744, 4103], [2977, 21258]]
+chi2=33.751, p=6.262e-09
+Ty le: sweep(gop)=15.35% vs vung trong=12.28%
+Chenh lech diem %: +3.07
+
+==========================================================================================
+KET LUAN
+==========================================================================================
+-> Hieu ung SONG SOT sau decluster (p<0.05, dung huong) -> co the Confirm.

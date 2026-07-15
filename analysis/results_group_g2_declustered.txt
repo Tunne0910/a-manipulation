@@ -1,0 +1,13 @@
+Tong so su kien pha (truoc decluster): 14465
+Gap giua su kien lien tiep: median=1.0, mean=3.80, frac<5: 0.685
+Tong so su kien SAU decluster (gap>=5): 5214
+
+--- TRUOC decluster ---
+Volume THAP: n=4400, dao chieu=2634 (59.86%)
+Volume CAO:  n=10065, dao chieu=5097 (50.64%)
+chi2=104.295, p=1.744e-24, chenh lech=+9.22 diem %
+
+--- SAU decluster ---
+Volume THAP: n=2032, dao chieu=1322 (65.06%)
+Volume CAO:  n=3182, dao chieu=1832 (57.57%)
+chi2=28.760, p=8.195e-08, chenh lech=+7.49 diem %

@@ -1,0 +1,12 @@
+
+=== M5: sign-persistence theo TU PHAN VI BIEN DONG (rolling 20-bar std, khong nhin truoc) ===
+  Q1_thap_nhat: P(sign match)=0.4998, n=24971, p=9.60e-01
+  Q2: P(sign match)=0.4935, n=24987, p=3.92e-02
+  Q3: P(sign match)=0.4937, n=24983, p=4.56e-02
+  Q4_cao_nhat: P(sign match)=0.4917, n=24989, p=8.82e-03
+
+=== M1: sign-persistence theo TU PHAN VI BIEN DONG (rolling 20-bar std, khong nhin truoc) ===
+  Q1_thap_nhat: P(sign match)=0.4857, n=24970, p=6.04e-06
+  Q2: P(sign match)=0.4874, n=24983, p=6.72e-05
+  Q3: P(sign match)=0.4812, n=24984, p=3.05e-09
+  Q4_cao_nhat: P(sign match)=0.4884, n=24986, p=2.37e-04

@@ -1,0 +1,14 @@
+[2017] 7512 gio can kiem tra (da bo thu Bay)...
+  [2017] 1000/7512 gio, 787 file co data, 6,700,753 tick
+  [2017] 2000/7512 gio, 1591 file co data, 12,951,623 tick
+  [2017] 3000/7512 gio, 2366 file co data, 18,649,756 tick
+  [2017] 4000/7512 gio, 3158 file co data, 23,687,503 tick
+  [2017] 5000/7512 gio, 3955 file co data, 29,259,840 tick
+  [2017] 6000/7512 gio, 4748 file co data, 35,661,609 tick
+  [2017] 7000/7512 gio, 5538 file co data, 42,764,837 tick
+[2017] XONG: 45,837,010 tick, 2017-01-02 -> 2017-12-29 -> dukascopy_xauusd_ticks_2017.csv
+[2018] 7512 gio can kiem tra (da bo thu Bay)...
+  [2018] 1000/7512 gio, 779 file co data, 7,752,958 tick
+  [2018] 2000/7512 gio, 1558 file co data, 13,837,984 tick
+  [2018] 3000/7512 gio, 2363 file co data, 17,792,115 tick
+  [2018] 4000/7512 gio, 3155 file co data, 21,869,663 tick

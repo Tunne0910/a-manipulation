@@ -1,0 +1,3 @@
+[mcp_servers.mt5-readonly]
+command = "C:/Users/Admin/AppData/Local/Programs/Python/Python313/python.exe"
+args = ["D:/A manipulation/mcp/mt5_readonly_server.py"]

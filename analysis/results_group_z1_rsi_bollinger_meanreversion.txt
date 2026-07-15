@@ -1,0 +1,21 @@
+=== RSI(14) 70/30 mean-reversion ===
+RSI>70 -> short (fade): n=4211  R gop=-0.0614R win=45.9% p=1.0000
+  R rong (Standard $0.24)=-0.0903R p=1.0000
+RSI<30 -> long (fade): n=2773  R gop=-0.0156R win=51.8% p=0.8745
+  R rong (Standard $0.24)=-0.0455R p=0.9995
+
+=== Bollinger(20,2std) mean-reversion ===
+Close>BB_upper -> short (fade): n=3545  R gop=-0.0243R win=46.0% p=0.9545
+  R rong (Standard $0.24)=-0.0572R p=1.0000
+Close<BB_lower -> long (fade): n=2975  R gop=+0.0013R win=50.8% p=0.4540
+  R rong (Standard $0.24)=-0.0309R p=0.9745
+
+=== PLACEBO bat buoc: random cung n, cung huong ===
+  PLACEBO cho [RSI>70 short] (n khop=4211): n=4211  R gop=-0.0290R win=45.7% p=0.9930
+  R rong (Standard $0.24)=-0.0621R p=1.0000
+  PLACEBO cho [RSI<30 long] (n khop=2773): n=2773  R gop=+0.0317R win=50.3% p=0.0180 <-- p<0.05
+  R rong (Standard $0.24)=-0.0015R p=0.5525
+  PLACEBO cho [BB short] (n khop=3545): n=3545  R gop=+0.0020R win=47.2% p=0.4460
+  R rong (Standard $0.24)=-0.0310R p=0.9895
+  PLACEBO cho [BB long] (n khop=2975): n=2975  R gop=+0.0322R win=50.2% p=0.0135 <-- p<0.05
+  R rong (Standard $0.24)=-0.0009R p=0.5260

@@ -1,0 +1,25 @@
+M1: n bar=100003, ATR(14) TB=$2.7375, tong su kien REAL (chua decluster)=16780, PLACEBO (chua decluster)=9102
+
+--- N=3: sau decluster (gap>=3 bar giua su kien lien tiep) ---
+    REAL: n=6980 (tu 16780), PLACEBO: n=3956 (tu 9102)
+    REAL mean=+0.0101 ATR | PLACEBO mean=+0.0219 ATR | chenh lech=-0.0119 ATR = $-0.0325
+    Mann-Whitney p=0.9802   Welch t-test p=0.6782
+    So voi spread that $0.24: ratio=-0.14x -> spread > edge
+
+--- N=5: sau decluster (gap>=5 bar giua su kien lien tiep) ---
+    REAL: n=5950 (tu 16780), PLACEBO: n=3474 (tu 9102)
+    REAL mean=+0.0083 ATR | PLACEBO mean=+0.0123 ATR | chenh lech=-0.0040 ATR = $-0.0109
+    Mann-Whitney p=0.9607   Welch t-test p=0.5445
+    So voi spread that $0.24: ratio=-0.05x -> spread > edge
+
+--- N=10: sau decluster (gap>=10 bar giua su kien lien tiep) ---
+    REAL: n=4345 (tu 16780), PLACEBO: n=2717 (tu 9102)
+    REAL mean=-0.0321 ATR | PLACEBO mean=+0.0424 ATR | chenh lech=-0.0745 ATR = $-0.2040
+    Mann-Whitney p=0.9860   Welch t-test p=0.9035
+    So voi spread that $0.24: ratio=-0.85x -> spread > edge
+
+--- N=20: sau decluster (gap>=20 bar giua su kien lien tiep) ---
+    REAL: n=2869 (tu 16780), PLACEBO: n=1983 (tu 9102)
+    REAL mean=+0.0058 ATR | PLACEBO mean=-0.0303 ATR | chenh lech=+0.0361 ATR = $+0.0988
+    Mann-Whitney p=0.6241   Welch t-test p=0.3510
+    So voi spread that $0.24: ratio=+0.41x -> spread > edge

@@ -1,0 +1,24 @@
+Nguong quintile: wick_ratio_down >= 0.4751
+
+=== wick_ratio_down (long, fade quintile 80%) - R theo do dai giu lenh ===
+
+--- window=5 bar (baseline cu): n=11000 ---
+  R gop TB=+0.0152R  win=48.5%  p=0.0215 <-- p<0.05
+  R rong TB (Standard $0.24)=-0.0176R  win=46.9%  p=0.9825
+
+--- window=10 bar: n=11000 ---
+  R gop TB=+0.0352R  win=45.9%  p=0.0010 <-- p<0.05
+  R rong TB (Standard $0.24)=+0.0025R  win=45.0%  p=0.4005
+
+--- window=12 bar: n=11000 ---
+  R gop TB=+0.0518R  win=45.8%  p=0.0000 <-- p<0.05
+  R rong TB (Standard $0.24)=+0.0190R  win=44.8%  p=0.0430 <-- p<0.05
+
+--- window=15 bar: n=11000 ---
+  R gop TB=+0.0658R  win=44.5%  p=0.0000 <-- p<0.05
+  R rong TB (Standard $0.24)=+0.0330R  win=43.7%  p=0.0035 <-- p<0.05
+
+--- window=20 bar: n=11000 ---
+  R gop TB=+0.0928R  win=42.5%  p=0.0000 <-- p<0.05
+  R rong TB (Standard $0.24)=+0.0600R  win=41.9%  p=0.0000 <-- p<0.05
+

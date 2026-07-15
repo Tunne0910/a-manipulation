@@ -1,0 +1,184 @@
+[
+ {
+  "timestamp_utc": "2026-07-12T09:42:42Z",
+  "tang1_ceiling": "Session NEUTRAL, volatility THAP (ATR14=14.62 vs median200=16.74, ratio=0.87), khong volume spike (4 bar cuoi truoc dong cua deu duoi nguong), gia gan round-number $4120 (E4 phu, cach $0.09). Doc tu context_snapshot_state.json/recent_swings_state.json luc dong cua thi truong cuoi tuan (bar cuoi Friday 2026-07-10) — THI TRUONG DANG DONG CUA luc viet memo nay (Chu Nhat 2026-07-12), chua co du lieu Monday. BOI CANH TIN TUC (WebSearch 2026-07-12, xem chat): tuan 07-11 gold giam ~1.5% xuong ~$4.100 do cang thang quan su My-Iran leo thang (dau tang 5% trong tuan sau cac cuoc tap kich moi giua luc luong My-Iran), lam tang lo ngai lam phat va ky vong Fed giu lai suat lau hon (CME FedWatch: 74.9% xac suat Fed giu nguyen 3.50-3.75% ky hop thang 7 — 28-29/7). Kenh chi phi co hoi (real yield/Fed-hawkish) dang thang the hon kenh tru an an toan luc nay — nhung tinh hinh Iran con dang tiep dien, CO THE dao chieu neu leo thang them qua cuoi tuan (gold thuong tang lai neu rui ro dia chinh tri ro rang hon). Day la yeu to RUI RO GAP chinh cho Monday — PHAI doc lai tin ngay truoc gio mo cua, khong chi dua vao cau truc ky thuat.",
+  "tang2_trigger": "Chua co trigger song — thi truong dong cua. Bat buoc doc lai volume/volatility/session ngay khi Monday mo phien (khoang 22:00 UTC Chu Nhat / dau phien A chau) truoc khi hanh dong bat ky dieu gi.",
+  "hypothesis_a": {
+   "direction": "LONG / tiep dien phuc hoi, kha nang downtrend H4 da bi de doa",
+   "evidence_for": "H4 da pha len tren 4134.08 (nguong du an tung danh dau la diem pha vo THAT cau truc downtrend H4 LH+LL, xem watch_levels.csv case 2026-07-08) de tao dinh H4 moi 4138.194 (07-09 16:00) — cao hon dinh H4 lien truoc. M15 nhip cuoi truoc khi dong cua (07-10) cung pha len tren cac dinh M15 lien truoc (4106.949/4105.765) de dat 4115.215 (20:00 UTC), gia dong cua 4119.908 con cao hon ca swing high M15 do.",
+   "evidence_against": "D1 dinh gan nhat 4203.185 (07-06) van cao hon nhieu so voi gia hien tai — chua co gi o khung D1 xac nhan dao chieu han, moi chi la cau truc H4/M15 nho hon."
+  },
+  "hypothesis_b": {
+   "direction": "SHORT / downtrend lon hon tiep dien, day chi la hoi ky thuat",
+   "evidence_for": "D1 chua xac nhan dao chieu — nhip hoi H4/M15 hien tai co the chi la hoi ky thuat trong downtrend D1/H4 lon hon bat dau tu vung dinh 4168-4203 dau/giua thang 7.",
+   "evidence_against": "H4 da co higher-high that (4138.194 > 4134.08 > cac dinh H4 truoc), khong phai chi di ngang; M15 cung higher-high lien tiep vao cuoi phien — cau truc ngan han khong ung ho downtrend tiep dien ngay lap tuc."
+  },
+  "leaning": "Nghieng nhe ve Hypothesis A dua tren cau truc H4+M15 gan nhat, nhung CHUA du xac nhan D1 — can xem gia Monday mo cua co giu duoc vung 4115-4120 va co pha tiep 4138.194 hay khong truoc khi tang conviction. Day la kich ban CHUAN BI, KHONG phai de xuat vao lenh — can Tang 4 xac nhan song sau khi thi truong mo cua.",
+  "confidence_label": "Thap — dua tren du lieu dong cua Friday 2026-07-10, thi truong dang dong cua, CHUA co xac nhan Tang 4 song nao. Rui ro gap cuoi tuan DA kiem tra qua WebSearch (cang thang My-Iran dang tiep dien, xem tang1_ceiling) — nhung tinh hinh co the doi bat ky luc nao truoc gio mo cua, phai doc lai ngay luc do.",
+  "invalidation": "Hypothesis A vo hieu neu gia Monday pha xuong duoi 4097.691 (M15 higher-low gan nhat 07-10 19:00) roi tiep tuc duoi 4092.023/4021.718 (H4 support cu) — Hypothesis B duoc cung co neu dieu do xay ra kem volume xac nhan. Hypothesis A duoc cung co them neu gia giu duoc 4115-4120 VA pha qua 4138.194 (dinh H4 moi nhat)."
+ },
+ {
+  "timestamp_utc": "2026-07-12T17:35:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "PRE-OPEN MEMO (contract moi 2026-07-12, entry CAL dau tien) — du lieu Friday close (bid 4119.908, bar cuoi M15 07-10 20:30 UTC), session NEUTRAL, volatility tercile THAP (ratio 0.87), khong volume spike, gia sat round $4120. Tran conviction khi mo cua phien A: Muc 2 (ngoai overlap). TIN CUOI TUAN (WebSearch 17:3x UTC 07-12): leo thang THEM sau memo sang — Iran tuyen bo dong eo Hormuz, My khong kich Tehran, Iran danh co so lien quan My o UAE/Kuwait/Bahrain; ca tuan kenh lai-suat thang kenh tru-an (gold GIAM khi leo thang), nhung Friday co luc mua vat chat hap thu (USAGOLD 07-10: gold len 4143 truoc khi dong ~4120; spot cuoi tuan bao ~4129). Gap risk 2 chieu RO RET cho Monday.",
+  "tang2_trigger": "Chua co trigger song. 2 watch level da dat san cho Monday: 4138.194 (pha len = cung co A) va 4097.691 (pha xuong = vo hieu A).",
+  "hypothesis_a": {
+   "direction": "LONG / nhip phuc hoi tiep dien, downtrend H4 da bi de doa",
+   "evidence_for": "Nhu memo 09:42 (H4 higher-high 4138.194 > 4134.08; M15 higher-high lien tiep vao close; close 4119.908 tren swing high M15 cuoi 4115.215). Them: bao cao luc mua vat chat hap thu selloff ngay 07-10.",
+   "evidence_against": "D1 chua xac nhan (dinh 4203.185 con xa); ca tuan kenh lai-suat dang thang — leo thang them co the keo gold XUONG tiep theo dung pattern tuan qua, khong phai len."
+  },
+  "hypothesis_b": {
+   "direction": "SHORT / downtrend D1 tiep dien, hoi ky thuat that bai",
+   "evidence_for": "D1 chua dao chieu; pattern ca tuan: leo thang -> oil tang -> lo ngai lam phat/Fed hawkish -> gold giam. Cuoi tuan leo thang MANH them (Hormuz) — neu kenh lai-suat tiep tuc thang, gap xuong.",
+   "evidence_against": "Cau truc H4/M15 ngan han dang len; luc mua vat chat da xuat hien; neu leo thang du lon, kenh tru-an co the lat nguoc pattern tuan qua."
+  },
+  "leaning": "LONG (Hypothesis A) — dua tren cau truc H4+M15, DIEU KIEN: khong co gap lon dau phien. Neu |gia mo cua - 4119.9| > $15: memo nay tam VO HIEU phan hanh dong, phai doc lai tu dau (gap = thong tin moi).",
+  "stated_probability": 60,
+  "confidence_label": "(giu cho tuong thich dashboard) 60% — xac suat CHU QUAN de do calibration, KHONG phai tu backtest",
+  "vol_tercile": "THAP",
+  "management_plan": "Tuyen bo TRUOC theo tercile: (a) neu mo cua van tercile THAP/GIUA: setup LONG tu menu enumerator — entry vung 4115-4125, SL 4102.169 (M15 swing low 07-10 17:00, cach ~$18), TP1 4180.456 (H4), TP2 4203.185 (D1); giu theo cau truc, khong thoat som truoc TP1 tru khi cham invalidation; leverage theo leverage_guard ~19-23x, margin ~$50, Muc 1-2 (tran phien A = Muc 2). (b) neu mo cua tercile CAO (gap/bien dong tin): KHONG vao theo ke hoach (a), chi quan sat toi khi co swing M15 moi hinh thanh sau gap — setup nhanh thoat chat CHI khi co trigger E3 + doc 3b, Muc 1. (c) 4097.691 pha xuong: A vo hieu (CAL: LOSS) — KHONG tu dong SHORT, doc lai cau truc moi.",
+  "invalidation": "4097.691 pha xuong (close M15 duoi). CAL WIN dinh nghia truoc: gia cham 4137.65 (= entry ref 4119.908 + 1x SL distance $17.74) truoc khi cham 4097.691. Entry ref = gia close Friday; neu vao lenh thuc te gia khac, CAL van cham theo ref nay (dinh truoc, khong doi).",
+  "resolution": {
+   "status": "loss",
+   "resolved_utc": "2026-07-13T00:24:00Z",
+   "note": "Gap cuoi tuan xuong ~-$38 (mo cua ~408x vs ref 4119.9) — 4097.691 fire ngay dau phien, cham invalidation truoc khi cham WIN 4137.65. Dong thoi day cung la nhanh (b)+(c) cua management_plan: khong vao lenh nao theo ke hoach (a) vi gap > $15 (ke hoach hanh dong da tu vo hieu dung nhu tuyen bo truoc). CAL entry #1 = LOSS o stated_probability 60."
+  }
+ },
+ {
+  "timestamp_utc": "2026-07-13T00:35:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "Phien A (Monday 00:35 UTC), tercile TRUNG BINH (ratio 1.06), KHONG volume spike (last4 max 10069 < threshold 20271), gia 4081.9 gan round $4080 ($1.90). Tran conviction: Muc 2 (phien A, khong trigger). Boi canh: gap cuoi tuan -$38 (~-0.9%) sau leo thang Hormuz/Tehran — kenh lai-suat tiep tuc thang kenh tru-an dung pattern tuan truoc.",
+  "tang2_trigger": "Khong co trigger song luc viet. Da fire dau phien: 4097.691 va 4092.023 (gap xuyen qua ca 2).",
+  "hypothesis_a": {
+   "direction": "SHORT / downtrend D1 tiep dien sau gap, cac support H4 cu (4092/4097) gio la khang cu",
+   "evidence_for": "D1 downtrend nguyen ven; gap xuong xuyen 2 support H4; pattern tin tuc 2 tuan lien: leo thang -> gold giam (kenh lai-suat); gia dang duoi moi khang cu gan.",
+   "evidence_against": "Da co swing low M15 moi 4068.426 (23:00) va gia dang bat nhe len tu do — bai hoc bounce-sau-pha-day (B2-BTC, cung ho E1/G1): pha day roi bat nguoc la hien tuong thong ke that; phien A mong, gap co the duoc lap mot phan; tin Hormuz co the lat sang tru-an bat ky luc nao.",
+   "note_setup": "CHUA co SL cau truc hop le cho SHORT: chua co swing high M15 nao hinh thanh SAU gap — swing high gan nhat la 4121.14 (truoc gap, cach $39, khong con la invalidation cua y tuong hien tai theo rule 3f). Muon SHORT dung ky luat phai CHO swing high M15 moi.",
+   "evidence_for_extra": ""
+  },
+  "hypothesis_b": {
+   "direction": "LONG / bat lai lap gap mot phan tu day 4068.426",
+   "evidence_for": "Swing low M15 moi da fractal-confirm; menu co setup LONG SL 4068.43 TP 4134-4138 bien chi phi 2.4-2.6x; hien tuong bounce-sau-pha-day co bang chung thong ke (du la tren BTC, chua confirm cho XAUUSD).",
+   "evidence_against": "Nguoc D1 + nguoc dong tin tuc; bounce-effect o BTC do duoc ~0.4R — nho hon san chi phi; phien A khong co luc xac nhan."
+  },
+  "leaning": "Nghieng SHORT nhung KHONG du 60 — tuyen bo 55% = DUNG NGOAI theo dung contract (50-55 = khong trade). Ly do dung ngoai kep: (1) xac suat khong du tach khoi coin flip sau khi tinh bounce-risk va headline 2 chieu; (2) ke ca muon SHORT cung CHUA co SL cau truc hop le sau gap (rule 3f).",
+  "stated_probability": 55,
+  "confidence_label": "55% SHORT — duoi nguong hanh dong, dung ngoai. Xac suat CHU QUAN do calibration, khong phai tu backtest.",
+  "vol_tercile": "TRUNG BINH",
+  "management_plan": "Khong co lenh. Dieu kien ME LAI danh gia (tuyen bo truoc): (1) swing high M15 moi fractal-confirm sau gap -> co SL hop le, viet memo moi cho SHORT neu cau truc van xuong; (2) gia reclaim len tren 4092.023 VA giu duoc -> bounce manh hon du kien, xem lai hypothesis B; (3) pha xuong 4068.426 -> tiep dien xuong, van can swing high moi lam SL truoc khi short-theo; (4) volume spike (Tang 2) bat ky luc nao -> doc lai ngay voi 3b.",
+  "invalidation": "Memo dung-ngoai: khong co CAL WIN/LOSS (55% khong vao mau cham huong). Cac muc tham chieu: 4068.426 (day moi), 4092.023 (khang cu reclaim).",
+  "resolution": {
+   "status": "void",
+   "resolved_utc": "2026-07-13T00:35:00Z",
+   "note": "Tuyen bo dung ngoai (55%) — dem vao chi so ky luat dung-ngoai, khong vao mau cham huong CAL."
+  }
+ },
+ {
+  "timestamp_utc": "2026-07-13T00:50:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "Phien A (00:50 UTC Mon), tercile TRUNG BINH (1.06), khong E3 spike chinh thuc (MT5 last4 max ~10k < 20271; luu y volume BingX bar 00:30 gap 2-4.5x bar canh — bang chung phu venue khac). Tran conviction: Muc 2.",
+  "tang2_trigger": "Khong co trigger E3 chinh thuc. Boi canh: gap -38 dau tuan, gia da pha 4068.426 intrabar xuong ~4058 (vung M15 swing high cu 4058.485 cua 07-08) va bi hap thu (3b: wick duoi dai + than nho + volume cao nhat phien tren BingX).",
+  "hypothesis_a": {
+   "direction": "SHORT / tiep dien xuong sau gap — nhip bat la dieu chinh, cau truc M15 sau gap la LH 4091.138 + tham do day 4058",
+   "evidence_for": "D1 downtrend nguyen; gap momentum xuong; kenh tin tuc (leo thang -> gold giam) van dung 2 tuan lien; M15 sau gap da co LOWER HIGH 4091.138 fractal-confirm (thap hon han dinh pre-gap 4121.14); cac khang cu 4092.023/4097.691 da gay phia tren.",
+   "evidence_against": "Hap thu 3b tai 4058 la canh bao doi lai THAT (cong cu 1 chieu co bang chung) — bounce co the sau hon, len tan 4091 van chua sai cau truc; phien A mong; headline Hormuz 2 chieu."
+  },
+  "hypothesis_b": {
+   "direction": "LONG / bounce tiep tuc lap gap ve 4092-4097+",
+   "evidence_for": "Hap thu ro tai 4058 (3b); bounce dang chay tu day.",
+   "evidence_against": "Nguoc D1 + nguoc dong tin; LH 4091.14 da hinh thanh — cau truc M15 sau gap dang la chuoi giam."
+  },
+  "leaning": "SHORT (hypothesis A).",
+  "stated_probability": 60,
+  "confidence_label": "60% — xac suat CHU QUAN do calibration (CAL), khong phai tu backtest",
+  "vol_tercile": "TRUNG BINH",
+  "management_plan": "Tuyen bo TRUOC: entry uu tien = limit ho i len vung 4082-4088 (khong duoi gia hien tai, khong short-duoi break 4058 — bang chung E1/G1 + B2-BTC chong short-duoi). SL = 4092.60 (LH 4091.138 + buffer 1.5). TP1 = 4058.5 (chot 1/2 + keo SL ve hoa von), TP2 = 4049.98, TP3 = 4021.72. Tercile TRUNG BINH -> giu theo cau truc toi TP1 truoc khi quan ly; neu tercile chuyen CAO (tin moi) -> thoat nhanh o TP1 toan bo. Neu gia pha 4058 truoc khi khop limit -> BO LO, khong duoi. Muc 1-2 (tran phien A), risk $2-4; leverage theo guard ~43-45x cho Muc2 (margin ~$50, thanh ly cach ~2%), KHONG dung 200x+.",
+  "invalidation": "Close M15 tren 4091.14 (SL ref 4092.60). CAL dinh truoc: entry ref = bid luc memo 4075.656, SL ref 4092.60 (dist 16.94) -> WIN neu gia cham 4058.72 (= ref - 1x dist) truoc khi cham 4092.60.",
+  "resolution": {
+   "status": "win",
+   "resolved_utc": "2026-07-13T05:05:00Z",
+   "note": "Gia cham day 4050.20 (<= target 4058.72) truoc khi cham 4092.60 (max sau memo = 4089.96). WIN theo dinh nghia dinh truoc."
+  }
+ },
+ {
+  "timestamp_utc": "2026-07-13T03:33:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "Phien A (ngoai overlap), tercile CAO (ratio 1.22, ATR14 $20.34), volume spike CO -> tran conviction Muc 2 (spike giu tran 2, khong nang 3). Phien A mong -> than trong hon.",
+  "tang2_trigger": "Volume spike CO. Gia vua pha M15 swing low 4061.009 xuong 4059.82, di vao vung hap thu 4058.485 (M15 swing high cu 07-08, noi 3b da ghi absorption o memo 00:50). Trigger = dang test day/vung hap thu.",
+  "hypothesis_a": {
+   "direction": "SHORT / tiep dien xuong",
+   "evidence_for": "D1 downtrend nguyen (day 4021.72); kenh tin tuc leo thang->gold giam dung 2 tuan; M15 chuoi LOWER HIGH giam dan 4091.14->4089.96->4077.57; khang cu 4092.02/4097.69 da gay tren.",
+   "evidence_against": "3b absorption tai 4058 (cong cu 1 chieu, co bang chung) canh bao BOUNCE; gia HIEN da o day range + moc tron $4060 -> short tai 4059.82 la CHASE vao support/hap thu (vi tri vao xau); phien A mong."
+  },
+  "hypothesis_b": {
+   "direction": "LONG / bounce lap gap ve 4077-4092",
+   "evidence_for": "Hap thu 3b ro tai 4058; bounce co the chay tu day.",
+   "evidence_against": "Nguoc D1 + nguoc dong tin; LH 4077.57 vua hinh thanh, cau truc M15 van la chuoi giam; bounce-as-edge da Reject (E1/G1/B2 family) -> bounce la BOI CANH khong phai lenh doc lap."
+  },
+  "leaning": "SHORT ve HUONG, NHUNG KHONG vao tai gia hien tai 4059.82 (chase vao vung hap thu/support). Entry chat luong = SHORT khi gia HOI len 4077-4085 (ban lower high), SL tren 4091.14, TP 4021.72.",
+  "stated_probability": 60,
+  "confidence_label": "xac suat CHU QUAN de do calibration (Nhom CAL), KHONG phai tu backtest",
+  "vol_tercile": "CAO",
+  "management_plan": "Tuyen bo TRUOC: (1) Entry uu tien = cho HOI len 4077-4085 roi short (ban LH), KHONG chase short tai 4059.82. SL tren 4091.14 (ref ~4092.6). TP1 4049.98 (chot 1/2 + keo SL hoa von), TP2 4021.72 ('4.022'). (2) Tercile CAO -> bien dong keo dai (C2): dung SL cau truc, KHONG scalp-tight; dung ky vong ha nhiet nhanh. (3) Neu thay vi hoi ma BREAK-HOLD duoi 4049.98 (M15 close + volume) -> co the short continuation nhung conviction THAP hon (phien A mong + 3b canh bao). (4) KHONG long bounce standalone. MENU ENUMERATOR 03:31Z: SHORT SL M15 4077.57 TP 4021.72 = 2.15R/can 1.51R = bien 1.42x PASS — nhung do tu gia HIEN TAI 4059.82; entry-hoi cho R tot hon nhieu. SHORT SL 4089.96/4091.14 TP 4021.72 = FAIL cost (0.87-0.90x) vi SL qua rong tu gia nay.",
+  "invalidation": "M15 close TREN 4091.14 (pha lower-high = chuoi giam sai). CAL dinh truoc: entry ref = bid memo 4059.82. WIN neu gia cham 4021.72 (target) TRUOC khi co 1 nen M15 close > 4091.14; LOSS neu M15 close > 4091.14 truoc; VOID neu 48h khong ben nao.",
+  "resolution": {
+   "status": "pending",
+   "resolved_utc": null,
+   "note": ""
+  }
+ },
+ {
+  "timestamp_utc": "2026-07-13T08:40:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "Phien NEUTRAL (chuyen tiep A->London), tercile TRUNG BINH (bien dong $18.41), KHONG volume spike, khong gan moc tron. Tran conviction: Muc 2 (session khong overlap + khong trigger, phase2 muc 4). Nguon Tang 1 = dashboard build 08:26:45Z (TIN CAY) — raw context_snapshot_state.json toi ban TORN qua cau noi (JSONDecodeError char 1070), KHONG dung raw; dashboard infra-health van OK (khong phai outage). Boi canh macro (verify WebSearch 08:2xZ): gold downtrend nhieu tuan, driver Fed-hawkish/rui ro HIKE + ky vong lam phat ha + de-escalation US-Iran; thi truong cho CPI thang 6 (14/7 12:30Z, du bao ha nhiet). London mo keo gia hoi tu ~4045 len retest LH 4077.57.",
+  "tang2_trigger": "Khong co trigger E3 song luc thuc thi (volume spike TAT). Nhip hoi London len 4077-4080 chinh la entry-hoi ma memo #5 (03:33Z) cho de ban lower-high. Chan doan dong lenh: volume mong o nhip hoi -> retrace thanh khoan (temporary), khong phai breakout that -> ung ho ban LH.",
+  "hypothesis_a": {
+   "direction": "SHORT / tiep dien xuong sau khi ban lower-high 4077.57",
+   "evidence_for": "D1 downtrend nguyen (day 4021.72); chuoi M15 LOWER HIGH 4091.14->4089.96->4077.57 nguyen; gia poke ~4080 roi tut lai 4075 = reject som tai LH; volume mong o nhip hoi (retrace khong phai breakout); macro Fed-hawkish/cho CPI van ep gold; khang cu 4092.02/4097.69 da gay tren.",
+   "evidence_against": "Chi cach invalidation 4091.14 ~$15 (rui ro pha len sat); vet nut dovish (jobs 57k vs 110k du bao, Warsh 'ky vong lam phat ha nhiet'); bounce-sau-pha-day la hien tuong that (B2/E1/G1 family) -> neu 4077 giu duoc, bounce co the sau hon; VAO khi gia con probe len, CHUA co nen M15 confirm reject (deviation, ghi journal); CPI mai co the lat thesis."
+  },
+  "hypothesis_b": {
+   "direction": "LONG / pha chuoi LH, reclaim 4092 -> dao chieu",
+   "evidence_for": "London rally ben ~+$20 (4057->4077) cho thay co nguoi mua that; vet nut dovish; CPI mai du bao nguoi (dovish -> gold len).",
+   "evidence_against": "Nguoc D1 + nguoc dong tin macro; LH 4077.57 chua bi pha close; bounce-as-edge da Reject (E1/G1/B2) -> bounce la BOI CANH khong phai lenh doc lap."
+  },
+  "leaning": "SHORT — THUC THI ke hoach entry-hoi cua memo #5 (03:33Z). Mduc DA vao lenh THAT: SHORT BingX GOLD-USDT entry 4077, Cross 200x, margin $15.91, notional ~$3184.51, qty ~0.78.",
+  "stated_probability": 60,
+  "confidence_label": "60% SHORT — xac suat CHU QUAN do calibration (Nhom CAL), KHONG phai tu backtest. LUU Y CAL: day la THUC THI cua memo #5 (cung call SHORT 60%, cung nhip thi truong) -> KHONG dem la mau CAL doc lap (tranh double-count, theo canh giac 'memo gan nhau khong doc lap' cua CAL1).",
+  "vol_tercile": "TRUNG BINH",
+  "management_plan": "LENH DA THUC THI: SHORT entry 4077, Cross 200x, margin $15.91, notional ~$3184.51, qty ~0.78, liq ~4153.9 (Cross, xa). SL 4092 (Mduc dat theo khuyen nghi = LH invalidation 4091.14 + buffer; risk ~$12 = ~6% von $200; lop bao ve THAT DUY NHAT vi Cross liq xa 4153.9 -> la order trigger song). TP 4024 (Mduc set; ngay TREN day D1 4021.72 = DIEM QUYET DINH E1/G1, chot truoc vung bat). Cost gate (bingx_cost_gate 08:38Z, tham so sach vi state torn): SL_dist 15, TP_dist 53 -> gross_R 3.53 vs required_gross_R 1.56 (hold 1d)/2.18 (3d) = bien 2.26x/1.62x PASS (fee_R=0 promo GOLD, funding_R 0.31/0.93, spread_slippage_R=0.05 placeholder). Ke hoach tuyen bo TRUOC (tercile TRUNG BINH -> quan ly theo cau truc): chot 1 phan ~4043.71 (day M15 gan nhat) + keo SL ve hoa von; phan con lai chay toi TP cung 4024. Tercile chuyen CAO (tin) -> thoat nhanh toan bo o muc chot dau. Track A (R gross) tach Track B ($200 net).",
+  "invalidation": "Nen M15 close TREN 4091.14 (SL 4092, order song). Ket qua TRADE THAT (trade journal Track A/B): cham TP 4024 = win (~+3.53R gross / ~+$41 net, ~+20% von) / cham SL 4092 = loss (~-$12, ~-6% von). CAL (dinh truoc, KHONG doi): thuoc memo #5 (entry ref 4059.82, WIN neu cham 4021.72 truoc khi M15 close > 4091.14) — memo #6 KHONG tao mau CAL moi. Luu y: TP trade 4024 nam TREN target CAL 4021.72, nen lenh co the dong win o 4024 du gia chua cham 4021.72 (2 thuoc do tach nhau: PnL trade vs calibration).",
+  "resolution": {
+   "status": "win",
+   "resolved_utc": "2026-07-13T14:08:00Z",
+   "note": "Lenh THAT dong WIN som o 4034.48 (14:08Z, truoc TP 4024 va truoc SL 4092). Track A +2.83R gross (entry 4076.99, exit 4034.48, SL dist 15.01); Track B +$32.9137 net (+16.5% von $200, +208.59% margin). Chot ~80% doan toi full TP, tranh CPI/bounce. Journal: BINGX-002. CAL: thuc thi memo #5 (khong dem mau CAL doc lap); gia moi cham ~4034, CHUA toi target 4021.72 nen CAL-target memo #5 chua resolve."
+  }
+ },
+ {
+  "timestamp_utc": "2026-07-15T02:17:00Z",
+  "asset": "XAUUSD",
+  "tang1_ceiling": "Phien A (bien dong thap, it dinh/day ngay that), tercile TRUNG BINH (ATR14 $18.7), KHONG volume spike (bar GDP 02:00Z = 16.9k = 83% nguong 20.3k), gia quanh moc tron 4040 (E4 phu). Tran conviction: Muc 2. Nguon du lieu: mount qua cau noi DONG BANG (mtime ket 01:41) — doc qua staging + device_bash raw_decode, writer SONG (poll 02:14:22Z), cross-check man hinh Mduc (bao gia 4045) — KHONG phai outage. Macro: hau CPI dovish 14/7 (core 2.6 vs 2.9) vang REJECT dinh gap 4103 va dong duoi gap = phan ung nguoc tin, bang chung ban manh nhat; NHUNG day 3983 (dem 14/7) cung bi mua nguoc +$120 -> khung dung la BALANCE 3983-4103, gia dang o nua duoi. Tin phia truoc: PPI My 12:30Z (impact CAO) — moi vi the flat truoc 12:00Z.",
+  "tang2_trigger": "KHONG co trigger E3 song. Dien bien: 01:40Z breakdown pha san overnight 4042.67 + H1 4046 (vol 2.3x — duoi chuan urgency); 02:00Z GDP TQ flush 4033.7 roi reclaim nhanh (sweep-reclaim); 02:13Z(~) gia poke len 4045 = TAP DAU TIEN vao vung retest 4042-4046 roi tut lai 4037 trong ~2 phut (poll 02:12:22=4037.5, 02:14:22=4037.3 — alert 4044 KHONG kip fire vi poke nam giua 2 tick poll). Chan doan dong lenh: nhip hoi mong sau sweep — thien ve cover thanh khoan (temporary), chua co bang chung buyer that giu gia tren 4042.",
+  "hypothesis_a": {
+   "direction": "SHORT retest-reject vung 4042-4046 (support gay -> khang cu), tiep dien xuong ve 4024",
+   "evidence_for": "Gap-reject 14/7 + phan ung NGUOC tin dovish (ai do ban size vao tin tot = informed flow); san overnight 4042.67 vo + chuoi LH tu 4103/4100; tap 4045 bi tu choi nhanh (wick tren) dung chu ky khang cu moi; overlay dau/Hormuz ep ky vong lam phat; GDP TQ khong tao follow-through mua.",
+   "evidence_against": "Phien A hiem dat cuc tri that -> London xet lai cao; vol breakdown 2.3x + GDP 83% nguong deu DUOI chuan urgency to chuc; sweep 4033.7 + reclaim = co the dang tao day ngan han; vung 4024-4022 buyer da hien 2 LAN -> duong di chi ~$20 tu vung entry; PPI 12:30Z co the lat toan bo; poke 4045 da xay ra ma CHUA co nen M15 close confirm nao."
+  },
+  "hypothesis_b": {
+   "direction": "LONG reclaim — gia dong M15 tren 4046 va giu, keo ve 4062-4068",
+   "evidence_for": "Sweep-reclaim hau GDP la hanh vi tao day dien hinh; CPI dovish la co che tang gia that con nguyen; bounce-sau-pha la hien tuong that (B2/E1/G1).",
+   "evidence_against": "Nguoc nghieng D1 + nguoc phan-ung-nguoc-tin 14/7; bounce-as-edge da Reject (khong trade bounce nhu lenh doc lap); M15 chua co HL nao — moi chi la wick."
+  },
+  "leaning": "SHORT CO DIEU KIEN — chi vao khi co nen M15 close nguoc xuong + volume no TRONG vung 4042-4046. Luc viet memo gia 4037 (duoi vung): KHONG vao o day — R:R tu 4037 (SL 4056+) < 1R, fail geometry. Khong co nen confirm trong vung = KHONG lenh, FLAT hop le. Neu M15 close TREN 4046 va giu -> dung ngoai, doc lai hypothesis_b, khong duoi.",
+  "stated_probability": 55,
+  "confidence_label": "55% — bucket thap nhat co hanh dong; neu vao lenh thi size toi thieu",
+  "vol_tercile": "TRUNG BINH",
+  "management_plan": "Neu entry kich hoat (4042-4046 sau nen M15 confirm): SL tren swing M15/M5 MOI cua nhip hoi (chua co swing moi thi 4056.25; tuyet doi khong qua 4062 = huy thesis). Size 1.5-2% ($3-4 risk / $200) theo tran Muc 2. TP DUY NHAT 4024 — chot HET, khong add, khong doi 4021.72/3983 (vung buyer 2 lan). Tercile TRUNG BINH -> giu plan; neu chuyen CAO truoc entry -> bo setup (bai hoc 13/7). Deadline cung: flat truoc 12:00Z (PPI 12:30Z). Truoc khi bam lenh that: setup_enumerator + leverage_guard.",
+  "invalidation": "Thesis: M15 close > 4062. Entry-level: swing moi cua nhip hoi. Setup tu het han: gia roi hoan toan duoi 4042 khong quay lai vung (khong chase xuong), hoac toi 12:00Z chua co nen confirm.",
+  "resolution": {
+   "status": "void",
+   "resolved_utc": "2026-07-15T07:31:00Z",
+   "note": "REVERT WIN->VOID 15/7: stated_probability=55% nam trong band CAL1 '50-55% KHONG vao mau cham huong' (nhat quan memo #3 cung 55% da VOID). Cham WIN sau khi thay thang = HARK, thoi win-rate -> loai khoi mau de giu toan ven calibration. Bang chung outcome GIU LAI de tra cuu, KHONG tinh diem: gia cham 4024 + poke 4021.72 ~07:31Z 15/7, KHONG co M15 close > 4062 truoc do (rule dinh truoc cua memo: entry ref 4045, WIN neu cham 4024 truoc M15 close > 4062, cutoff 12:00Z 15/7). Ghi native boi Claude Code."
+  }
+ }
+]

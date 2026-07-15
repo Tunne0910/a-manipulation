@@ -1,0 +1,38 @@
+Du lieu M5: 2025-02-03 15:10:00+00:00 -> 2026-07-02 17:40:00+00:00, n bar=100000
+So su kien (NFP+CPI+FOMC+Jobless Claims) nam trong khoang du lieu M5: 107
+Gap median giua cac su kien: 1048 bar M5 (kiem tra doc lap mau)
+
+Dung K=3 bar M5 (~15 phut) de xac nhan huong pha truoc, N=24 bar M5 (~2 gio) giu lenh, SL=2.0xATR.
+
+TOAN BO su kien (khong loc): n_bracket=66, n_fade=66 (cung n vi cung logic vao lenh, chi doi huong)
+  BRACKET (theo huong pha, doi chieu voi I3 da Reject): PnL rong TB=$+10.366, win=50.0%
+  FADE (nguoc huong pha): PnL rong TB=$-7.460, win=12.1%
+
+==========================================================================================
+SUBGROUP duoc rel_range du bao whipsaw (nguong hep nhat theo tung %) - TRONG TAM cua A2
+==========================================================================================
+
+--- Nguong hep nhat 20% (rel_range<=0.656), n=14 su kien ---
+  BRACKET (theo huong pha, subgroup nay da Reject o H1 truoc day): PnL rong TB=$+20.526, median=$+15.522, win=64.3%, permutation p (>0)=0.0283
+  FADE (nguoc huong pha, Y TUONG MOI cua A2):        PnL rong TB=$-7.913, median=$-10.738, win=28.6%, permutation p (>0)=0.9706
+  PLACEBO (fade tai bar ngau nhien, cung nguong rel_range): n=522, PnL rong TB=$-0.556
+  Fade vs Placebo: Mann-Whitney p=0.9827
+
+--- Nguong hep nhat 30% (rel_range<=0.718), n=20 su kien ---
+  BRACKET (theo huong pha, subgroup nay da Reject o H1 truoc day): PnL rong TB=$+16.237, median=$+13.106, win=65.0%, permutation p (>0)=0.0136
+  FADE (nguoc huong pha, Y TUONG MOI cua A2):        PnL rong TB=$-7.851, median=$-8.629, win=20.0%, permutation p (>0)=0.9951
+  PLACEBO (fade tai bar ngau nhien, cung nguong rel_range): n=783, PnL rong TB=$-1.098
+  Fade vs Placebo: Mann-Whitney p=0.9966
+
+--- Nguong hep nhat 40% (rel_range<=0.780), n=27 su kien ---
+  BRACKET (theo huong pha, subgroup nay da Reject o H1 truoc day): PnL rong TB=$+17.638, median=$+15.587, win=63.0%, permutation p (>0)=0.0021
+  FADE (nguoc huong pha, Y TUONG MOI cua A2):        PnL rong TB=$-8.298, median=$-8.124, win=14.8%, permutation p (>0)=0.9999
+  PLACEBO (fade tai bar ngau nhien, cung nguong rel_range): n=1044, PnL rong TB=$-1.538
+  Fade vs Placebo: Mann-Whitney p=0.9997
+
+==========================================================================================
+GIOI HAN CAN NHAC (nhac lai tu plan_2026-07-05_next_steps.md)
+==========================================================================================
+- M5 chi phu ~17 thang (2025-02-03 -> 2026-07-02), 1 giai doan - CHUA dat nguong >=2 giai doan hoi tu cua du an.
+- n su kien sau loc subgroup + SL + exit hop le co the rat nho - CAN THAN voi ket luan tu vai chuc lenh.
+- Day la buoc QUYET DINH co dang dau tu tiep (gui Claude Code verify day du) hay khong, KHONG phai Confirm.

@@ -1,0 +1,12 @@
+Nguong tercile ty le ATR/median200: q33=0.878  q66=1.121
+
+=== G2 (fade break, volume thap) ===
+  Tercile THAP (regime tinh): n=1947  R gop TB=-0.0421R  win=45.1%  p=0.9675
+  Tercile TRUNG BINH: n=1432  R gop TB=-0.0356R  win=47.2%  p=0.9610
+  Tercile CAO (regime bien dong manh): n=1006  R gop TB=+0.0237R  win=52.9%  p=0.1085
+
+=== wick_ratio_down (continuation quintile) ===
+  Tercile THAP (regime tinh): n=3789  R gop TB=+0.0105R  win=46.0%  p=0.2710
+  Tercile TRUNG BINH: n=3657  R gop TB=+0.0185R  win=49.5%  p=0.0695
+  Tercile CAO (regime bien dong manh): n=3516  R gop TB=+0.0219R  win=50.4%  p=0.0120 <-- p<0.05
+

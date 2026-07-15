@@ -1,0 +1,46 @@
+
+##########################################################################################
+# H1 - n bar=55041, ATR TB=$6.1476, so su kien tin tuc tim thay trong mau=315
+##########################################################################################
+Gap giua su kien tin tuc: median=134 bar, min=0 bar (kiem tra khong bi overlap nhu Nhom H)
+
+K=1 bar thrust, N=1 bar continuation: REAL n=312 mean=-0.0465 ATR | PLACEBO n=2999 mean=-0.0363 ATR
+  chenh lech=-0.0102 ATR = $-0.0629  Mann-Whitney p=0.2842  Welch p=0.5502
+
+K=1 bar thrust, N=3 bar continuation: REAL n=312 mean=-0.1246 ATR | PLACEBO n=2999 mean=-0.0481 ATR
+  chenh lech=-0.0765 ATR = $-0.4705  Mann-Whitney p=0.7645  Welch p=0.7589
+
+K=1 bar thrust, N=5 bar continuation: REAL n=312 mean=-0.1364 ATR | PLACEBO n=2999 mean=-0.0566 ATR
+  chenh lech=-0.0798 ATR = $-0.4904  Mann-Whitney p=0.6787  Welch p=0.7333
+
+K=1 bar thrust, N=10 bar continuation: REAL n=312 mean=-0.0962 ATR | PLACEBO n=2999 mean=-0.1104 ATR
+  chenh lech=+0.0142 ATR = $+0.0874  Mann-Whitney p=0.3431  Welch p=0.4655
+
+##########################################################################################
+# M5 - n bar=100000, ATR TB=$4.7509, so su kien tin tuc tim thay trong mau=47
+##########################################################################################
+Gap giua su kien tin tuc: median=1446 bar, min=0 bar (kiem tra khong bi overlap nhu Nhom H)
+
+K=1 bar thrust, N=1 bar continuation: REAL n=44 mean=-0.1676 ATR | PLACEBO n=3000 mean=-0.0094 ATR
+  chenh lech=-0.1581 ATR = $-0.7513  Mann-Whitney p=0.8407  Welch p=0.8300
+
+K=1 bar thrust, N=3 bar continuation: REAL n=44 mean=-0.1357 ATR | PLACEBO n=3000 mean=+0.0047 ATR
+  chenh lech=-0.1403 ATR = $-0.6667  Mann-Whitney p=0.6374  Welch p=0.7126
+
+K=1 bar thrust, N=6 bar continuation: REAL n=44 mean=-0.5443 ATR | PLACEBO n=3000 mean=+0.0126 ATR
+  chenh lech=-0.5569 ATR = $-2.6459  Mann-Whitney p=0.9436  Welch p=0.9057
+
+K=1 bar thrust, N=12 bar continuation: REAL n=44 mean=-0.0065 ATR | PLACEBO n=3000 mean=-0.0118 ATR
+  chenh lech=+0.0053 ATR = $+0.0251  Mann-Whitney p=0.2180  Welch p=0.4966
+
+K=3 bar thrust, N=1 bar continuation: REAL n=44 mean=-0.0027 ATR | PLACEBO n=2998 mean=+0.0234 ATR
+  chenh lech=-0.0261 ATR = $-0.1238  Mann-Whitney p=0.7244  Welch p=0.5667
+
+K=3 bar thrust, N=3 bar continuation: REAL n=44 mean=-0.1410 ATR | PLACEBO n=2998 mean=+0.0300 ATR
+  chenh lech=-0.1709 ATR = $-0.8122  Mann-Whitney p=0.8719  Welch p=0.7269
+
+K=3 bar thrust, N=6 bar continuation: REAL n=44 mean=+0.0688 ATR | PLACEBO n=2998 mean=+0.0239 ATR
+  chenh lech=+0.0449 ATR = $+0.2134  Mann-Whitney p=0.4535  Welch p=0.4620
+
+K=3 bar thrust, N=12 bar continuation: REAL n=44 mean=+0.8026 ATR | PLACEBO n=2998 mean=+0.0298 ATR
+  chenh lech=+0.7728 ATR = $+3.6714  Mann-Whitney p=0.0812  Welch p=0.1171

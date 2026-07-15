@@ -1,0 +1,16 @@
+
+=== M5: tuong quan spread(t-1) va rolling_vol(t-1) ===
+Spearman rho = 0.2378, p=0.00e+00
+--- Sign-persistence theo TU PHAN VI SPREAD (t-1) ---
+  Q1_thap: P(sign match)=0.5029, n=24982, p=3.59e-01
+  Q2: P(sign match)=0.4990, n=24983, p=7.52e-01
+  Q3: P(sign match)=0.4879, n=24993, p=1.26e-04
+  Q4_cao: P(sign match)=0.4888, n=24991, p=3.96e-04
+
+=== M1: tuong quan spread(t-1) va rolling_vol(t-1) ===
+Spearman rho = -0.0127, p=6.01e-05
+--- Sign-persistence theo TU PHAN VI SPREAD (t-1) ---
+  Q1_thap: P(sign match)=0.4846, n=24986, p=1.14e-06
+  Q2: P(sign match)=0.4948, n=24984, p=1.04e-01
+  Q3: P(sign match)=0.4758, n=24990, p=2.23e-14
+  Q4_cao: P(sign match)=0.4874, n=24982, p=6.54e-05

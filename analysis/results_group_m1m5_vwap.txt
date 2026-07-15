@@ -1,0 +1,10 @@
+
+=== M5: VWAP-reversion vs SMA-reversion (window=50 bar, n=99950) ===
+  Spearman(z_VWAP, return ke tiep) = -0.0121, p=1.29e-04  (AM = mean-reversion (lech cao -> return tiep theo am))
+  Spearman(z_SMA (doi chung), return ke tiep) = -0.0117, p=2.27e-04  (AM = mean-reversion (lech cao -> return tiep theo am))
+  Chenh lech |rho_VWAP| - |rho_SMA| = 0.0004 (duong = VWAP du bao TOT HON SMA thuong; gan 0 = khong khac gi nhau, chi la mean-reversion chung)
+
+=== M1: VWAP-reversion vs SMA-reversion (window=50 bar, n=99953) ===
+  Spearman(z_VWAP, return ke tiep) = -0.0239, p=4.54e-14  (AM = mean-reversion (lech cao -> return tiep theo am))
+  Spearman(z_SMA (doi chung), return ke tiep) = -0.0243, p=1.55e-14  (AM = mean-reversion (lech cao -> return tiep theo am))
+  Chenh lech |rho_VWAP| - |rho_SMA| = -0.0004 (duong = VWAP du bao TOT HON SMA thuong; gan 0 = khong khac gi nhau, chi la mean-reversion chung)

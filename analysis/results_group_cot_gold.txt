@@ -1,0 +1,19 @@
+COT: 808 tuan  2011-01-04 -> 2026-06-23
+Gia: 3836 ngay  2014-01-14 -> 2026-07-01
+
+=== Cua so rolling 104 tuan (2 nam) ===
+  Pool hop le: n=650 tuan (2014-01-07 -> 2026-06-16)
+  Baseline fwd_ret (t+1..t+5 tu thu Sau cong bo): +0.1413%/tuan
+  Extreme LONG  (z > +1.5): n= 93  mean=+0.1905%  (baseline +0.1413%)  ky vong AM hon baseline  p=0.6066
+  Extreme SHORT (z < -1.5): n= 80  mean=-0.1428%  (baseline +0.1413%)  ky vong DUONG hon baseline  p=0.9176
+
+=== Cua so rolling 156 tuan (3 nam) ===
+  Pool hop le: n=650 tuan (2014-01-07 -> 2026-06-16)
+  Baseline fwd_ret (t+1..t+5 tu thu Sau cong bo): +0.1413%/tuan
+  Extreme LONG  (z > +1.5): n= 91  mean=+0.2073%  (baseline +0.1413%)  ky vong AM hon baseline  p=0.6437
+  Extreme SHORT (z < -1.5): n= 62  mean=+0.0717%  (baseline +0.1413%)  ky vong DUONG hon baseline  p=0.6110
+
+=== Thong ke phu (mo ta, khong phai tieu chi pre-registered) ===
+  z104: min=-3.25  max=+3.34  %tuan extreme long=14.3%  extreme short=12.3%
+  z156: min=-3.14  max=+3.82  %tuan extreme long=14.0%  extreme short=9.5%
+  Tuong quan tho z104 vs fwd_ret: +0.0266

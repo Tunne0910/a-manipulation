@@ -1,0 +1,87 @@
+
+
+##########################################################################################
+# KHUNG H1 - 2017-02-27 00:00:00+00:00 -> 2026-07-01 15:00:00+00:00 (55041 bar) - ATR(14) trung binh=$6.1476
+##########################################################################################
+
+==========================================================================================
+[H1] Realized return (dong tai bar N, KHONG phai MFE): thuc (REAL) vs ngau nhien (PLACEBO)
+==========================================================================================
+
+N=1: REAL n=10064, mean=-0.0033 ATR | PLACEBO n=9692, mean=+0.0592 ATR | chenh lech=-0.0625 ATR = $-0.3842
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-1.60x -> spread > edge -> KHONG lai
+
+N=3: REAL n=10057, mean=+0.0030 ATR | PLACEBO n=9692, mean=+0.1594 ATR | chenh lech=-0.1564 ATR = $-0.9617
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-4.01x -> spread > edge -> KHONG lai
+
+N=5: REAL n=10057, mean=+0.0220 ATR | PLACEBO n=9692, mean=+0.2901 ATR | chenh lech=-0.2681 ATR = $-1.6484
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-6.87x -> spread > edge -> KHONG lai
+
+N=10: REAL n=10057, mean=+0.0691 ATR | PLACEBO n=9692, mean=+0.3707 ATR | chenh lech=-0.3016 ATR = $-1.8541
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-7.73x -> spread > edge -> KHONG lai
+
+N=20: REAL n=10056, mean=+0.1827 ATR | PLACEBO n=9692, mean=+0.3810 ATR | chenh lech=-0.1983 ATR = $-1.2190
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-5.08x -> spread > edge -> KHONG lai
+
+
+##########################################################################################
+# KHUNG M5 - 2025-02-03 15:10:00+00:00 -> 2026-07-02 17:40:00+00:00 (100000 bar) - ATR(14) trung binh=$4.7509
+##########################################################################################
+
+==========================================================================================
+[M5] Realized return (dong tai bar N, KHONG phai MFE): thuc (REAL) vs ngau nhien (PLACEBO)
+==========================================================================================
+
+N=1: REAL n=16687, mean=+0.0198 ATR | PLACEBO n=8163, mean=+0.0079 ATR | chenh lech=+0.0119 ATR = $+0.0566
+       Mann-Whitney p=9.859e-01   Welch t-test p=1.494e-01
+       So voi spread that $0.24: ratio=+0.24x -> spread > edge -> KHONG lai
+
+N=3: REAL n=16687, mean=+0.0034 ATR | PLACEBO n=8163, mean=+0.0070 ATR | chenh lech=-0.0036 ATR = $-0.0171
+       Mann-Whitney p=1.000e+00   Welch t-test p=5.711e-01
+       So voi spread that $0.24: ratio=-0.07x -> spread > edge -> KHONG lai
+
+N=5: REAL n=16686, mean=-0.0224 ATR | PLACEBO n=8163, mean=+0.1027 ATR | chenh lech=-0.1251 ATR = $-0.5944
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-2.48x -> spread > edge -> KHONG lai
+
+N=10: REAL n=16686, mean=-0.0022 ATR | PLACEBO n=8163, mean=+0.2101 ATR | chenh lech=-0.2123 ATR = $-1.0087
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-4.20x -> spread > edge -> KHONG lai
+
+N=20: REAL n=16680, mean=-0.0248 ATR | PLACEBO n=8163, mean=+0.4501 ATR | chenh lech=-0.4749 ATR = $-2.2562
+       Mann-Whitney p=1.000e+00   Welch t-test p=1.000e+00
+       So voi spread that $0.24: ratio=-9.40x -> spread > edge -> KHONG lai
+
+
+##########################################################################################
+# KHUNG M1 - 2026-03-20 20:00:00+00:00 -> 2026-07-02 17:43:00+00:00 (100003 bar) - ATR(14) trung binh=$2.7375
+##########################################################################################
+
+==========================================================================================
+[M1] Realized return (dong tai bar N, KHONG phai MFE): thuc (REAL) vs ngau nhien (PLACEBO)
+==========================================================================================
+
+N=1: REAL n=16780, mean=-0.0107 ATR | PLACEBO n=9101, mean=-0.0738 ATR | chenh lech=+0.0631 ATR = $+0.1728
+       Mann-Whitney p=1.365e-02   Welch t-test p=1.278e-08
+       So voi spread that $0.24: ratio=+0.72x -> spread > edge -> KHONG lai
+
+N=3: REAL n=16780, mean=+0.0218 ATR | PLACEBO n=9101, mean=-0.1464 ATR | chenh lech=+0.1682 ATR = $+0.4604
+       Mann-Whitney p=6.204e-15   Welch t-test p=1.431e-20
+       So voi spread that $0.24: ratio=+1.92x -> EDGE > SPREAD (thuc) THUC SU
+
+N=5: REAL n=16780, mean=+0.0242 ATR | PLACEBO n=9101, mean=-0.1923 ATR | chenh lech=+0.2165 ATR = $+0.5927
+       Mann-Whitney p=9.304e-21   Welch t-test p=2.945e-23
+       So voi spread that $0.24: ratio=+2.47x -> EDGE > SPREAD (thuc) THUC SU
+
+N=10: REAL n=16779, mean=-0.0089 ATR | PLACEBO n=9101, mean=-0.1742 ATR | chenh lech=+0.1653 ATR = $+0.4524
+       Mann-Whitney p=2.585e-05   Welch t-test p=1.624e-08
+       So voi spread that $0.24: ratio=+1.89x -> EDGE > SPREAD (thuc) THUC SU
+
+N=20: REAL n=16776, mean=-0.0624 ATR | PLACEBO n=9101, mean=-0.2804 ATR | chenh lech=+0.2180 ATR = $+0.5967
+       Mann-Whitney p=3.483e-08   Welch t-test p=1.044e-07
+       So voi spread that $0.24: ratio=+2.49x -> EDGE > SPREAD (thuc) THUC SU

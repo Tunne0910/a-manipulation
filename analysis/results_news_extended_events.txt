@@ -1,0 +1,27 @@
+
+##########################################################################################
+# jobless_claims — n su kien trong mau H1=485, gap median=115 bar (so voi cua so N toi da du dinh dung, kiem tra overlap)
+##########################################################################################
+  [I2] K=1: REAL range/ATR mean=2.969 vs PLACEBO=1.502 (boi so 1.98x), p=1.471e-147
+  [I2] K=2: REAL range/ATR mean=3.609 vs PLACEBO=1.894 (boi so 1.91x), p=6.357e-139
+  [I2] K=3: REAL range/ATR mean=3.940 vs PLACEBO=2.210 (boi so 1.78x), p=1.167e-122
+  [I3+SL=2xATR] K=1,N=1: n=303, PnL rong TB=$+2.598, median=$+1.597, win rate=63.4%, min=$-36.02, p=1.869e-08
+  [I3+SL=2xATR] K=2,N=10: n=311, PnL rong TB=$+1.933, median=$+0.354, win rate=51.1%, min=$-57.24, p=8.820e-03
+
+##########################################################################################
+# ppi — n su kien trong mau H1=118, gap median=479 bar (so voi cua so N toi da du dinh dung, kiem tra overlap)
+##########################################################################################
+  [I2] K=1: REAL range/ATR mean=2.874 vs PLACEBO=1.502 (boi so 1.91x), p=9.732e-41
+  [I2] K=2: REAL range/ATR mean=3.390 vs PLACEBO=1.894 (boi so 1.79x), p=2.686e-36
+  [I2] K=3: REAL range/ATR mean=3.719 vs PLACEBO=2.210 (boi so 1.68x), p=1.085e-31
+  [I3+SL=2xATR] K=1,N=1: n=72, PnL rong TB=$+4.699, median=$+2.388, win rate=68.1%, min=$-36.73, p=3.679e-07
+  [I3+SL=2xATR] K=2,N=10: n=73, PnL rong TB=$+9.288, median=$+0.487, win rate=53.4%, min=$-57.24, p=5.537e-02
+
+##########################################################################################
+# retail_sales — n su kien trong mau H1=119, gap median=483 bar (so voi cua so N toi da du dinh dung, kiem tra overlap)
+##########################################################################################
+  [I2] K=1: REAL range/ATR mean=2.992 vs PLACEBO=1.502 (boi so 1.99x), p=5.519e-46
+  [I2] K=2: REAL range/ATR mean=3.649 vs PLACEBO=1.894 (boi so 1.93x), p=4.184e-42
+  [I2] K=3: REAL range/ATR mean=3.931 vs PLACEBO=2.210 (boi so 1.78x), p=1.159e-36
+  [I3+SL=2xATR] K=1,N=1: n=71, PnL rong TB=$+1.302, median=$+1.548, win rate=59.2%, min=$-35.96, p=1.665e-02
+  [I3+SL=2xATR] K=2,N=10: n=74, PnL rong TB=$+0.622, median=$-0.592, win rate=48.6%, min=$-57.94, p=3.675e-01

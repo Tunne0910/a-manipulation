@@ -1,0 +1,46 @@
+{
+  "_comment": "them 2026-07-12 (Viec 4, prompt_claude_code_btc_infra_2026-07-12.md). Danh sach file state/sample can theo doi + cadence ky vong, dung cho khoi 'Theo doi da-asset' trong system_status.html (mcp/live_state_writer.py). Them asset moi = them 1 entry o day, KHONG sua code build_dashboard_html(). Duong dan 'file' tuong doi tu goc du an.",
+  "assets": [
+    {
+      "asset": "XAUUSD",
+      "display_name": "XAUUSD (swing-mode, MT5/Exness)",
+      "components": [
+        {
+          "name": "context_snapshot_state.json",
+          "source": "live_state_writer.py",
+          "file": "mcp/context_snapshot_state.json",
+          "timestamp_field": "generated_utc",
+          "expected_minutes": 5
+        },
+        {
+          "name": "recent_swings_state.json",
+          "source": "live_state_writer.py",
+          "file": "mcp/recent_swings_state.json",
+          "timestamp_field": "generated_utc",
+          "expected_minutes": 5
+        },
+        {
+          "name": "watch_levels_state.json",
+          "source": "alert_watcher.py",
+          "file": "mcp/watch_levels_state.json",
+          "timestamp_field": "_last_poll.utc",
+          "expected_minutes": 2
+        }
+      ]
+    },
+    {
+      "asset": "BTC",
+      "display_name": "BTC-USDT (BingX sampler)",
+      "_note_state_files": "btc_context_snapshot_state.json + btc_recent_swings_state.json (sinh boi btc_context_snapshot.py / btc_get_recent_swings.py) la ON-DEMAND: chay tay khi phan tich BTC, KHONG co Task Scheduler job, KHONG track freshness o day. Stale = BINH THUONG (lan chay gan nhat 2026-07-14T08:32Z). BTC hien khong day-trade active; focus la XAUUSD. Ghi nhan Tier-0 source-of-truth 2026-07-15.",
+      "components": [
+        {
+          "name": "btc_market_samples.csv",
+          "source": "btc_market_sampler.py",
+          "file": "data/btc_market_samples.csv",
+          "timestamp_field": null,
+          "expected_minutes": 5
+        }
+      ]
+    }
+  ]
+}
