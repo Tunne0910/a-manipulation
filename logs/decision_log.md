@@ -1703,3 +1703,26 @@ Kết luận Reject của Nhóm J (mục trên) ban đầu chỉ dựa trên Mod
 **Task 5 — CLAUDE.md:** thêm đoạn "Lưu ý 2 memory store TÁCH BIỆT" ngay dưới khối việc-đầu-thread: `operating_state.md` là Cowork project-memory, KHÔNG sync sang Claude-Code-memory; session Claude Code làm từ prompt tự-chứa, không tìm file đó (và không thấy ≠ lỗi).
 
 **Task 6 — Poll-gap alert_watcher = rủi ro #12 (known-limitation, CHƯA fix):** ghi vào bảng mục 3 `docs/system/system_architecture.md` — cú chạm mức <2' lọt giữa 2 tick poll sẽ không fire (đã xảy ra thật: poke 4045 ~02:13Z 15/7 giữa tick 02:12:22/02:14:22, alert 4044 im). Hệ quả vận hành: "không alert" ≠ "chưa chạm" với cú chạm ngắn; hướng fix chưa quyết, chờ cân nhắc tải MT5.
+
+## [2026-07-16] Chẩn đoán friction "bridge Cowork hay rớt" — 2 nguyên nhân phân biệt, KHÔNG phải 1
+
+**Bối cảnh:** 15-16/7 bridge Cowork (cloud↔desktop) rớt nhiều lần; Mduc chỉ ra Cowork toàn work-around lặng, chưa từng chẩn/vá — đúng, vi phạm chính kỷ luật "silent-failure phải được surface / không-báo-gì ≠ đang-ổn" của dự án. Chẩn từ `mcp/writer_health_alerts.log` + đối chiếu writer-liveness bằng CONTENT (không tin mtime vì mount stale).
+
+**Bằng chứng (writer_health_alerts.log) — 3 outage writer:**
+- **15/7 19:06 → 16/7 02:02 = ~7 GIỜ** (context_snapshot/recent_swings đứng im, trễ 415') → gần chắc chắn **máy ngủ qua đêm**.
+- 15/7 09:46–10:01 (~14') và 16/7 06:06–06:31 (~24') = stall ngắn ban ngày.
+- Chính nội dung alert tự hỏi "máy có đang thức / không ngủ?".
+
+**Kết luận — 2 nguyên nhân, phân biệt bằng "writer có sống cùng lúc không":**
+1. **Máy ngủ / power** → sập CẢ writer LẪN bridge (đều host trên desktop) cùng lúc. Cùng gốc residual 14/7 (máy ngủ, wake Power Button). Overnight 7h = **chấp nhận được** (SL/TP ở sàn bảo vệ lệnh). Ban ngày (chợp khi Mduc thao tác qua điện thoại) = fixable trên Windows.
+2. **Cloud-transport flap** → CHỈ bridge rớt, writer VẪN sống. Bằng chứng: cú rớt ~09:0x 16/7 xảy ra khi context_snapshot vẫn cập nhật (content generated_utc = 09:11:45) + KHÔNG có outage nào trong alerts.log từ 06:31→09:12. Máy thức, writer chạy, bridge vẫn tụt → lớp truyền của Anthropic, **KHÔNG vá được từ dự án**.
+
+**Phụ (tự bắt nhờ verify CONTENT, không tin metadata):** mtime trên mount stale nặng — báo 08:06 trong khi content generated_utc thật = 09:11:45. Nếu chỉ nhìn mtime đã kết luận nhầm "writer chết từ 08:06". → tái khẳng định: đọc content, KHÔNG tin mount mtime (mount_summary mắt #4).
+
+**Hành động / quyết định:**
+- **Cowork (đã cam kết):** check bridge-health đầu MỖI phiên live + BÁO mỗi lần rớt, không nuốt lặng.
+- **Windows (Mduc làm — giảm loại 1 ban ngày):** giữ desktop thức trong phiên (PowerToys Awake / `powercfg /change standby-timeout-ac 0`); Device Manager → card mạng → Power Management → bỏ tick "Allow the computer to turn off this device"; laptop thì cắm điện + không gập máy khi phiên chạy.
+- **Cấu trúc (né loại 2 triệt để):** chạy Cowork **trên máy** (làm thẳng folder "A manipulation", không qua bridge) cho phiên live.
+- **CHƯA làm (chờ Mduc duyệt — = thêm hạ tầng):** heartbeat độc lập cho "who-watches-watcher" — nếu health_watcher chết CÙNG writer thì outage không ai báo (gap 14/7 vẫn hở).
+
+**Điều kiện lật:** sau khi vá Windows mà daytime-drop VẪN xảy ra lúc writer khỏe → xác nhận phần lớn là cloud-flap (loại 2) → ưu tiên chuyển hẳn on-computer cho live.
