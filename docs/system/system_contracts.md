@@ -50,7 +50,7 @@
 
 **Field tối thiểu v1:**
 
-**1. Case** — `case_id`,`instrument_id`,`horizon`,`opened_at_utc`,`terminal_condition`(immutable),`evaluation_deadline_utc`,`default_method_version`(pointer),`follow_up_of_case_id`?,`current_state`(PROJECTION; enum đầy đủ = mảnh 2), **`exposure_scope`**{account_id,execution_venue,venue_symbol,risk_scope_id}(bind lúc open/first-exposure — mảnh 2 §1), **`exposure_episode_id`**(≤1/Case — mảnh 2 §1/§9). *flat = GROSS exposure 0.*
+**1. Case** — `case_id`,`instrument_id`,`horizon`,`opened_at_utc`,`terminal_condition`(immutable),`evaluation_deadline_utc`,`default_method_version`(pointer),`follow_up_of_case_id`?,`recovery_of_case_id`?(**≠ follow_up**: remediation do fact trễ/mis-attribution, KHÔNG phải opportunity kế — mảnh 3 H6),`current_state`(PROJECTION; enum đầy đủ = mảnh 2), **`exposure_scope`**{account_id,execution_venue,venue_symbol,risk_scope_id}(bind lúc open/first-exposure — mảnh 2 §1), **`exposure_episode_id`**(≤1/Case — mảnh 2 §1/§9). *flat = GROSS exposure 0.*
 
 **2. EvidenceSnapshot** — `snapshot_id`,`case_id`,`captured_at_utc`,`capture_mode`(LIVE|POST_HOC),`checkpoint_reason`,`constraint_set_version_id`+resolved,`evidence_items[]`{claim,value,`epistemic_label`(OBSERVED|SUPPORTED|INFERRED|ASSUMED|UNKNOWN),source_ref,source_as_of_utc,producer,derivation_method_version?,freshness_status}. POST_HOC:+occurred_at,recorded_at,integrity_warning.
 
@@ -119,7 +119,7 @@ Snapshot(item có label riêng) → Anchor v1(thesis, không entry) → 2 SetupV
 - Phase 2/4/5: ConstraintSetVersion / ExecutionReport rich / Review / LessonProposal.
 
 ---
-*Mảnh 3–5 append phía dưới khi duyệt xong từng mảnh.*
+*Mảnh 4–5 append phía dưới khi duyệt xong từng mảnh.*
 
 ---
 
@@ -201,7 +201,7 @@ Mọi Case terminal: … → RESOLVED → REVIEW_PENDING → CLOSED   (không c�
 - **Ngoài mọi Case, episode đã kín:** `∅→RESOLUTION_PENDING` (fill+close giữa 2 poll / reconciliation round-trip), integrity=UNPLANNED.
 - **Manual cancel/modify không exposure không Case:** `∅→OPEN` ghi nhận.
 - **Dedup/materialize theo `exposure_episode_id`** (1 episode nhiều fill nhiều world_fact_id → **1 Case**), KHÔNG dedup theo world_fact_id.
-- **Sau khi Case terminal** mà world-fact trễ cho thấy live exposure: ghi fact + integrity incident + **recovery-Case** (∅→EXPOSED) link `follow_up_of_case_id` + health alert. KHÔNG reopen Case cũ.
+- **Sau khi Case terminal** mà world-fact trễ cho thấy live exposure: ghi fact + integrity incident + **recovery-Case** (∅→EXPOSED) link **`recovery_of_case_id`** (≠ follow_up — amended mảnh 3 H6) + health alert. KHÔNG reopen Case cũ.
 
 ## 7. SetupVersion sub-lifecycle
 ```
@@ -239,3 +239,82 @@ Khi mảnh 2 APPROVED, cùng một lần ghi:
 
 ## 14. Deferred
 Event schema/tên + dedup/sequence/unique-constraint + episode-derivation từ fill lineage (mảnh 3) · quyền transition + resolve lesson (mảnh 4) · order/fill + reconcile mechanics (Phase 3–4) · review depth + aging + lesson-application lifecycle (Phase 5/6).
+
+---
+
+## MẢNH 3/5 — EVENT CONTRACT (v3, minimal-canonical)
+
+**Ngày:** 2026-07-16 · Neo mảnh 1 v2.2 + mảnh 2 v3. **Status:** v3 — gộp review #7 (6 blocker + 6 finding) **theo kỷ luật minimal-first (D11)**: khóa mọi *invariant* đúng, đánh dấu **LIVE** (path sống) vs **SR** (schema-ready, defer machinery) cho phần vượt envelope thật (NETTING 1-vị-thế, thực thi tay, 1 writer, $200).
+
+### 0. Envelope thật (căn cứ cho LIVE vs SR)
+1 account · BingX GOLD-USDT **NETTING one-way** · 1 vị thế/lần · thực thi **TAY** · **1 writer/1 máy** · vài lệnh/tuần.
+
+## 1. Ba thành phần (B1) — tách saga khỏi projection [LIVE]
+```
+Producer → Durable inbox (H5) → ScopeWriter (raw fact durable, dedup/conflict)
+  → ScopeReducer   = PURE projection (inventory, ordering, episode candidates) — KHÔNG side-effect
+  → EpisodeRouter  = idempotent PROCESS-MANAGER/SAGA (side-effecting)
+       → materialize Case theo materialization_key
+       → phát WorldFactAllocation event(s)
+  → CaseReducer    = PURE projection (dereference raw facts)
+  → Outbox / missing-step checker
+```
+**3 loại state KHÔNG trộn:** (1) scope projection = broker truth + episode candidate · (2) routing allocation = fact/qty/cost thuộc Case nào, provisional/final · (3) case lifecycle projection.
+**Sửa từ v2:** "Router = projection idempotent" → **SAI**; Router là **saga** (append event, phải idempotent bằng key persisted, KHÔNG replay mù). Projection thuần chỉ đọc→view rebuildable, KHÔNG append.
+
+## 2. Materialization key (B1) [LIVE]
+`materialization_key = hash(exposure_scope_id, exposure_episode_id, case_role)`. Chốt cơ chế: **case_id derive deterministic từ materialization_key** (đơn giản hơn, hợp 1-writer) — HOẶC writer enforce global-unique dưới lock. `CaseOpened/CaseMaterialized.payload` LƯU `materialization_key + causation raw_event_id`. Crash sau CaseOpened trước fact-link → EpisodeRouter re-find đúng Case bằng key (không dựa index cache).
+
+## 3. Allocation thay link đơn (B2+B3) [model=LIVE · reversal-split=SR]
+`WorldFactAllocatedToCase { raw_event_id, allocation_id, case_id, episode_id, role, allocated_qty, allocated_cost?, position_before/after_ref, allocation_status: PROVISIONAL|FINAL }`.
+`WorldFactAllocationCorrected { supersedes_allocation_id, new_case_id/episode_id, reason }`.
+- **role = OPEN|INCREASE|REDUCE|CLOSE|COST|RECONCILE** [LIVE] · **REVERSAL_OPEN** [SR — NETTING không sinh; giữ schema].
+- **Invariant:** Σ(allocated_qty/cost của 1 raw fact) = canonical fact total, trừ phần đánh dấu `UNALLOCATED/open-loop`.
+- **PROVISIONAL/FINAL gate** [LIVE]: allocation `PROVISIONAL` tới reconciliation watermark; **`ResolutionFinalized` chỉ khi mọi allocation ảnh hưởng episode = FINAL** (hoặc accepted-risk override rõ).
+- **Correction machinery** [SR]: split/merge-rebuild phức tạp — Phase-1 chỉ **ghi `WorldFactAllocationCorrected` + incident/recovery**, không dựng máy re-route tự động; sau CaseResolution → `ResolutionAdjustment`+incident, KHÔNG rewrite terminal.
+
+## 4. Operational vs Reconciled — không viết lại quá khứ (B4) [nguyên tắc=LIVE · dual-machinery=SR]
+- **Nguyên tắc khóa now:** `operational_history` (điều system BIẾT + ĐÃ LÀM theo ingest order) **KHÔNG rewrite**; correction cập nhật `reconciled_truth` + current safety-state.
+- Trước resolution: router phát allocation/compensation rõ. Sau resolution: `ResolutionAdjustment`+incident/recovery; **KHÔNG** biến control-history thành "chưa từng hợp lệ".
+- **Review phải xem được cả `as_recorded` và `as_reconciled` khi khác nhau** [LIVE — chỉ cần 2 view đọc, rẻ].
+- Dual-projection lưu-song-song đầy đủ [SR]: Phase-1 đủ khi giữ ledger immutable + derive `as_reconciled` on-demand; không cần 2 store vật lý.
+
+## 5. Canonical stream = authority, index = cache (B5) [LIVE]
+- **Canonical stream state là authority** cho uniqueness; index chỉ tăng tốc. Index missing/stale → writer **scan/rebuild stream liên quan trước khi accept**. Check-invariant + append trong **cùng writer critical section**.
+- Same dedup-key + same payload-hash → return existing/no-op. **Same key + khác payload-hash → `IDEMPOTENCY_CONFLICT` + quarantine/alert, TUYỆT ĐỐI không silent no-op** (áp cả broker fact cùng source-id khác payload = source correction, không phải duplicate).
+
+## 6. Finalize gate = reconciliation checkpoint (B6) [LIVE, rút gọn cho manual]
+Thêm vào world-fact: `source_stream_id`, `source_sequence/source_position_version`, `observed_high_watermark`, `gap_status = COMPLETE|GAP_DETECTED|UNKNOWN`.
+`ResolutionFinalized` guard ref **`reconciliation_checkpoint_id`** (watermark/snapshot cursor) với `gap_status=COMPLETE` HOẶC accepted-risk override.
+**[LIVE rút gọn]:** thực thi tay + source không sequence đáng tin → **authoritative account snapshot tại checkpoint = bằng chứng completeness** (reviewer đồng ý). Máy dò-gap source-stream [SR] khi có feed streaming thật.
+
+## 7. Findings [phần lớn LIVE, cheap]
+- **H1 [LIVE]:** bỏ chữ "nếu" — chốt: AnchorVersion/SetupVersion **full trong `AnchorSealed/SetupSealed` payload** (đơn giản nhất ở scale này); lifecycle chỉ hiệu lực sau event commit.
+- **H2 [LIVE]:** snapshot/projection mang `projection_name + reducer_version + last_stream_sequence/source_watermark`; giữ reducer cũ hoặc upcaster để replay ledger cũ (D11). KHÔNG ghi reducer_version vào raw fact.
+- **H3 [LIVE]:** snapshot invalidation theo **`case_stream_sequence` + `scope_stream_watermark` + allocation/correction version** (không chỉ case sequence).
+- **H4 [LIVE=OS-lock · fencing=SR]:** 1 writer/1 máy → **OS exclusive lock**; time-lease+fencing-token = SR (khi nào chạy nhiều máy).
+- **H5 [LIVE]:** durable inbox là **thành phần thật** trong topology; manual observation không upstream-replay → **durable local inbox bắt buộc**; disk full → alert + **block ACK**, không giữ RAM.
+- **H6 [LIVE — amend mảnh 2 NGAY]:** thêm `recovery_of_case_id` (tách khỏi `follow_up_of_case_id`) vào mảnh 2 lúc persist, kèm amendment-marker — không để 2 semantic cùng tồn tại.
+
+## 8. Store topology (D10 no-DB) [LIVE]
+```
+ledger/ scopes/<scope>.jsonl · cases/<case>.jsonl · system/audit_rejections.jsonl · system/inbox/ · system/heartbeat.jsonl · snapshots/ · indexes/
+```
+1 writer + OS exclusive lock; framing+checksum, flush+fsync trước ACK; startup quarantine **chỉ corrupt tail**; `CommandRequested` durable-ACK **trước** side-effect. Claim = **effectively-once + reconciliation** (không exactly-once); `supports_idempotent_client_order_id = VERIFIED|NOT_SUPPORTED|UNKNOWN` per venue — **CHƯA verify BingX** → mặc định `UNKNOWN` = reconcile-trước-retry + chấp nhận residual risk.
+
+## 9. DEFERRED-machinery register (SR — build khi scale/feed đòi, KHÔNG Phase-1)
+reversal-split-2-Case · allocation auto-re-route/merge-rebuild · dual-projection lưu-song-song vật lý · source-stream gap-detection máy · time-lease fencing-token · multi-writer/multi-venue. *Mỗi cái schema-ready (field/event tên đã đặt), impl hoãn — strangler-fig.*
+
+## 10. Reconcile mảnh 1/2 (persist-time amend)
+Mảnh 1: command dedup scope = account/risk_scope/venue (giữ). Mảnh 2: map transition-label←raw-event; `case_id=null` chỉ scope/system stream; **thêm `recovery_of_case_id`** (H6). Không lật logic mảnh trước.
+
+## 11. Acceptance tests (LIVE subset — 15 test review, đánh dấu SR)
+LIVE: crash-sau-CaseOpened→re-find 1 Case · 2 router/replay→1 Case (materialization_key) · same-key-diff-payload→conflict-alert · ledger có ResolutionFinalized index-mất→rebuild không tạo resolution#2 · gap trước resolution→không finalize, checkpoint-complete→finalize · orphan-fill durable trước Case, crash trước route→1 Case · correction VOID sau CLOSED→operational giữ nguyên, reconciled adjustment đúng · writer OS-lock chỉ 1 writer append · manual obs khi writer down→inbox→restart append 1 lần · artifact orphan không commit→vô hiệu · scope-correction invalidate Case snapshot dù case-seq không đổi.
+SR (khi bật): reversal split A/B · allocation cũ supersede khi late-fact đổi boundary · time-lease split-brain fencing.
+
+---
+## Câu cần Mduc chốt (đây là quyết định của anh, không phải tôi tự quyết)
+**Độ sâu spine — chọn 1:**
+- **(A) v3 minimal-canonical [KHUYẾN NGHỊ]:** khóa mọi invariant đúng, build LIVE-path, defer SR-machinery. *Trade-off:* spine đúng + gọn + hợp North Star (spine vô hình, minimal-first); nếu sau này chạy streaming/multi-venue thì mở SR (đã schema-ready). Rủi ro: một số edge (reversal-trong-1-fill) chỉ có schema, chưa có máy — nhưng NETTING không sinh nó.
+- **(B) v3 full:** build hết cả SR ngay. *Trade-off:* bọc thép mọi edge phân tán, đổi lấy nhiều tuần build cho spine của sổ $200/thực-thi-tay, trong khi **edge giao dịch thật vẫn chưa validate** — nghịch North Star.
+- **(C) tạm dừng đào spine, hỏi lại North Star:** 7 vòng review đã đẩy contract rất sâu; có đáng tiếp không, hay chốt (A) rồi quay lại phần "operating workflow" mà rebuild sinh ra để giải?
