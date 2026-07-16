@@ -45,7 +45,7 @@
 | **0.0** Continuity | git-init + roadmap canonical (file này) | **DONE 2026-07-16** (commit 9778ea3; .gitignore loại churn/state/tick>50MB; verify: status sạch + writer sống sau commit) |
 | **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | **DONE 2026-07-16** (commit 08d78c1; `execution/` + `EXECUTION_MANIFEST.md` policy + `execution_gate.py` ARMED-per-ngày/KILL; phát hiện `check_results.py` cũng order-capable KHÔNG guard → đã gate cả 2; 4 kịch bản refuse test PASS) |
 | **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | **DONE 2026-07-16** (ledger §5: 20 finding + P0-P3 + giả định; nguồn 3 review doc) |
-| **1** Contracts | object model (**7 core**) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | **IN-PROGRESS** (mảnh 1/5 object model v2.2 **DONE 2026-07-16** → `docs/system/system_contracts.md`, APPROVED sau 3 vòng review ngoài; mảnh 2 state machine NEXT) |
+| **1** Contracts | object model (**7 core**) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | **IN-PROGRESS** (mảnh 1 object model v2.2 + **mảnh 2 state machine v3 DONE 2026-07-16** → `docs/system/system_contracts.md`, APPROVED sau 3+2 vòng review ngoài; mảnh 3 event contract NEXT) |
 | **2** Canonical state | machine-readable state trong folder + human view; memory = cache | OPEN |
 | **3** Event spine | append-only ledger + idempotency + replay/rebuild + missing-step checker | OPEN |
 | **4** Guard & safety | pre-flight action/no-action + override event + real-order isolation hoàn chỉnh + watcher→event model | OPEN |
@@ -113,6 +113,6 @@ Object nào là source-of-truth cho từng loại info? Ai được create/freez
 → Chưa trả lời hết = **REFINE BEFORE BUILD**.
 
 ## 10. CURRENT POSITION / NEXT STEP
-- **Position:** Phase 0.0/0.1/0.2 DONE + **Phase 1 mảnh 1/5 (object model) DONE 2026-07-16** → `docs/system/system_contracts.md` (v2.2, **7 core object**, APPROVED sau 3 vòng review ngoài: blocker world-fact P-H + cross-object deviation invariant + Anchor/Setup split + CaseResolution terminal + manual ExternalActionObserved).
-- **Next:** **Phase 1 mảnh 2/5 — state machine lõi** (Case lifecycle: đường `RESOLVED→REVIEW_PENDING→LEARNED/CLOSED` làm invariant thật + `RESOLUTION_PENDING` chỉ khi có open-fact + Setup states + no-action/deviation first-class). Rồi mảnh 3 event / mảnh 4 permission / mảnh 5 naming.
-- **Canonical contract:** `docs/system/system_contracts.md` (mảnh 1 done; mảnh 2–5 append). Cowork soạn, duyệt từng mảnh.
+- **Position:** Phase 0.0/0.1/0.2 DONE + **Phase 1 mảnh 1 (object model v2.2) + mảnh 2 (state machine v3) DONE 2026-07-16** → `docs/system/system_contracts.md`. Mảnh 2 APPROVED sau 2 vòng review: reality-first (exposure chỉ từ world-fact) + 1-event-1-transition (RESOLVED=crash checkpoint) + **fact-identity** (`exposure_scope`+`exposure_episode_id`, flat=gross-0, ≤1 Case live/scope) + cổng `RESOLVED→REVIEW_PENDING→CLOSED` không bypass + Setup `PROPOSED→ACTIVE→{CONSUMED|EXPIRED|CANCELLED}`. Bộ 16 acceptance-test = spec verify.
+- **Next:** **Phase 1 mảnh 3/5 — event contract** (~8 field, scope-per-case): schema event + idempotency enforcement (unique `CaseResolution.case_id`, event/episode dedup, optimistic sequence) + episode-derivation từ fill lineage. Rồi mảnh 4 permission / mảnh 5 naming.
+- **Canonical contract:** `docs/system/system_contracts.md` (mảnh 1+2 done; mảnh 3–5 append). Cowork soạn, duyệt từng mảnh.

@@ -9,6 +9,7 @@
 ## MẢNH 1/5 — OBJECT MODEL (v2.2)
 
 **Status:** v2.2 — v2.1 + **amendment review #3** (1 blocker world-fact + 2 clarification + 4 hardening chủ động). Kiến trúc lõi KHÔNG thiết kế lại. **Verdict review #3: OBJECT MODEL APPROVED** sau khi vào các sửa này.
+> ⚠ **Amended 2026-07-16 bởi MẢNH 2 v3** (nhất quán, chống-drift): §4 Case +`exposure_scope`/`exposure_episode_id` · §7 skip-PENDING rule · §11 `LEARNED/CLOSED`→`CLOSED`+`learning_outcome`. Chi tiết ở MẢNH 2 phía dưới.
 
 ### 0. Changelog
 - **v1→v2:** tách Action→Decision/ActionCommand/ExecutionReport; Outcome→CaseResolution; Anchor→AnchorVersion+SetupVersion; Case boundary; per-item epistemic; feed-split; D3 amended; 5→7 core.
@@ -49,7 +50,7 @@
 
 **Field tối thiểu v1:**
 
-**1. Case** — `case_id`,`instrument_id`,`horizon`,`opened_at_utc`,`terminal_condition`(immutable),`evaluation_deadline_utc`,`default_method_version`(pointer),`follow_up_of_case_id`?,`current_state`(PROJECTION; gồm `RESOLUTION_PENDING`,`REVIEW_PENDING`… — enum đầy đủ = mảnh 2).
+**1. Case** — `case_id`,`instrument_id`,`horizon`,`opened_at_utc`,`terminal_condition`(immutable),`evaluation_deadline_utc`,`default_method_version`(pointer),`follow_up_of_case_id`?,`current_state`(PROJECTION; enum đầy đủ = mảnh 2), **`exposure_scope`**{account_id,execution_venue,venue_symbol,risk_scope_id}(bind lúc open/first-exposure — mảnh 2 §1), **`exposure_episode_id`**(≤1/Case — mảnh 2 §1/§9). *flat = GROSS exposure 0.*
 
 **2. EvidenceSnapshot** — `snapshot_id`,`case_id`,`captured_at_utc`,`capture_mode`(LIVE|POST_HOC),`checkpoint_reason`,`constraint_set_version_id`+resolved,`evidence_items[]`{claim,value,`epistemic_label`(OBSERVED|SUPPORTED|INFERRED|ASSUMED|UNKNOWN),source_ref,source_as_of_utc,producer,derivation_method_version?,freshness_status}. POST_HOC:+occurred_at,recorded_at,integrity_warning.
 
@@ -62,7 +63,7 @@
 **6a. ActionCommand ⟨SCRIPTED⟩** — `command_id`,`case_id`,`ref_decision_id`,`idempotency_key`,`intent_type`(ENTER|EXIT|EXIT_PARTIAL|MODIFY|CANCEL),`execution_venue`,`venue_symbol`,`account_id`,`risk_scope_id`,`requested_at_utc`,`params`. *Persist `ActionRequested` trước side-effect; key unique scope (account_id,risk_scope_id,execution_venue); key=broker client-order-id; crash→reconcile trước retry.*
 **6b. ExternalActionObserved ⟨MANUAL / world-fact⟩** — `observation_id`,`case_id`,`ref_decision_id`**(nullable)**,`decision_link_status`(**MATCHED|CONTRADICTS|MISSING**),`integrity_status`(**PLANNED|UNPLANNED**),`intent_type`,`execution_venue`,`venue_symbol`,`account_id`,`risk_scope_id`,`occurred_at_utc`,`recorded_at_utc`,`integrity_warning`,`observed_params`,`reconciled_against`. *LUÔN ghi được; KHÔNG idempotency; sự thật=reconcile broker/account; UNPLANNED KHÔNG đẻ Decision/Snapshot giả.*
 
-**7. CaseResolution** — `resolution_id`,`case_id`,`created_at_utc`(=finalize),`terminal_reason`,`decision_reason`,`execution_reason`,`decision_risk_refs[]`,`linked_execution_reports[]`,`linked_external_observations[]`, aggregate từ leg: `gross_pnl_usd`,`fees_usd`,`funding_usd`,`other_cost_usd`,`net_pnl_usd`,`result_R_gross`,`result_R_net`. *Sinh immutable đúng-1-lần khi Case rời `RESOLUTION_PENDING`; KHÔNG có field state nội bộ. Late correction → `ResolutionAdjustment` (`adjusts_resolution_id` cho delta fee/funding; `supersedes_resolution_id` chỉ khi thay bản đầy đủ). NO_ACTION/không-open-fact → Case đi thẳng RESOLVED, skip PENDING.*
+**7. CaseResolution** — `resolution_id`,`case_id`,`created_at_utc`(=finalize),`terminal_reason`,`decision_reason`,`execution_reason`,`decision_risk_refs[]`,`linked_execution_reports[]`,`linked_external_observations[]`, aggregate từ leg: `gross_pnl_usd`,`fees_usd`,`funding_usd`,`other_cost_usd`,`net_pnl_usd`,`result_R_gross`,`result_R_net`. *Sinh immutable đúng-1-lần khi Case rời `RESOLUTION_PENDING`; KHÔNG có field state nội bộ. Late correction → `ResolutionAdjustment` (`adjusts_resolution_id` cho delta fee/funding; `supersedes_resolution_id` chỉ khi thay bản đầy đủ). **Case từng-exposed LUÔN qua RESOLUTION_PENDING** (một gate reconcile, close-sạch auto-finalize ngay); CHỈ **counterfactual/no-exposure** mới skip `OPEN→RESOLVED` (mảnh 2 v3, đổi so với v2.2).*
 
 ### 5. Cross-object invariant (deviation control)
 1. `EXECUTE` ⇒ `ref_setup_version_id` bắt buộc (chỉ NO_ACTION/DEFER null).
@@ -113,9 +114,128 @@ Snapshot(item có label riêng) → Anchor v1(thesis, không entry) → 2 SetupV
 → **OBJECT MODEL APPROVED — sang mảnh 2 (state machine).**
 
 ### 11. Deferred (mảnh/phase sau)
-- **Mảnh 2 (state machine) BẮT BUỘC:** enum `Case.current_state` gồm đường `RESOLVED→REVIEW_PENDING→LEARNED/CLOSED` (biến "Review/Lesson không bypass" thành invariant thật) + `RESOLUTION_PENDING` (chỉ khi có open-fact chờ reconcile) + Setup states + Case lifecycle đầy đủ.
+- **Mảnh 2 (state machine) ✓ DONE 2026-07-16 (v3, APPROVED sau 2 vòng review):** enum `Case.current_state` = `OPEN→EXPOSED→RESOLUTION_PENDING→RESOLVED→REVIEW_PENDING→CLOSED` (một terminal + `learning_outcome`; LEARNED=projection). Cổng `RESOLVED→REVIEW_PENDING→CLOSED` KHÔNG bypass. Case từng-exposed luôn qua RESOLUTION_PENDING; chỉ counterfactual skip. Setup `PROPOSED→ACTIVE→{CONSUMED|EXPIRED|CANCELLED}`. Reality-first + 1-event-1-transition + fact-identity. Xem MẢNH 2 phía dưới.
 - Mảnh 3: schema Event ~8 field + idempotency enforcement (scope gồm venue). Mảnh 4: permission matrix + GuardEvaluation/Override/DeviationEvent/TriggerObserved/`automation_policy`. Mảnh 5: id/namespace + schema `ResolutionAdjustment`.
 - Phase 2/4/5: ConstraintSetVersion / ExecutionReport rich / Review / LessonProposal.
 
 ---
-*Mảnh 2–5 append phía dưới khi duyệt xong từng mảnh.*
+*Mảnh 3–5 append phía dưới khi duyệt xong từng mảnh.*
+
+---
+
+## MẢNH 2/5 — STATE MACHINE LÕI (v3)
+
+**Ngày:** 2026-07-16 · Neo `system_contracts.md` mảnh 1 (v2.2). **Status:** v3 — gộp review #5 (5 blocker + 2 edit). Trục mới: **fact-identity** (exposure scope + episode) để reducer route world-fact deterministic. Nguyên tắc: reality-first + 1-event-1-transition + **mọi fact có nhà rõ ràng**.
+
+### 0. Changelog v2→v3
+- **§1 IDENTITY (mới):** `exposure_scope`, `exposure_episode_id`, flat=GROSS-0, invariant ≤1 Case live/scope (B1 + hardening).
+- `RESOLUTION_PENDING→EXPOSED` guard theo **episode**, không chỉ exposure≠0 (B2).
+- counterfactual close guard +no-working-order/pending-command/unresolved-fill (B3).
+- materialize cả world-fact đã-flat/episode-kín → `∅→OPEN`/`∅→RESOLUTION_PENDING`; dedup theo `exposure_episode_id` (B4).
+- Setup `CONSUMED` khi exposure thật mở, không khi Decision (edit 1).
+- `LESSON_APPROVED` cần application_ref/pending-loop; `REJECTED` cần proposal ref (edit 2).
+- **§Persist-plan:** amend mảnh 1 v2.2 đồng thời (B5).
+
+## 1. IDENTITY — fact-routing (khóa TRƯỚC mọi state)
+- **`exposure_scope` = {`account_id`, `execution_venue`, `venue_symbol`, `risk_scope_id`}** — Case **sở hữu/bind** exposure_scope (bind lúc open, hoặc lúc first-exposure nếu framing chưa chốt venue). `instrument_id` (canonical XAUUSD) vẫn ở Case cho domain-identity; exposure_scope là **nơi position sống**.
+- **`exposure_episode_id`** = identity của một run **flat → exposed → flat cực đại** trong 1 exposure_scope. Mint khi **gross exposure rời 0**; đóng khi **gross về 0**. Case bind đúng 1 `exposure_episode_id` (invariant §9). *Mechanics derive episode từ fill lineage → mảnh 3.*
+- **flat = GROSS exposure = 0** trong scope (KHÔNG phải net; tài khoản hedge net-0 vẫn còn gross → chưa flat).
+- **Invariant concurrency:** **≤1 Case non-terminal có live exposure** trên mỗi `exposure_scope` tại một thời điểm. Episode mới trong cùng scope không mở được tới khi Case trước đã flat. ⇒ fill mới route deterministic về đúng Case.
+
+## 2. Case states (6, một terminal)
+| State | Bản chất (thuần cấu trúc) | Terminal |
+|---|---|---|
+| **OPEN** | Case tồn tại; **không** live exposure; **chưa** resolution; **chưa** terminal | không |
+| **EXPOSED** | broker/account truth: **gross exposure ≠ 0** trong exposure_scope | không |
+| **RESOLUTION_PENDING** | đã quan sát flat/terminal-intent, đang reconcile, **chưa** có CaseResolution | không |
+| **RESOLVED** | CaseResolution finalize **đúng-1-lần**; chờ routing review | không |
+| **REVIEW_PENDING** | chờ `ReviewCompleted`; LessonProposal có điều kiện | không |
+| **CLOSED** | `ReviewCompleted` đã ghi; lịch sử immutable | ✅ |
+
+`LEARNED` = projection từ `learning_outcome=LESSON_APPROVED`. Readiness (FRAMING/READY/WATCHING) = projection.
+
+## 3. Transitions (mỗi event ĐỔI STATE là DUY NHẤT)
+| From → To | Event duy nhất | Guard |
+|---|---|---|
+| ∅ → **OPEN** | `CaseOpened` | instrument_id + horizon + terminal_condition + evaluation_deadline_utc (+ exposure_scope nếu đã chốt) |
+| ∅ → **EXPOSED** | `CaseMaterializedFromWorldFact` | world-fact: episode đang mở (gross≠0); dedup/mint theo `exposure_episode_id`; integrity=UNPLANNED+DeviationEvent |
+| ∅ → **RESOLUTION_PENDING** | `CaseMaterializedFromClosedWorldFact` | world-fact: episode **đã flat/kín** quan sát post-hoc (fill+close giữa 2 poll, hoặc reconciliation cho thấy round-trip xong); integrity=UNPLANNED |
+| ∅ → **OPEN** | `CaseMaterializedFromControlWorldFact` | manual cancel/modify không exposure & không Case → mở Case ghi nhận (chưa expose) |
+| OPEN → OPEN | `AnchorSealed`/`SetupSealed`/`DecisionRecorded(NO_ACTION\|DEFER\|BLOCKED)`/`TriggerObserved`/`AnchorVersionSuperseded` | không tạo exposure; boundary giữ (materiality §3 mảnh 1) |
+| OPEN → **EXPOSED** | `ExposureObservedOpen` | gross≠0 (world-fact); mint `exposure_episode_id`; Decision chỉ là causation ref |
+| EXPOSED → EXPOSED | `ExposureObservedChanged`(scale/partial/MODIFY) · `CaseTerminationRequested` | gross vẫn ≠ 0; cùng `exposure_episode_id` |
+| EXPOSED → **RESOLUTION_PENDING** | `ExposureObservedFlat` | gross=0; CaseResolution chưa có |
+| RESOLUTION_PENDING → **EXPOSED** | `ExposureStillOpenObserved` | reconcile cho thấy gross≠0 **và cùng `exposure_episode_id`** (late-fill/chưa-flat-thật) **và** CaseResolution chưa finalize. *(episode MỚI → KHÔNG về đây; materialize Case mới.)* |
+| RESOLUTION_PENDING → **RESOLVED** | `ResolutionFinalized` | flat(gross=0) + reconcile policy đạt + unique `CaseResolution.case_id` |
+| OPEN → **RESOLVED** | `CounterfactualResolutionFinalized` | **chưa từng** exposed + terminal/deadline đạt + **no live setup + no working order + no pending command + no unresolved fill + no live exposure** |
+| RESOLVED → **REVIEW_PENDING** | `ReviewRequested` | idempotent; orchestrator phát; **BẮT BUỘC** |
+| REVIEW_PENDING → **CLOSED** | `ReviewCompleted` | Review hợp lệ + outcome-specific refs đủ (§5) |
+
+**Close-sạch vẫn qua RESOLUTION_PENDING** (một gate reconcile; auto-finalize ngay). Chỉ counterfactual/no-exposure skip `OPEN→RESOLVED`.
+**Termination khi EXPOSED:** `CaseTerminationRequested` self-transition (reason EXPIRED|INVALIDATED|SUPERSEDED + required_next_action) — KHÔNG auto-đóng exposure, KHÔNG cho resolution khi còn gross; missing-step checker canh.
+
+## 4. Transition BỊ CẤM
+- RESOLVED → CLOSED trực tiếp (bắt buộc `ReviewRequested`→`ReviewCompleted`).
+- RESOLVED/REVIEW_PENDING/CLOSED → EXPOSED (không reopen; late live-exposure → recovery-Case §6).
+- EXPOSED → CLOSED/RESOLVED trực tiếp; CLOSED → bất kỳ.
+- Tạo `CaseResolution` >1/Case; event compound đổi state; auto-đóng Case khi gross còn ≠0.
+- Setup `{CONSUMED|EXPIRED|CANCELLED}→ACTIVE`.
+- `RESOLUTION_PENDING→EXPOSED` với **episode khác** (đó là Case mới, không phải quay lại).
+- Late correction KHÔNG lùi state (`ResolutionAdjustment` append-only).
+> ⚠ Illegal-state KHÔNG BAO GIỜ từ chối world-fact. Mâu thuẫn terminal → integrity incident + recovery-Case, KHÔNG drop fact.
+
+## 5. Cổng học + learning outcome
+```
+Mọi Case terminal: … → RESOLVED → REVIEW_PENDING → CLOSED   (không cạnh RESOLVED→CLOSED)
+```
+- `REVIEW_PENDING→CLOSED` cần `ReviewCompleted` (depth `LIGHT|FULL`).
+- `learning_outcome = LESSON_APPROVED | NO_CHANGE | REJECTED | NEED_MORE_EVIDENCE`.
+  - `LESSON_APPROVED` ⇒ `lesson_proposal_id` **+** (`lesson_application_ref` **HOẶC** `application_pending=true` + linked open-loop). *Approve ≠ áp dụng; lifecycle áp dụng = Phase 5.*
+  - `REJECTED` ⇒ `rejected_proposal_ref`.
+  - `NEED_MORE_EVIDENCE` ⇒ `follow_up_open_loop_id` bắt buộc.
+  - `NO_CHANGE`/light-ack ⇒ không tạo LessonProposal giả.
+- `review_due_at` bắt buộc (review-debt thấy được); aging projection → Phase 5/6.
+
+## 6. Materialize & recovery từ world-fact (B4 + B5-review#4)
+- **Ngoài mọi Case, episode đang mở:** `∅→EXPOSED` (§3), mint episode_id, integrity=UNPLANNED+DeviationEvent, idempotent theo `exposure_episode_id`.
+- **Ngoài mọi Case, episode đã kín:** `∅→RESOLUTION_PENDING` (fill+close giữa 2 poll / reconciliation round-trip), integrity=UNPLANNED.
+- **Manual cancel/modify không exposure không Case:** `∅→OPEN` ghi nhận.
+- **Dedup/materialize theo `exposure_episode_id`** (1 episode nhiều fill nhiều world_fact_id → **1 Case**), KHÔNG dedup theo world_fact_id.
+- **Sau khi Case terminal** mà world-fact trễ cho thấy live exposure: ghi fact + integrity incident + **recovery-Case** (∅→EXPOSED) link `follow_up_of_case_id` + health alert. KHÔNG reopen Case cũ.
+
+## 7. SetupVersion sub-lifecycle
+```
+PROPOSED → ACTIVE → { CONSUMED | EXPIRED | CANCELLED }
+```
+- `TriggerObserved` = point-event, Setup **vẫn ACTIVE**.
+- **`ACTIVE → CONSUMED` khi `ExposureObservedOpen`** (exposure thật mở) — KHÔNG phải khi `Decision(EXECUTE)`. Order reject/no-fill → Setup **còn ACTIVE** (còn hợp lệ). Chống double-execute = **Decision/Command idempotency**, không phải consume sớm.
+- `NO_ACTION/DEFER/BLOCKED` không auto-terminal.
+- **H2:** seal AnchorVersion mới ⇒ Setup dựa anchor cũ phải `CANCELLED` hoặc revalidate; `Decision(EXECUTE)` không ref Setup trên anchor superseded (trừ explicit override).
+
+## 8. Máy phụ (skeleton — Phase 3–4)
+- **AnchorVersion:** `CURRENT`/`SUPERSEDED` (derived); `AnchorVersionSuperseded`=Case self-transition.
+- **Order (SCRIPTED):** `REQUESTED→SENT→{ACKNOWLEDGED|REJECTED}` · `ACKNOWLEDGED→{PARTIALLY_FILLED|FILLED|CANCELLED}` · `PARTIALLY_FILLED→{PARTIALLY_FILLED|FILLED|CANCELLED_REMAINDER}`. MANUAL=point-fact. **Order SENT/ACKNOWLEDGED chưa fill ⇒ Case vẫn OPEN & Setup vẫn ACTIVE.**
+
+## 9. Invariant 1-exposure-episode (B7)
+> Một Case có **tối đa 1 `exposure_episode_id`**. Scale-in/partial-exit khi chưa flat OK; sau gross về 0 lần đầu, Case vào resolution. Vào lại (episode mới) = **Case mới** `follow_up_of_case_id`. Cộng invariant §1: ≤1 Case live/scope.
+Escape hatch (deferred): tách 2 trục `case_workflow_state` × `exposure_state` (versioned) nếu cần campaign nhiều entry/1 thesis.
+
+## 10. Neo LIVE — PPI 15/7
+OPEN → seal Anchor v1 + 2 Setup ACTIVE → Decision pre-PPI NO_ACTION (OPEN). Sau PPI: bear `TriggerObserved`(ACTIVE) → Decision EXECUTE → order SENT (Case **vẫn OPEN**, Setup **vẫn ACTIVE**) → **fill 4062, gross≠0** → `ExposureObservedOpen` → EXPOSED, mint episode, **Setup→CONSUMED**, bull-invalidation CANCELLED. SL-BE → `ExposureObservedFlat` → RESOLUTION_PENDING → reconcile → `ResolutionFinalized`→RESOLVED→`ReviewRequested`→REVIEW_PENDING→`ReviewCompleted`→CLOSED(learning_outcome). *Reconcile lộ chưa-flat cùng episode → `ExposureStillOpenObserved`→EXPOSED lại.*
+
+## 11. Self-check system-design (honest)
+Reality-first + **fact-identity** (mọi fact route về đúng Case/episode/scope) · 1-event-1-transition (RESOLVED = crash checkpoint) · fail-safe (kẹt PENDING thấy được; deadline-khi-EXPOSED = termination-request không fake-close) · **exactly-once = YÊU CẦU mảnh 3** (unique `CaseResolution.case_id`, event dedup, episode dedup, sequence check — KHÔNG tự nhận đã giải) · feedback (REVIEW gate; NEED_MORE→open-loop; approve-lesson cần application-ref/pending) · prior-art (review-depth Phase 5).
+
+## 12. Acceptance tests (14, +2 mới)
+Giữ 14 test v2 (§13 cũ). **+15:** manual fill+close giữa 2 poll (episode kín) → `∅→RESOLUTION_PENDING`, không materialize EXPOSED sai. **+16:** 2 fill khác world_fact_id cùng episode → **1 Case** (dedup theo episode). **+ sửa test-4:** late-fill cùng episode → EXPOSED cùng Case; entry mới episode khác → Case mới (không nhầm hai ca).
+
+## 13. Persist-plan — amend đồng thời mảnh 1 v2.2 (B5, tránh drift)
+Khi mảnh 2 APPROVED, cùng một lần ghi:
+- `system_contracts.md` §7 CaseResolution: skip-PENDING rule = **chỉ counterfactual/no-exposure skip; Case từng-exposed LUÔN qua RESOLUTION_PENDING**.
+- terminal enum **`LEARNED/CLOSED` → `CLOSED` + `learning_outcome`** (mọi chỗ: §4/§11 mảnh 1).
+- §11 deferred mảnh 1: cập nhật theo state machine v3.
+- Thêm `exposure_scope` + `exposure_episode_id` vào field Case (mảnh 1 §4) — object-model amendment nhỏ.
+- Append MẢNH 2 v3 vào contract; roadmap §4/§10 + memory mirror.
+
+## 14. Deferred
+Event schema/tên + dedup/sequence/unique-constraint + episode-derivation từ fill lineage (mảnh 3) · quyền transition + resolve lesson (mảnh 4) · order/fill + reconcile mechanics (Phase 3–4) · review depth + aging + lesson-application lifecycle (Phase 5/6).
