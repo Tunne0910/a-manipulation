@@ -10,7 +10,7 @@
 - **CHALLENGE → SỬA:** friction = killer số 1 → **pre-commit phải <60s**. Tách 2 tầng theo áp-lực: tầng nhanh khi vào lệnh, tầng đầy đủ lúc rảnh. (v2 gộp hết vào MOMENT-1 = quá nặng để dùng live.)
 
 ---
-TẦNG 0 — DỰNG SETUP (cổng sản-xuất-phân-tích · load MỖI LẦN · tự-check, KHÔNG hỏi "đúng chưa")
+## TẦNG 0 — DỰNG SETUP (cổng sản-xuất-phân-tích · load MỖI LẦN · tự-check, KHÔNG hỏi "đúng chưa")
 Cổng (forcing-function, KHÔNG phải thủ tục): KHÔNG SetupVersion nào được tồn tại — và KHÔNG entry nào hợp-lệ — nếu chưa truy về một ANCHOR có invalidation = con số + đã rà cascade 4 tầng. Đây là chặng SẢN XUẤT phân tích (anchor-first), đứng TRƯỚC Tầng-1 (Decision). Chặn cả hai lỗ đã thấy: entry OFF-workflow (BINGX-004) và Cowork dựng setup quên-anchor / hỏi-thay-vì-tự-check.
 Bình thường soạn TRƯỚC phiên (kiểu playbook `ppi_20260715_scenarios.md`, ngoài áp-lực). Kèo hiện ra mà chưa có Tầng-0 → tối thiểu phải nêu anchor + invalidation + cơ-chế-hướng TRƯỚC khi vào; bỏ qua = entry OFF-WORKFLOW (log như BINGX-004).
 ① ANCHOR (thesis — KHÔNG chứa entry; map `AnchorVersion`)
