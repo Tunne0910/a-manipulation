@@ -15,6 +15,9 @@ execution/ARMED
 execution/KILL
 # execution_gate.log đã được cover bởi *.log
 
+# === Hook enforcement (gate#1 PostToolUse verify_journal) ===
+# .claude/hooks/verify_journal.log (audit trail runtime) đã được cover bởi *.log
+
 # === File >50MB (tick Dukascopy lịch sử 2.2-3.4GB/file — quá lớn cho git, giữ nguyên trên đĩa) ===
 data/dukascopy_xauusd_ticks_2017.csv
 data/dukascopy_xauusd_ticks_2018.csv
