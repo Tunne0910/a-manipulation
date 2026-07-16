@@ -14,7 +14,7 @@
 
 ## 1. WHY / NORTH STAR / NON-GOALS
 - **System = vòng lặp** `THÔNG TIN → QUYẾT ĐỊNH → KẾT QUẢ → HỌC`, tiền thật, người+AI. **Mục đích = decision integrity**: `survive → learn → validate/reject edge → scale HOẶC stop`.
-- **North Star:** tỷ lệ quyết định thật đi ĐỦ VÒNG (case→snapshot→pre-flight→action/no-action→outcome→review→lesson→state-update).
+- **North Star:** tỷ lệ quyết định thật đi ĐỦ VÒNG (case→snapshot→**anchor+cascade→setup(s)**→pre-flight→action/no-action→outcome→review→lesson→state-update). *Vòng BẮT ĐẦU ở chặng SẢN XUẤT phân tích (anchor-first), KHÔNG giả định phân tích đã đúng (D13).*
 - **Non-goals:** KHÔNG phải tool dự báo giá; KHÔNG over-build; operator phục vụ quyết định, KHÔNG phục vụ cỗ máy (spine vô hình).
 
 ## 2. KIẾN TRÚC (hướng đã chốt, evidence-backed)
@@ -38,6 +38,7 @@
 - **D10** Ràng buộc project: single-writer/KHÔNG-mount-write (Cowork→device_commit_files only); git qua Claude-Code-native; build=Claude-Code, Cowork=design/contracts/prompts; spine vô hình với operator.
 - **D11** Build **minimal-first + evolve** (versioned schema); KHÔNG paper-perfect contract; **strangler-fig** (KHÔNG BAO GIỜ gãy live path).
 - **D12** git-init + roadmap canonical = Phase 0.0.
+- **D13** RE-SCOPE: **analysis-production gate (Phase 1.5)** nâng lên mặt-tiền (trước infra 2/3/4). North Star loop cũ bắt đầu ở snapshot→pre-flight = giả định phân tích ĐÃ đúng, BỎ QUA chặng sản-xuất anchor+setup. Blind-spot gốc (bằng chứng: BINGX-004 thua OFF-workflow + Cowork quên-anchor/hỏi-"đúng-chưa"). Fix = forcing-function **TỐI THIỂU** (Tầng-0 trong case_worksheet: anchor+invalidation-con-số → cascade 4 tầng → self-check; load mỗi lần; tự-check KHÔNG hỏi), KHÔNG hard-proceduralize. Contract đã cho anchor NHÀ (`AnchorVersion`); Tầng-0 thêm CỔNG. CẢ Mduc (live) LẪN Cowork (soạn) buộc load+conform+tự-verify trước mọi setup/entry. Mảnh 4-5 + infra 2/3/4 defer sau. *(Mduc duyệt 2026-07-16; ràng buộc KHÔNG sai D1-D12+contract, chỉ thêm cổng.)*
 
 ## 4. PHASES (status)
 | Phase | Nội dung | Status |
@@ -45,7 +46,8 @@
 | **0.0** Continuity | git-init + roadmap canonical (file này) | **DONE 2026-07-16** (commit 9778ea3; .gitignore loại churn/state/tick>50MB; verify: status sạch + writer sống sau commit) |
 | **0.1** Safety | isolate `place_orders.py` (FIA pattern) + arming + kill-switch | **DONE 2026-07-16** (commit 08d78c1; `execution/` + `EXECUTION_MANIFEST.md` policy + `execution_gate.py` ARMED-per-ngày/KILL; phát hiện `check_results.py` cũng order-capable KHÔNG guard → đã gate cả 2; 4 kịch bản refuse test PASS) |
 | **0.2** Re-baseline | bảng finding cũ → lifecycle (§5) | **DONE 2026-07-16** (ledger §5: 20 finding + P0-P3 + giả định; nguồn 3 review doc) |
-| **1** Contracts | object model (**7 core**) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | **IN-PROGRESS** (mảnh 1 object model v2.2 + mảnh 2 state machine v3 + **mảnh 3 event contract v3 minimal-canonical DONE 2026-07-16** → `docs/system/system_contracts.md`, APPROVED sau 3+2+2 vòng review; mảnh 4 permission NEXT — *chờ quyết (C): tiếp mảnh 4-5 nhẹ hay quay lại operating-workflow*) |
+| **1** Contracts | object model (**7 core**) + state machine lõi + event contract (~8 field, scope-per-case) + permission matrix + naming/namespace | **IN-PROGRESS** (mảnh 1 object model v2.2 + mảnh 2 state machine v3 + **mảnh 3 event contract v3 minimal-canonical DONE 2026-07-16** → `docs/system/system_contracts.md`, APPROVED sau 3+2+2 vòng review; mảnh 4 permission DEFER sau Phase 1.5 — *chờ quyết (C): tiếp mảnh 4-5 nhẹ hay quay lại operating-workflow*) |
+| **1.5** Analysis-production gate | Tầng-0 "dựng setup" trong `case_worksheet.md`: anchor-first (thesis+invalidation CON SỐ) → cascade 4 tầng (KHI NÀO/TRIGGER/HƯỚNG/XÁC NHẬN) → self-check; forcing-function cho CẢ Mduc (live) lẫn Cowork (soạn). Minimal, KHÔNG hard-proceduralize. | **IN-PROGRESS 2026-07-16** (D13; Tầng-0 append case_worksheet v3.1; prospective-unvalidated) |
 | **2** Canonical state | machine-readable state trong folder + human view; memory = cache | OPEN |
 | **3** Event spine | append-only ledger + idempotency + replay/rebuild + missing-step checker | OPEN |
 | **4** Guard & safety | pre-flight action/no-action + override event + real-order isolation hoàn chỉnh + watcher→event model | OPEN |
@@ -83,10 +85,10 @@
 **Giả định đang test (7z§12 — validate bằng metric Phase 6):** canonical-state giảm drift? · pre-flight không bị click-bỏ-qua? · event-routing giảm open-loop không tạo alert-fatigue? · versioned-anchor dùng được lúc gấp? · người dùng hiểu state trong vài phút?
 
 ## 6. OPEN LOOPS (sống)
-- **Lệnh short 4062 đang mở** (SL-BE) — quản lý riêng, ưu tiên hơn rebuild.
+- ~~Lệnh short 4062 đang mở~~ → **CLOSED 16/7** (đóng 4038.36, journal BINGX-005; position FLAT).
 - memo 03:33Z pending → CAL session.
 - CAL BINGX-003 chấm honest → chưa làm.
-- Lệnh long lỗ + short (hôm nay) → journal/rollup honest chưa làm.
+- ~~Lệnh long lỗ + short → journal/rollup~~ → **DONE 16/7** (BINGX-004 grade F / BINGX-005 B+ journaled + verified).
 
 ## 7. FRICTION REGISTER + mitigation ([Q]=đã quan sát 15/7)
 1. Context đầy/thread chết mất anchor [Q] → roadmap + checkpoint write-through + resume-ritual §0.
@@ -100,6 +102,7 @@
 9. Scope creep / over-build → phased minimal-first + ship-gate + defer polish.
 10. Live-trade chen ngang [Q] → live ưu tiên; rebuild background; roadmap giữ chỗ.
 11. git-write qua Cowork `device_bash` HỎNG [Q 16/7] → Windows-mount CẤM unlink → mọi lệnh git (kể cả `git status`) tạo `.git/index.lock` không xóa được → jam lệnh git kế. Fix: `git add/commit` = **Claude Code NATIVE only** (D10; CC chạy trên D:\, unlink OK); Cowork chỉ `device_commit_files` cho CONTENT; lỡ jam thì `mv .git/index.lock` aside (rename được, unlink KHÔNG).
+12. Cowork mount-vs-stage đọc lệch bản file [Q 16/7] → `device_stage_files` trả **stale cache** (roadmap bản cũ) trong khi `device_bash`+git = bản thật mới. Trọng-tài read-only = `git show HEAD:<path>`+`git log` (immune cache; KHÔNG cần ghi để xác định bản thật).
 
 ## 8. EVIDENCE LINKS (đã verify — không search lại)
 - Event-sourcing selective/trade-offs: Microsoft Azure Event Sourcing Pattern.
@@ -115,5 +118,5 @@ Object nào là source-of-truth cho từng loại info? Ai được create/freez
 ## 10. CURRENT POSITION / NEXT STEP
 - **Position:** Phase 0.0/0.1/0.2 DONE + **Phase 1 mảnh 1 (object model v2.2) + mảnh 2 (state machine v3) DONE 2026-07-16** → `docs/system/system_contracts.md`. Mảnh 2 APPROVED sau 2 vòng review: reality-first (exposure chỉ từ world-fact) + 1-event-1-transition (RESOLVED=crash checkpoint) + **fact-identity** (`exposure_scope`+`exposure_episode_id`, flat=gross-0, ≤1 Case live/scope) + cổng `RESOLVED→REVIEW_PENDING→CLOSED` không bypass + Setup `PROPOSED→ACTIVE→{CONSUMED|EXPIRED|CANCELLED}`. Bộ 16 acceptance-test = spec verify.
 - **Mảnh 3 event contract v3 DONE (minimal-canonical, 2 vòng review):** ledger lưu nguyên-nhân/state là hệ-quả; 2-stream (scope raw-fact + case control) giải orphan-fact; identity-nơi-được-biết; router=saga (không projection) + materialization_key; dedup typed; episode từ position-inventory; append≠domain-order; **effectively-once + reconciliation** (không exactly-once); operational-vs-reconciled không viết-lại-quá-khứ. **Kỷ luật minimal-first:** khóa mọi invariant đúng nhưng đánh dấu LIVE vs SCHEMA-READY-DEFERRED (reversal-split/gap-detection/fencing/multi-writer = SR, không build Phase-1).
-- **Next / quyết (C) chờ Mduc:** mảnh 4 (permission) + mảnh 5 (naming) là *nhẹ*; câu hỏi North-Star = tiếp đóng contract design rồi sang **implementation/operating-workflow** (Phase 2+), hay dừng đào-contract để quay lại điểm mù gốc "thiếu operating workflow". Mduc nghiêng (A)+(C) — chốt minimal-canonical, quay lại bức tranh lớn.
+- **Next (D13, Mduc duyệt 16/7):** **Phase 1.5 analysis-production gate** = việc kế (mặt-tiền). Design Tầng-0 XONG → append `case_worksheet.md` v3.1 (anchor→cascade→self-check). Mảnh 4 (permission) + mảnh 5 (naming) + infra Phase 2/3/4 = **DEFER sau 1.5**. Câu quyết (C) cũ [tiếp contract vs quay operating-workflow] = RESOLVED → quay operating-workflow qua CỔNG phân-tích. *(Position line: bổ sung "mảnh 3 event contract v3 DONE" nếu chưa có.)*
 - **Canonical contract:** `docs/system/system_contracts.md` (mảnh 1+2 done; mảnh 3–5 append). Cowork soạn, duyệt từng mảnh.
